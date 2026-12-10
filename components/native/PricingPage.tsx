@@ -31,6 +31,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     <PageFrame config={config} path="/pricing/">
       <div className="vt-container vt-in-page">
         <PageHero title={content.h1} text={content.heroText} />
+        {!selling ? <p className="vt-in-soon">{t.comingSoon}</p> : null}
 
         <div className="vt-in-rates" id="plans">
           {groups.map((g) => {

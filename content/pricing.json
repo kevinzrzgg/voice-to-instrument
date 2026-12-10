@@ -2,47 +2,12 @@
   "title": "Voice to Instrument converter pricing: Plus and Studio plans",
   "description": "Compare the Voice to Instrument converter plans: Plus and Studio, monthly or yearly, plus a one-time lifetime plan. See what each plan includes before you pay.",
   "h1": "Voice to Instrument pricing",
-  "heroText": "These plans are for anyone who hums or sings a melody into a microphone and wants it back as a MIDI file to download and edit. Try the tool free first on the [Voice to Instrument home page](/), then pick a plan when you need more. Secure checkout, cancel anytime.",
+  "heroText": "These plans are for anyone who hums or sings a melody into a microphone and wants it back as a MIDI file to download and edit. Try the tool free first on the [Voice to Instrument home page](/), then pick a plan when you need more. Plans are not on sale yet; the converter is free to use today.",
   "ctas": [
     {
-      "label": "Start Plus for $1",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Plus yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy Plus Lifetime",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus-lifetime",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
+      "label": "Try it free",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [

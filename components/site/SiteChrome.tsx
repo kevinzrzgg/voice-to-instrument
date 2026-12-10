@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 
-type ChromeProps = { config: SiteConfig; path?: string };
+type ChromeProps = { config: SiteConfig; path?: string; currentPath?: string };
 
 function isCurrent(href: string, path: string) {
   const norm = (p: string) => (p.split("?")[0].replace(/\/+$/, "") || "/");
@@ -28,7 +30,9 @@ function NavLinks({ config, path, onPick }: { config: SiteConfig; path: string; 
   );
 }
 
-export function SiteHeader({ config, path = "/" }: ChromeProps) {
+export function SiteHeader({ config, path, currentPath }: ChromeProps) {
+  const fromHook = usePathname();
+  const here = path ?? currentPath ?? fromHook ?? "/";
   const t = uiStringsFor(config.language);
   const [open, setOpen] = useState(false);
   return (
@@ -39,8 +43,9 @@ export function SiteHeader({ config, path = "/" }: ChromeProps) {
           <span>{config.brandName}</span>
         </a>
         <nav className="vt-nav" aria-label={t.siteNav}>
-          <NavLinks config={config} path={path} />
+          <NavLinks config={config} path={here} />
         </nav>
+        <span className="vt-account"><AccountArea /></span>
         <a className="vt-header-cta" href="/#tool">
           {t.headerCta}
         </a>
@@ -50,7 +55,8 @@ export function SiteHeader({ config, path = "/" }: ChromeProps) {
       </div>
       {open ? (
         <nav id="vt-phone-menu" className="vt-phone-menu" aria-label={t.siteNav}>
-          <NavLinks config={config} path={path} onPick={() => setOpen(false)} />
+          <NavLinks config={config} path={here} onPick={() => setOpen(false)} />
+          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>
