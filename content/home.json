@@ -19,80 +19,80 @@
     {
       "id": "about",
       "title": "About this tool",
-      "body": "Pitch detection reads your voice moment by moment and snaps each one to the nearest note, the same job [Spotify's open-source Basic Pitch](https://basicpitch.spotify.com/) does for a recording. The notes are then played by an instrument sound on your own device, so nothing you record leaves it.",
+      "body": "Voice to Instrument listens to a recording of you humming, whistling or singing a melody and works out which notes it holds and when each one starts and ends. Those notes are then played by an instrument you choose, in your browser. Nothing is uploaded: the recording is analysed on your own device as soon as you stop or pick a file.",
       "items": [
         {
-          "title": "Free from the first second",
-          "body": "No account and nothing to install. The free version gives you 6 instruments, recordings up to 60 seconds and about 20 conversions a day, and the tool is the first thing on the page."
+          "title": "Six instruments on the free plan",
+          "body": "Piano, guitar, strings, flute, synth and drums. Each renders the same notes with its own attack and decay, so you can hear which part suits the melody before you build a track around it."
         },
         {
-          "title": "MIDI and WAV included",
-          "body": "Each conversion ends in a MIDI file you can open in music software such as GarageBand, FL Studio or Logic, plus a WAV of the instrument playing your line."
+          "title": "Record or upload",
+          "body": "Press Record and hum into your microphone, or choose an audio file (WAV, MP3, M4A, WebM, OGG). Recordings and files are converted to their first 60 seconds on the free plan; trim the file to convert another part."
         },
         {
-          "title": "More when you need it",
-          "body": "Paid plans add 24 instruments, takes up to 5 minutes, saved works and share links. See what each one includes on the [pricing page](/pricing/)."
+          "title": "Two settings that change the notes",
+          "body": "Note sensitivity decides how quiet a sound counts as a note. Transpose moves the whole melody up or down in semitones when your voice sits in the wrong register for the instrument."
         },
         {
-          "title": "Built for one clear line",
-          "body": "It follows a single melody, which is what a hummed tune is. [imitone](https://imitone.com/) works differently: it sells installed software that turns a voice into MIDI while you sing, with no free trial (as of 10 Dec 2026)."
+          "title": "A piano roll you can check",
+          "body": "The result is drawn as a piano roll: one block per detected note, placed on the pitch and time it was heard. Play it back, then download the audio as a WAV or the notes as a MIDI file."
         }
       ]
     },
     {
       "id": "how-to",
       "title": "How to convert your voice",
-      "body": "A good take takes under a minute. Five steps stand between a tune in your head and a file you can play.",
+      "body": "",
       "steps": [
         {
-          "title": "Find a quiet spot",
-          "body": "TV, talking or music in the room gets picked up as extra notes. Close the door and turn off anything playing."
+          "title": "Record or choose a recording",
+          "body": "Press Record and hum, whistle or sing the melody, then press Stop. Or drop an audio file on the upload area. Keep the melody simple: single notes with small gaps between them convert best."
         },
         {
-          "title": "Allow the microphone",
-          "body": "The browser asks once for access to your mic. The sound stays on your device and is processed there."
+          "title": "Pick an instrument",
+          "body": "Choose piano, guitar, strings, flute, synth or drums. Drums turn low notes into kicks, middle notes into snares and high notes into hi-hats."
         },
         {
-          "title": "Hum one line, 10 to 30 seconds",
-          "body": "Humming works best on a single melody, no chords and no words with heavy consonants. Steady, even notes convert best."
+          "title": "Adjust the notes if needed",
+          "body": "If quiet sounds became notes, lower Note sensitivity. If real notes are missing, raise it. Use Transpose to move the melody up or down."
         },
         {
-          "title": "Listen and try instruments",
-          "body": "Play the result. Switch the sound from piano to guitar, strings, flute or drums to hear which fits the idea."
+          "title": "Listen to the result",
+          "body": "Press Play on the result to hear the instrument play your melody. The piano roll above the playback shows every note the tool found."
         },
         {
-          "title": "Download MIDI and WAV",
-          "body": "Save both files. The WAV is ready to play anywhere, and the MIDI keeps every note editable."
+          "title": "Download WAV or MIDI",
+          "body": "Download a WAV file of the instrument's performance, or a MIDI file of the notes at 120 BPM to edit the timing and sounds in your music software."
         }
       ]
     },
     {
       "id": "uses",
       "title": "Ways to use it",
-      "body": "A hummed idea is easy to lose and hard to share. Turned into notes, it becomes something you can keep.",
+      "body": "A melody you can hum is a melody you have already written. Voice to Instrument turns it into something you can hear properly, keep and build on.",
       "items": [
         {
-          "title": "Sketch a song idea",
-          "body": "Catch the chorus you woke up with before it fades, as a piano line you can play back tonight."
+          "title": "Sketching a song",
+          "body": "Hum the vocal line or the hook while it is fresh, convert it to piano, and download the MIDI to start an arrangement in your DAW."
         },
         {
-          "title": "Build parts for your DAW",
-          "body": "Drop the MIDI file into music software, assign any virtual instrument, fix a note and move it into the arrangement."
+          "title": "Hearing an idea on an instrument",
+          "body": "Not everyone plays. Sing the bass line, the lead or the string part and hear it played in time instead of imagining it."
         },
         {
-          "title": "Show a bandmate the part",
-          "body": "Play the melody on an instrument instead of trying to describe it, so everyone learns the same tune."
+          "title": "Teaching and learning by ear",
+          "body": "Convert a phrase a student hums to see its notes on the piano roll, and play it back to compare with the recording."
         },
         {
-          "title": "Learn it on piano",
-          "body": "Follow the notes on the screen and find the same keys, one phrase at a time."
+          "title": "Quick demos",
+          "body": "Send a friend a WAV of a guitar or synth playing the tune you had in mind, minutes after having it."
         }
       ]
     },
     {
       "id": "fixes",
       "title": "When notes come out wrong",
-      "body": "Most odd results come from the recording, not the melody. This table shows what to change.",
+      "body": "The tool takes your recording literally: it hears pitch and timing, not intention. Most wrong results come from the recording, and these changes fix them without changing any setting.",
       "table": {
         "caption": "Common results and what to do about them",
         "columns": [
@@ -148,48 +148,48 @@
     {
       "id": "midi",
       "title": "From MIDI into your song",
-      "body": "A MIDI file is a list of notes with a start time, a length and a pitch, not a recording. That is what makes it so useful after the download.",
+      "body": "The MIDI download holds the detected notes on one track at a fixed 120 BPM, with each note's start and length taken from your recording. Load it into any music software and the melody is yours to edit.",
       "items": [
         {
-          "title": "Change the sound later",
-          "body": "The same file can be a strings section today and a synth tomorrow without humming it again."
+          "title": "Quantise the timing",
+          "body": "Your hum is not on a grid. Apply the quantise in your DAW to snap the notes to the beat, or drag individual notes by hand."
         },
         {
-          "title": "Edit single notes",
-          "body": "Drag one wrong note to the right key in the piano roll of your music software."
+          "title": "Choose your own sounds",
+          "body": "The MIDI carries notes only. Replace the tool's instrument with any plugin you own: the same notes on a brass, pad or pluck change the feel completely."
         },
         {
-          "title": "Keep the tempo",
-          "body": "On paid plans the MIDI export carries tempo and key, so it lands in time with the rest of the track."
+          "title": "Fix pitch and add harmony",
+          "body": "Move a wrong note to the right key, then copy the track down a third or a fifth for a harmony. The piano roll in the tool shows you what was detected before you export."
         }
       ]
     },
     {
       "id": "closing",
       "title": "Ready to hear it?",
-      "body": "Your melody is one hum away from becoming an instrument."
+      "body": "Press Record, hum a melody and hear it played on a piano, guitar or strings a moment later."
     }
   ],
   "faq": [
     {
-      "question": "Can I hum chords or harmony?",
-      "answer": "Not yet. The tool follows one melody line at a time, which suits humming and whistling. For harmonies, record each part separately and stack the MIDI files in your music software."
+      "question": "Do I need to install anything?",
+      "answer": "No. Voice to Instrument runs in your browser. Open the page, press Record, and the conversion happens on your device."
     },
     {
-      "question": "Can I use the result in a song I release?",
-      "answer": "Yes. A commercial-use licence with a PDF certificate is part of the Studio plan, which you can compare with the other plans on the [pricing page](/pricing/). Works you make from your own melody are yours."
+      "question": "What file types can I upload?",
+      "answer": "WAV, MP3, M4A, WebM and OGG audio files. On the free plan the first 60 seconds of a file are converted; trim the file to convert another part."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "It does. Open the page in a recent browser such as Chrome or Safari, allow the microphone and hum. Conversion runs on the phone itself, so an older model may take a few seconds longer."
+      "question": "Is my voice uploaded anywhere?",
+      "answer": "No. The recording is analysed in your browser and nothing you record is sent anywhere."
     },
     {
-      "question": "Can I whistle instead of hum?",
-      "answer": "Yes. Whistling is often the cleanest input because it has no lyrics and a steady pitch. Singing with words also works if you keep the vowels long."
+      "question": "Can it detect chords or several notes at once?",
+      "answer": "No. It tracks one melody line at a time. Hum one note at a time, with small gaps between notes, for the cleanest result."
     },
     {
-      "question": "Do I need headphones?",
-      "answer": "Not for this tool, because it converts after you finish rather than while you sing. Headphones help only if you want to record along to a backing track without bleeding into the mic."
+      "question": "Does the tool work on phones?",
+      "answer": "Yes. It needs microphone permission for recording and a current browser; it also works on phones without WebGPU."
     }
   ],
   "schema": {

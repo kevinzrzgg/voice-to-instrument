@@ -57,11 +57,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     })}
                   </ul>
                 ) : null}
-                {selling ? (
-                  <a className="vt-btn vt-convert" href={`/api/pay/checkout?plan=${g.tier}`} data-shipsite-checkout data-product={g.tier}>
-                    {t.choosePlan}
-                  </a>
-                ) : null}
               </section>
             );
           })}

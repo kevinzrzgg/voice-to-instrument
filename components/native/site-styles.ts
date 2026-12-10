@@ -29,7 +29,7 @@ export const siteStyles: string = `
 .vt-footer-group a{color:var(--on-field);text-decoration:none}
 .vt-footer-group a:hover{color:var(--secondary);text-decoration:underline}
 .vt-footer-note{margin:var(--space-7) 0 0;padding-top:var(--space-5);font-size:var(--step-small);color:#E7C9D5;max-width:var(--max-prose)}
-.vt-hero{padding:var(--space-7) 0 var(--space-5)}
+.vt-hero{padding-top:var(--space-7);padding-bottom:var(--space-5)}
 .vt-hero h1{font:400 var(--display-h1)/1.05 var(--display);margin:0;max-width:16ch;color:var(--text)}
 .vt-hero .vt-lede{font-size:20px;max-width:60ch;margin:var(--space-4) 0 0;color:var(--ink-2)}
 .vt-ctas{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
@@ -40,7 +40,7 @@ main .vt-btn-secondary{color:var(--text);border-color:var(--text)}
 .vt-console .vt-btn-secondary{color:var(--on-field);border-color:var(--on-field)}
 .vt-console .vt-btn-secondary:hover{background:#3A1F2C;border-color:var(--secondary);color:var(--secondary)}
 main .vt-btn-secondary:hover{background:var(--text);color:var(--background);border-color:var(--text)}
-.vt-section{padding:var(--space-8) 0}
+.vt-section{padding-top:var(--space-8);padding-bottom:var(--space-8)}
 .vt-section h2{font:400 var(--step-h2)/1.2 var(--display);margin:0 0 var(--space-3);max-width:28ch}
 .vt-section .vt-body{max-width:var(--max-prose);margin:0 0 var(--space-5);font-size:var(--step-body)}
 .vt-section .vt-body p{margin:0 0 var(--space-3)}
@@ -67,7 +67,7 @@ main .vt-btn-secondary:hover{background:var(--text);color:var(--background);bord
 .vt-plain-page h1{font:400 var(--display-h1)/1.05 var(--display);margin:0}
 .vt-plain-page .vt-lede{font-size:20px;color:var(--ink-2);max-width:60ch;margin:var(--space-3) 0 0}
 .vt-plain-body{display:grid;grid-template-columns:minmax(0,82ch);margin-top:var(--space-6)}
-.vt-plain-body .vt-section{padding:var(--space-6) 0;border-top:1px solid var(--line)}
+.vt-plain-body .vt-section{padding-top:var(--space-6);padding-bottom:var(--space-6);border-top:1px solid var(--line)}
 .vt-plain-body .vt-section:first-child{border-top:0}
 .vt-form{display:grid;gap:var(--space-4);background:var(--surface);padding:var(--space-6);border-radius:var(--radius-card)}
 .vt-form label{font-weight:700;display:grid;gap:var(--space-2)}

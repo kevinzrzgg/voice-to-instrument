@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { configHasAccounts } from "@/lib/site-flags";
 import { AccountArea } from "@/components/AccountArea";
 
 type ChromeProps = { config: SiteConfig; path?: string; currentPath?: string };
@@ -45,7 +46,7 @@ export function SiteHeader({ config, path, currentPath }: ChromeProps) {
         <nav className="vt-nav" aria-label={t.siteNav}>
           <NavLinks config={config} path={here} />
         </nav>
-        <span className="vt-account"><AccountArea /></span>
+        {configHasAccounts(config) ? <span className="vt-account"><AccountArea /></span> : null}
         <a className="vt-header-cta" href="/#tool">
           {t.headerCta}
         </a>
@@ -56,7 +57,7 @@ export function SiteHeader({ config, path, currentPath }: ChromeProps) {
       {open ? (
         <nav id="vt-phone-menu" className="vt-phone-menu" aria-label={t.siteNav}>
           <NavLinks config={config} path={here} onPick={() => setOpen(false)} />
-          <AccountArea layout="list" />
+          {configHasAccounts(config) ? <AccountArea layout="list" /> : null}
         </nav>
       ) : null}
     </header>
