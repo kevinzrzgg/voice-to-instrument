@@ -1,53 +1,25 @@
 {
-  "title": "Voice to Instrument refund policy",
-  "description": "How refunds work for Voice to Instrument plans: what to do about a wrong or duplicate charge, and what to include in your refund request.",
-  "h1": "Voice to Instrument refund policy",
-  "heroText": "Plans are digital and delivered as soon as payment clears. This page explains how refund requests are handled.",
-  "ctas": [
-    {
-      "label": "Convert a melody",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy — Voice to Instrument",
+  "description": "Refund Policy for Voice to Instrument: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Voice to Instrument. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "requests",
-      "title": "Refund requests",
-      "body": "Write through the [contact form](/contact/) within 14 days of the charge.",
-      "items": [
-        {
-          "title": "What to include",
-          "body": "The plan name, the date and amount of the charge, and the email used at checkout. Explain whether you used the plan after paying."
-        },
-        {
-          "title": "How requests are assessed",
-          "body": "Each request is looked at individually. A charge you did not make, a duplicate charge or a plan that never worked is refunded in full."
-        },
-        {
-          "title": "One-time plans",
-          "body": "Lifetime is a single payment. If its allowance never became available after purchase, ask for a refund in the same way."
-        }
-      ]
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "after",
-      "title": "After a refund",
-      "body": "A refunded plan ends once the money is returned.",
-      "items": [
-        {
-          "title": "Your files",
-          "body": "MIDI files you already downloaded stay on your device."
-        },
-        {
-          "title": "Cancelling instead",
-          "body": "To stop future charges rather than recover one, cancel the plan as described in the [terms](/terms/)."
-        }
-      ]
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-10"
   }
 }

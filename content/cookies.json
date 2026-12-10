@@ -1,49 +1,25 @@
 {
-  "title": "Voice to Instrument cookie policy",
-  "description": "Which cookies Voice to Instrument sets when you record a melody or pay for a plan, what each one does, and how to block them.",
-  "h1": "Voice to Instrument cookie policy",
-  "heroText": "Voice to Instrument sets a small number of cookies. None are used for advertising.",
-  "ctas": [
-    {
-      "label": "Convert a melody",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Voice to Instrument",
+  "description": "Cookie Policy for Voice to Instrument: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Voice to Instrument. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cookies-set",
-      "title": "Cookies this site sets",
-      "body": "Two kinds of cookies are used.",
-      "items": [
-        {
-          "title": "Sign-in session",
-          "body": "Keeps you logged in after you sign in, so your plan and allowance are recognised when you record."
-        },
-        {
-          "title": "Checkout",
-          "body": "Stripe sets its own cookies on the payment pages so a purchase can be completed. See Stripe's policy for those."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "control",
-      "title": "Controlling cookies",
-      "body": "You can delete or block cookies in your browser settings.",
-      "items": [
-        {
-          "title": "What changes if you block them",
-          "body": "The tool still converts in your browser without cookies. Signing in and buying a plan need them."
-        },
-        {
-          "title": "Other tracking",
-          "body": "No advertising or social media trackers run on the site. If that changes, this page will be updated first."
-        }
-      ]
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-10"
   }
 }

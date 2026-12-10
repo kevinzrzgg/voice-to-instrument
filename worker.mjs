@@ -1,3 +1,5 @@
+import { handleApi } from "./backend/api.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -114,6 +116,19 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // /api/* is the site's own backend (backend/api.mjs); pages and assets stay the ASSETS answer.
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      const isPreview = env.SHIPSITE_ENVIRONMENT !== "production";
+      const secure = new URL(request.url).protocol === "https:";
+      return handleApi(request, env).then((apiResponse) => {
+        const headers = new Headers(apiResponse.headers);
+        if (secure) headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+        headers.set("X-Content-Type-Options", "nosniff");
+        if (env.SHIPSITE_ENVIRONMENT === "production") headers.set("X-Frame-Options", "DENY");
+        if (isPreview) headers.set("X-Robots-Tag", "noindex, nofollow");
+        return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers });
+      });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
