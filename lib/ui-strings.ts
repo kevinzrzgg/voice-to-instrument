@@ -57,6 +57,7 @@ const primary = {
   moreOptions: "More options",
   fewerOptions: "Fewer options",
   sensitivityLabel: "Note sensitivity",
+  sensitivityLevels: "Loose|Normal|Strict",
   sensitivityHint: "Higher picks up quiet, short notes; lower keeps only the clear ones.",
   shiftLabel: "Transpose",
   shiftSemitones: "{n} semitones",
