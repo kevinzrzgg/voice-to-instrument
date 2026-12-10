@@ -36,6 +36,8 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
   const [stage, setStage] = useState<Stage>("decode");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [micError, setMicError] = useState<string | null>(null);
+  const pendingConvert = useRef(false);
   const [fileName, setFileName] = useState<string | null>(null);
   const [hasRecording, setHasRecording] = useState(false);
   const [recording, setRecording] = useState(false);
@@ -96,6 +98,8 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
       setFileName(name);
       setHasRecording(true);
       setStatus("idle");
+      setMicError(null);
+      if (pendingConvert.current) { pendingConvert.current = false; void convertRef.current(); }
       if (buf.duration > MAX_SECONDS) setNotice(t.trimmed);
     } catch {
       decoded.current = null;
@@ -140,10 +144,10 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
       mediaRef.current = rec;
       rec.start(250);
       setRecording(true);
+      setMicError(null);
       setRecordSeconds(0);
     } catch {
-      setError(navigator.mediaDevices ? t.micDenied : t.micUnsupported);
-      setStatus("error");
+      setMicError(navigator.mediaDevices ? t.micDenied : t.micUnsupported);
     }
   }
   useEffect(() => {
@@ -265,13 +269,14 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
     setFileName(null);
     setError(null);
     setNotice(null);
+    setMicError(null);
     setStatus("idle");
     if (fileInput.current) fileInput.current.value = "";
     if (toolRef.current) toolRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   function pressPrimary() {
-    if (status === "working") return;
+    if (status === "working") { if (stage === "decode") pendingConvert.current = true; return; }
     if (!hasRecording) {
       fileInput.current?.click();
       dropRef.current?.focus();
@@ -280,11 +285,14 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
     void convert();
   }
 
+  const convertRef = useRef(convert);
+  convertRef.current = convert;
+
   const noteCount = rawNotes?.length ?? 0;
   const playDuration = playing === "original" ? buffer?.duration ?? 0 : duration;
 
   return (
-    <div ref={toolRef} className="vt-console" data-tool="hum-to-instrument" data-state={dataState} data-tool-id="hum-to-instrument" aria-labelledby={`${id}label`}>
+    <div ref={toolRef} className="vt-console" data-tool="hum-to-instrument" data-capability="hum-to-instrument" data-state={dataState} data-tool-id="hum-to-instrument" aria-labelledby={`${id}label`}>
       <p id={`${id}label`} className="vt-tool-label">{t.toolLabel}</p>
       <div className="vt-grid">
         <div className="vt-inputs">
@@ -294,6 +302,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
               <span>{recording ? `${fmtDuration(recordSeconds, t)}` : t.record}</span>
             </button>
             <p className="vt-hint" aria-live="polite">{recording ? t.recording : t.recordHint}</p>
+            {micError ? <p className="vt-error-inline" role="alert">{micError}</p> : null}
           </div>
           <div
             ref={dropRef}

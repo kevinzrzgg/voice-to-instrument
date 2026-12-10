@@ -143,7 +143,7 @@ input[type=range]:focus-visible{outline:3px solid var(--secondary);outline-offse
 .vt-steps-done li.is-on::before{content:"● ";color:var(--secondary)}
 .vt-error{background:#5A0F2C;border-radius:var(--radius-control);padding:var(--space-4)}
 .vt-error p{margin:0 0 var(--space-3)}
-.vt-notice{color:var(--secondary);font-size:var(--step-small)}
+.vt-error-inline{margin:0;font-size:14px;line-height:1.5;color:#FFB3C7}.vt-notice{color:var(--secondary);font-size:var(--step-small)}
 .vt-done{display:grid;gap:var(--space-4);animation:note-in .4s var(--ease) both}
 .vt-result-title{margin:0;font:400 22px/1.2 var(--display);color:var(--secondary)}
 .vt-roll{width:100%;height:auto;background:#120A0E;border-radius:var(--radius-control)}

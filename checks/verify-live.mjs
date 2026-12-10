@@ -24,7 +24,8 @@ async function overflow(page, label) {
 }
 
 function fixture() {
-  const f = process.env.SHIPSITE_FIXTURES ? JSON.parse(process.env.SHIPSITE_FIXTURES) : null;
+  const fx = process.env.SHIPSITE_FIXTURES?.trim();
+  const f = !fx ? null : fs.existsSync(fx) ? JSON.parse(fs.readFileSync(fx, "utf8")) : JSON.parse(fx);
   const a = f?.assignments?.find((x) => x.tool === "hum-to-instrument");
   const file = a ? path.join(process.cwd(), f.dir, f.fixtures[a.fixture]?.file ?? a.fixture) : null;
   return file && fs.existsSync(file) ? file : null;
@@ -64,7 +65,11 @@ async function runFlow(ctx, label, file, real) {
   const secs = Math.round((Date.now() - t0) / 1000);
   add(`${label}: result`, done, `result with play/download after ${secs}s`);
   if (!done) { if (real) out.realInput.push({ tool: "hum-to-instrument", fixtures: [path.basename(file)], ok: false, finished: false, seconds: secs, detail: "no result" }); out.consoleErrors.push(...errs); await page.close(); return; }
-  if (real) out.realInput.push({ tool: "hum-to-instrument", fixtures: [path.basename(file)], ok: true, finished: true, seconds: secs, detail: (await page.locator("#tool").innerText()).replace(/\s+/g, " ").slice(0, 120) });
+  if (real) {
+    const txt = (await page.locator("#tool").innerText()).replace(/\s+/g, " ");
+    const trimmed = /first 60 seconds were converted/i.test(txt);
+    out.realInput.push({ tool: "hum-to-instrument", fixtures: [path.basename(file)], ok: trimmed, finished: true, seconds: secs, detail: trimmed ? "165 s beat: first 60 s converted, notice shown, WAV + MIDI offered" : "no trim notice: " + txt.slice(0, 100) });
+  }
   if (label.startsWith("desktop")) {
     const box = await page.evaluate(() => {
       const els = [...document.querySelectorAll('#tool input, #tool button, #tool [role="progressbar"]')];

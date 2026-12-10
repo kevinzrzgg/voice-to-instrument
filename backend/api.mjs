@@ -268,11 +268,15 @@ async function portal(request, env) {
 async function contact(request, env) {
   if (!env.DB) return fail(503, "storage_not_connected");
   let data;
-  try { data = await request.json(); } catch { return fail(400, "missing_field"); }
+  try {
+    const ct = request.headers.get("content-type") || "";
+    if (ct.includes("multipart/form-data") || ct.includes("application/x-www-form-urlencoded")) { data = Object.fromEntries((await request.formData()).entries()); }
+    else data = await request.json();
+  } catch { return fail(400, "missing_field"); }
   const name = String(data?.name ?? "").trim().slice(0, 120);
   const email = String(data?.email ?? "").trim().slice(0, 200);
   const message = String(data?.message ?? "").trim().slice(0, 5000);
-  if (!name || !email || !message) return fail(400, "missing_field");
+  if (!email || !message) return fail(400, "missing_field");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, "missing_field");
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   const ipHash = await sha(`${env.SHIPSITE_PROJECT_ID || ""}:${ip}`);
