@@ -155,6 +155,8 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
   return out;
 }
 
+import { track } from "@/lib/shipsite-events";
+
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
   const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
@@ -202,7 +204,7 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button} onClick={() => track("checkout", { moment, tier: offer.tierId ?? offer.id })}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );

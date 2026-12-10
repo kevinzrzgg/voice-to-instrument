@@ -168,6 +168,15 @@ export type SiteConfig = {
   visual: VisualSystem;
   composition?: CompositionTree;
   routeCompositions?: Record<string, CompositionTree>;
+  /** The owner's analytics tag ids, kept current by Shipsite from the owner's
+   * settings. Rendered on the production build only. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src: string; domain?: string };
+  };
   qualityContractVersion?: "site-factory-v2.1@2.1.0" | null;
   /** Acceptance-first tool declarations. There is no platform runner for
    * these: native-authored components implement each spec's jtbd as

@@ -4,13 +4,13 @@ import { useCallback, useEffect, useId, useRef, useState, type DragEvent } from 
 import { analyse, MAX_SECONDS, type Note } from "@/lib/pitch";
 import { encodeMidi, encodeWav, renderInstrument, INSTRUMENTS, type Instrument } from "@/lib/synth";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 type Status = "idle" | "working" | "done" | "error";
 type Stage = "decode" | "pitch" | "render";
 
 export type HumToInstrumentProps = { strings: UiStrings; language: string };
 
-const SENSITIVITY = { loose: 0.7, normal: 0.5, strict: 0.3 } as const;
 const STAGES: Stage[] = ["decode", "pitch", "render"];
 const STAGE_TEXT: Record<Stage, keyof UiStrings> = { decode: "stageDecode", pitch: "stagePitch", render: "stageRender" };
 const STAGE_PROGRESS: Record<Stage, number> = { decode: 25, pitch: 70, render: 100 };
@@ -45,7 +45,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
   const [recordSeconds, setRecordSeconds] = useState(0);
   const [moreOpen, setMoreOpen] = useState(false);
   const [instrument, setInstrument] = useState<Instrument>("piano");
-  const [sensitivity, setSensitivity] = useState<"loose" | "normal" | "strict">("normal");
+  const [sensitivity, setSensitivity] = useState(50);
   const [shift, setShift] = useState(0);
   const [buffer, setBuffer] = useState<AudioBuffer | null>(null);
   const [rawNotes, setRawNotes] = useState<Note[] | null>(null);
@@ -107,6 +107,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
       setHasRecording(false);
       setBuffer(null);
       setError(t.errorRead);
+      track("task_fail", { reason: "read_error" });
       setStatus("error");
       if (toolRef.current) toolRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -170,16 +171,18 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
     setError(null);
     setStatus("working");
     const inst = instrument;
+    track("task_start", { instrument: inst });
     await nextTick();
     setStage("pitch");
     await nextTick();
     const { toMono } = await import("@/lib/pitch");
     const mono = toMono(src.channels, 0, MAX_SECONDS, src.rate);
-    const analysis = analyse(mono.data, mono.rate, SENSITIVITY[sensitivity]);
+    const analysis = analyse(mono.data, mono.rate, sensitivity / 100);
     if (token !== runToken.current) return;
     if (!analysis.notes.length) {
       setStatus("error");
       setError(analysis.trace.some((p) => p.midi !== null) ? t.errorNoNotes : (mono.data.some((v) => Math.abs(v) > 0.01) ? t.errorNoNotes : t.errorEmpty));
+      track("task_fail", { reason: "no_notes", instrument: inst });
       return;
     }
     const shifted = analysis.notes.map((n) => ({ ...n, midi: Math.min(108, Math.max(21, n.midi + shift)) }));
@@ -193,6 +196,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
     if (token !== runToken.current) return;
     setResult(rendered);
     setStatus("done");
+    track("task_complete", { instrument: inst, notes: shifted.length, key: analysis.key });
     requestAnimationFrame(() => document.getElementById(`${id}result`)?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
   }, [sensitivity, shift, instrument, stopPlayback, t, id]);
 
@@ -242,16 +246,18 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
     entry.raf = requestAnimationFrame(tick);
     playRef.current = entry;
     setPlaying(which);
+    if (which === "result") track("result_replay", { instrument });
   }
 
   function download(format: "wav" | "midi") {
     if (!rawNotes) return;
-    const blob = format === "wav" && result ? new Blob([encodeWav(result)], { type: "audio/wav" }) : new Blob([encodeMidi(rawNotes, 500000, instrument, key ?? "C major")], { type: "audio/midi" });
+    const blob = format === "wav" && result ? new Blob([encodeWav(result)], { type: "audio/wav" }) : new Blob([encodeMidi(rawNotes)], { type: "audio/midi" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = `${(fileName || "my-melody").replace(/\.[^.]+$/, "")}-${instrumentLabel(instrument).toLowerCase()}.${format === "wav" ? "wav" : "mid"}`;
     document.body.appendChild(a);
+    track("export", { format, instrument });
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
@@ -293,7 +299,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
   const playDuration = playing === "original" ? buffer?.duration ?? 0 : duration;
 
   return (
-    <div ref={toolRef} className="vt-console" data-tool="hum-to-instrument" data-capability="hum-to-instrument" data-state={dataState} data-tool-id="hum-to-instrument" data-operation="tool-spec" aria-labelledby={`${id}label`}>
+    <div ref={toolRef} className="vt-console" data-tool="hum-to-instrument" data-capability="hum-to-instrument" data-state={dataState} data-tool-id="hum-to-instrument" aria-labelledby={`${id}label`}>
       <p id={`${id}label`} className="vt-tool-label">{t.toolLabel}</p>
       <div className="vt-grid">
         <div className="vt-inputs">
@@ -335,28 +341,24 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
             </div>
           </div>
           <button type="button" className="vt-btn vt-btn-quiet vt-more" aria-expanded={moreOpen} onClick={() => setMoreOpen((v) => !v)}>{moreOpen ? t.fewerOptions : t.moreOptions}</button>
-          {(
-            <div className="vt-options" data-options style={moreOpen ? undefined : { display: "none" }}>
+          {moreOpen ? (
+            <div className="vt-options" data-options>
               <div className="vt-field">
-                <label htmlFor="sensitivity">{t.sensitivityLabel}</label>
-                <div className="vt-select-wrap">
-                  <select id="sensitivity" data-tool-input="sensitivity" value={sensitivity} onChange={(e) => setSensitivity(e.target.value as typeof sensitivity)}>
-                    {(["loose", "normal", "strict"] as const).map((lvl, k) => <option key={lvl} value={lvl}>{(t.sensitivityLevels.split("|")[k] ?? lvl)}</option>)}
-                  </select>
-                </div>
+                <label htmlFor="sensitivity">{t.sensitivityLabel}: <output htmlFor="sensitivity">{sensitivity}</output></label>
+                <input id="sensitivity" type="range" min="0" max="100" value={sensitivity} onChange={(e) => setSensitivity(Number(e.target.value))} />
                 <p className="vt-hint">{t.sensitivityHint}</p>
               </div>
               <div className="vt-field">
                 <label htmlFor="shift">{t.shiftLabel}</label>
                 <div className="vt-select-wrap">
-                  <select id="shift" data-tool-input="pitch-shift" value={shift} onChange={(e) => setShift(Number(e.target.value))}>
+                  <select id="shift" value={shift} onChange={(e) => setShift(Number(e.target.value))}>
                     {Array.from({ length: 25 }, (_, k) => k - 12).map((n) => <option key={n} value={n}>{formatMessage(t.shiftSemitones, { n: n > 0 ? `+${n}` : n })}</option>)}
                   </select>
                 </div>
               </div>
             </div>
-          )}
-          <button type="button" className="vt-btn vt-btn-primary vt-convert" data-primary data-jtbd-action aria-busy={status === "working"} onClick={pressPrimary}>
+          ) : null}
+          <button type="button" className="vt-btn vt-btn-primary vt-convert" data-primary aria-disabled={!ready} aria-busy={status === "working"} onClick={pressPrimary}>
             {status === "working" ? <span className="vt-progress-inline" aria-hidden="true" /> : null}
             {status === "working" ? t.working : hasRecording ? t.start : t.convertNotReady}
           </button>

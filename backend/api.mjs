@@ -150,6 +150,7 @@ async function checkout(request, env) {
   }
   const price = prices(env)[plan];
   if (!price?.id) return fail(503, "payment_not_connected");
+  try { if (env.DB) await storeEvent(env, "upgrade_click", "/api/pay/checkout", { plan }, null); } catch {}
   const row = await withPlan(env, user);
   const fresh = row.pending_session_id && row.pending_plan === plan && row.pending_at && Date.now() - Date.parse(row.pending_at) < 864e5;
   if (fresh) {
@@ -227,6 +228,7 @@ async function webhook(request, env) {
   let fresh = true;
   if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
     fresh = await insertOrder(obj.payment_status === "paid" ? "paid" : "processing");
+    try { if (fresh && userId && plan) await storeEvent(env, "purchase", "/api/pay/webhook", { tier: plan, amount_usd: amount }, null); } catch {}
     if (fresh && userId && plan) {
       const subscription = obj.subscription || null;
       await env.DB.prepare("INSERT INTO plans (user_id, plan, stripe_customer_id, stripe_subscription_id, status, updated_at) VALUES (?, ?, ?, ?, 'active', ?) ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, status = 'active', stripe_customer_id = coalesce(excluded.stripe_customer_id, plans.stripe_customer_id), stripe_subscription_id = excluded.stripe_subscription_id, pending_session_id = NULL, updated_at = excluded.updated_at")
@@ -236,6 +238,7 @@ async function webhook(request, env) {
     const metaPlan = obj.subscription?.metadata?.plan || (await env.DB.prepare("SELECT plan FROM plans WHERE stripe_subscription_id = ?").bind(String(obj.subscription)).first()?.plan);
     if (metaPlan && PAID_TIERS.includes(metaPlan)) { meta.plan = metaPlan; }
     fresh = await insertOrder("paid");
+    try { if (fresh && userId && plan) await storeEvent(env, "purchase", "/api/pay/webhook", { tier: plan, amount_usd: amount }, null); } catch {}
   } else if (type === "customer.subscription.updated" || type === "customer.subscription.deleted") {
     const sub = String(obj.id);
     const status = type.endsWith("deleted") ? "canceled" : ["active", "past_due", "trialing", "unpaid"].includes(obj.status) ? obj.status : "active";
@@ -348,6 +351,32 @@ async function works(request, env, id) {
   return fail(405, "method_not_allowed");
 }
 
+// ---- event record ----
+async function storeEvent(env, name, path, props, ipHash) {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  const id = "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, ip_hash, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(id, name, path, props, ipHash, now()).run();
+}
+
+async function recordEvent(request, env) {
+  const body = await request.json().catch(() => null);
+  const name = body && typeof body.name === "string" ? body.name.slice(0, 64) : "";
+  if (!name || !/^[a-z][a-z0-9_]{1,39}$/.test(name)) return fail(400, "bad_event");
+  // Worker-only names: checkout and purchase are recorded server-side by the
+  // payment flow, never accepted from the page.
+  if (["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) return fail(400, "worker_only_event");
+  const path = typeof body.path === "string" && body.path ? body.path.slice(0, 512) : "/";
+  let props = "{}";
+  if (body.props && typeof body.props === "object") {
+    try { props = JSON.stringify(body.props).slice(0, 2048); } catch { props = "{}"; }
+  }
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  await storeEvent(env, name, path, props, await sha(`${env.SHIPSITE_PROJECT_ID || ""}:${ip}`));
+  return json({ stored: true });
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -365,6 +394,7 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/status" && method === "GET") return await payStatus(request, env);
     if (path === "/api/pay/portal" && method === "GET") return await portal(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await contact(request, env);
+    if (path === "/api/_site/events" && method === "POST") return await recordEvent(request, env);
     if (path === "/api/works" && ["GET", "POST"].includes(method)) return await works(request, env, null);
     const work = path.match(/^\/api\/works\/([A-Za-z0-9_-]+)$/);
     if (work && ["PUT", "DELETE"].includes(method)) return await works(request, env, work[1]);
