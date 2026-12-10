@@ -1,0 +1,57 @@
+{
+  "title": "Voice to Instrument privacy policy",
+  "description": "What Voice to Instrument keeps when you hum a melody, sign in, pay for a plan or send a message, and how to ask for it to be deleted.",
+  "h1": "Voice to Instrument privacy policy",
+  "heroText": "This policy explains what Voice to Instrument keeps when you [turn a recording into an instrument](/), pay for a plan or write a message, and how to ask for it to be deleted.",
+  "ctas": [
+    {
+      "label": "Convert a melody",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "collected",
+      "title": "What is kept",
+      "body": "Only what the service needs is kept.",
+      "items": [
+        {
+          "title": "Your audio",
+          "body": "The recording you make with your microphone is used to find the notes of your melody and create the MIDI file. It is not sold or shared."
+        },
+        {
+          "title": "Your account",
+          "body": "When you sign in, your email address and login details are stored so your plan can be recognised."
+        },
+        {
+          "title": "Payments",
+          "body": "Checkout is handled by Stripe. Card details go to Stripe and are never stored on this site."
+        },
+        {
+          "title": "Messages",
+          "body": "What you write through the [contact form](/contact/) is kept so the question can be answered."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your choices",
+      "body": "You control what is held about you.",
+      "items": [
+        {
+          "title": "Delete or export",
+          "body": "Ask through the contact form to delete your account and recordings or to receive a copy of your data."
+        },
+        {
+          "title": "Cookies",
+          "body": "Which cookies the site sets is listed in the [cookie policy](/cookies/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

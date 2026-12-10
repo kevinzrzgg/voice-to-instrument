@@ -1,0 +1,53 @@
+{
+  "title": "Voice to Instrument refund policy",
+  "description": "How refunds work for Voice to Instrument plans: what to do about a wrong or duplicate charge, and what to include in your refund request.",
+  "h1": "Voice to Instrument refund policy",
+  "heroText": "Plans are digital and delivered as soon as payment clears. This page explains how refund requests are handled.",
+  "ctas": [
+    {
+      "label": "Convert a melody",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "requests",
+      "title": "Refund requests",
+      "body": "Write through the [contact form](/contact/) within 14 days of the charge.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The plan name, the date and amount of the charge, and the email used at checkout. Explain whether you used the plan after paying."
+        },
+        {
+          "title": "How requests are assessed",
+          "body": "Each request is looked at individually. A charge you did not make, a duplicate charge or a plan that never worked is refunded in full."
+        },
+        {
+          "title": "One-time plans",
+          "body": "Lifetime is a single payment. If its allowance never became available after purchase, ask for a refund in the same way."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "After a refund",
+      "body": "A refunded plan ends once the money is returned.",
+      "items": [
+        {
+          "title": "Your files",
+          "body": "MIDI files you already downloaded stay on your device."
+        },
+        {
+          "title": "Cancelling instead",
+          "body": "To stop future charges rather than recover one, cancel the plan as described in the [terms](/terms/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

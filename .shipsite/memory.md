@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-10 · Voice to Instrument 首页：输入前结果区必须为空（只有一行落点说明），卷帘、数字和播放/下载按钮运行后才出现，且各占自己的行，不能用绝对定位压在卷帘上。 — why: 首页首屏渲染的三个时刻测到就绪态预摆了音符块、卷帘文字被盖住，重画机会已用完，只能由工程师按文档构建。 (from run_96d17460-827-design)

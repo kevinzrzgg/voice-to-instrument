@@ -1,0 +1,75 @@
+{
+  "title": "About Voice to Instrument",
+  "description": "Who runs Voice to Instrument, how it turns a hum into notes in your browser, what it leaves out on purpose and how to get in touch.",
+  "h1": "About Voice to Instrument",
+  "heroText": "Voice to Instrument is a free web tool for people who have a tune in their head and no instrument to play it on. You hum a line, and it comes back as that melody on an instrument and as a MIDI file.",
+  "ctas": [
+    {
+      "label": "Try the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "The tool takes one recording of a single melodic line, sung, hummed or whistled into a microphone. It works out the pitch and timing of each note, then plays those notes back with an instrument sound.",
+      "items": [
+        {
+          "title": "Where it runs",
+          "body": "Everything happens in your browser, on your phone or computer. Your recording is processed on your own device and is not uploaded for conversion."
+        },
+        {
+          "title": "What you need",
+          "body": "A microphone and a recent browser such as Chrome, Edge, Safari or Firefox. The first visit loads a small note-detection model, which takes longer on an older phone."
+        },
+        {
+          "title": "What comes back",
+          "body": "A playback of your line on the instrument you chose, plus a MIDI file and a WAV file to download."
+        },
+        {
+          "title": "What the method cannot do",
+          "body": "It follows one note at a time, so chords, harmony and several voices sung together come out as a single line. A noisy room adds stray notes."
+        }
+      ]
+    },
+    {
+      "id": "what-it-leaves-out",
+      "title": "What it leaves out",
+      "body": "This is a small tool with one job, and some things are left out on purpose.",
+      "items": [
+        {
+          "title": "Live playing",
+          "body": "It does not turn your voice into an instrument while you sing. You record first and get the result after."
+        },
+        {
+          "title": "A finished song",
+          "body": "It does not add drums, bass or backing to your melody. The MIDI is meant for you to build on in your own music software."
+        },
+        {
+          "title": "A fuller mix",
+          "body": "It does not clean up pitch or timing for you. Small corrections are easiest in the editor that opens the MIDI file."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "Voice to Instrument is an independent site run by its owner. It is not affiliated with Spotify, imitone or any other brand named on these pages. If a result looks wrong or you have a question, write through the message form on the [contact page](/contact/), or go back to the [tool](/) and hum another line."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Voice to Instrument",
+    "description": "Who runs Voice to Instrument, how it turns a hum into notes in your browser, what it leaves out on purpose and how to get in touch.",
+    "author": {
+      "@id": "https://site.example/#org"
+    },
+    "publisher": {
+      "@id": "https://site.example/#org"
+    },
+    "mainEntityOfPage": "https://site.example/about/"
+  }
+}

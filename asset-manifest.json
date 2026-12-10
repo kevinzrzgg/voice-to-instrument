@@ -1,0 +1,19 @@
+{
+  "available": [
+    "/images/about-recording-laptop.png",
+    "/images/how-to-hands-piano.png",
+    "/images/humming-into-phone-mic.png",
+    "/images/uses-home-midi-setup.png",
+    "/images/vision-manifest.json",
+    "/images/entities/extra-notes-between-the-real-ones.svg",
+    "/images/entities/one-long-note-instead-of-several.svg",
+    "/images/entities/notes-jump-an-octave.svg",
+    "/images/entities/result-is-empty.svg",
+    "/images/entities/rhythm-feels-stiff.svg",
+    "/images/entities/monthly-usage.svg",
+    "/images/entities/conversions-per-day.svg",
+    "/images/entities/longest-recording.svg",
+    "/images/entities/how-you-pay.svg"
+  ],
+  "missing": []
+}

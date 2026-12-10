@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T03:55:49.107Z",
+  "assets": {
+    "/images/about-recording-laptop.png": {
+      "path": "/images/about-recording-laptop.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#b5ab95",
+        "#a89b85",
+        "#6b6777",
+        "#b2a78d",
+        "#aea994"
+      ],
+      "contentDescription": "A woman in a lavender sweater speaks toward a USB microphone with pop filter at a home desk, laptop and notebook in front of her.",
+      "subjectTags": [
+        "woman",
+        "microphone",
+        "pop filter",
+        "laptop",
+        "recording",
+        "home desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T03:55:49.107Z",
+      "sourceEtag": "0512a521320a0b648fb63a641fc9f2f1"
+    },
+    "/images/how-to-hands-piano.png": {
+      "path": "/images/how-to-hands-piano.png",
+      "width": 1880,
+      "height": 1201,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#060606",
+        "#161717",
+        "#363839",
+        "#262728",
+        "#545455"
+      ],
+      "contentDescription": "Black-and-white close-up of two hands playing piano keys in strong directional light.",
+      "subjectTags": [
+        "hands",
+        "piano",
+        "keys",
+        "monochrome",
+        "music"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T03:55:49.107Z",
+      "sourceEtag": "af6361ed441bea6b7de4785cd9bd725f"
+    },
+    "/images/humming-into-phone-mic.png": {
+      "path": "/images/humming-into-phone-mic.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#b9a99b",
+        "#fbfbfb",
+        "#c7b6a6",
+        "#958879",
+        "#8a7669"
+      ],
+      "contentDescription": "A bearded man in headphones plays acoustic guitar and sings loudly in a bright home studio with a condenser mic and pop filter nearby.",
+      "subjectTags": [
+        "man",
+        "singing",
+        "guitar",
+        "headphones",
+        "home studio",
+        "microphone"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T03:55:49.107Z",
+      "sourceEtag": "743532b644935587f65a7dba69e2df6d"
+    },
+    "/images/uses-home-midi-setup.png": {
+      "path": "/images/uses-home-midi-setup.png",
+      "width": 1860,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#080a0a",
+        "#282928",
+        "#121515",
+        "#0d1516",
+        "#3c4444"
+      ],
+      "contentDescription": "A dark home desk setup with a laptop running a DAW, a MIDI keyboard with lit pads, a pop filter, and figurines on a shelf.",
+      "subjectTags": [
+        "midi keyboard",
+        "laptop",
+        "daw",
+        "desk setup",
+        "pop filter",
+        "home studio"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T03:55:49.107Z",
+      "sourceEtag": "490692072873f448d468c02d25ce406c"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-10T03:55:49.107Z"
+  }
+}

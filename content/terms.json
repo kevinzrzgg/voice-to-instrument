@@ -1,0 +1,53 @@
+{
+  "title": "Voice to Instrument terms of service",
+  "description": "The rules for using Voice to Instrument: what your plan includes, what you may do with the MIDI files you download, and how subscriptions renew.",
+  "h1": "Voice to Instrument terms of service",
+  "heroText": "By using Voice to Instrument you agree to these terms. They cover the tool, the plans on the [pricing page](/pricing/) and the files you download.",
+  "ctas": [
+    {
+      "label": "Convert a melody",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the service",
+      "body": "You must be old enough to make a purchase in your country.",
+      "items": [
+        {
+          "title": "Your content",
+          "body": "Record only your own voice or sounds you have the right to use. Melodies you convert remain yours, and the MIDI files you download may be used in your own music, including commercially."
+        },
+        {
+          "title": "Fair use of the plan",
+          "body": "Each plan has a daily conversion limit. Do not share one account between several people or try to get around the limits."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Plans and renewals",
+      "body": "Subscriptions renew automatically at the end of each period unless cancelled first.",
+      "items": [
+        {
+          "title": "Cancelling",
+          "body": "Cancel from your account at any time. The plan continues until the period already paid for ends."
+        },
+        {
+          "title": "Changes",
+          "body": "Prices for new periods may change, with notice before renewal. The [refund policy](/refund/) covers charges."
+        },
+        {
+          "title": "Independence",
+          "body": "Voice to Instrument is an independent site run by its owner. It is not affiliated with the makers of any music software, instrument brand or file format named on the site."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

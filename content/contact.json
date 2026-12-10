@@ -1,0 +1,71 @@
+{
+  "title": "Contact Voice to Instrument",
+  "description": "Report a wrong note, a MIDI file that will not load, a billing question or a privacy request. Tell Voice to Instrument what happened and what you expected.",
+  "h1": "Contact Voice to Instrument",
+  "heroText": "Use the form on this page to write to Voice to Instrument, an independent site run by its owner. Messages reach the owner directly. For plan prices, see the [pricing page](/pricing/) first.",
+  "ctas": [
+    {
+      "label": "Convert a melody",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One kind of message per request helps it get answered faster.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what you sang or hummed, roughly how long the recording was, and what you expected: for example, a MIDI note that landed a step too high, or a download that would not open."
+        },
+        {
+          "title": "A missing feature or instrument",
+          "body": "Name the instrument or the file format you hoped for, and what you wanted to do with the result, such as loading it into your guitar tab software."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Include the plan name, the date of the charge and the amount. Card details are not needed and should never be sent."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Ask to see or delete the information held about you. The [privacy policy](/privacy/) describes what is kept."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Some requests need someone else.",
+      "items": [
+        {
+          "title": "Fixing your microphone or browser",
+          "body": "If nothing records, try another browser or check that the microphone is allowed. The site cannot diagnose your hardware remotely."
+        },
+        {
+          "title": "Using other music software",
+          "body": "Questions about a digital audio workstation belong to that program's support."
+        },
+        {
+          "title": "Identifying a song",
+          "body": "The tool turns your voice into notes. It does not recognise an existing recording."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Voice to Instrument",
+    "description": "How to reach Voice to Instrument and what to include in a message.",
+    "author": {
+      "@type": "Organization",
+      "name": "Voice to Instrument"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Voice to Instrument"
+    }
+  }
+}

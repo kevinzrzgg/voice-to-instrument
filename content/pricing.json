@@ -1,0 +1,214 @@
+{
+  "title": "Voice to Instrument converter pricing: Plus and Studio plans",
+  "description": "Compare the Voice to Instrument converter plans: Plus and Studio, monthly or yearly, plus a one-time lifetime plan. See what each plan includes before you pay.",
+  "h1": "Voice to Instrument pricing",
+  "heroText": "These plans are for anyone who hums or sings a melody into a microphone and wants it back as a MIDI file to download and edit. Try the tool free first on the [Voice to Instrument home page](/), then pick a plan when you need more. Secure checkout, cancel anytime.",
+  "ctas": [
+    {
+      "label": "Start Plus for $1",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Plus yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plus-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy Plus Lifetime",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plus-lifetime",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every plan opens all 24 instruments. Yearly plans are shown with their monthly price.",
+      "items": [
+        {
+          "title": "Plus",
+          "body": "$1 for your first month for new customers. Regular price $6 a month, charged from the second month on. For regular use: more monthly usage, up to 200 conversions a day and recordings up to 5 minutes long."
+        },
+        {
+          "title": "Plus yearly",
+          "body": "$5 a month, save 17%. Billed $60 yearly. The same allowance as the monthly Plus plan, paid once a year."
+        },
+        {
+          "title": "Plus Lifetime",
+          "body": "$49 once. The Plus allowance, paid a single time."
+        },
+        {
+          "title": "Studio",
+          "body": "$14 a month. For long takes and heavy days: up to 600 conversions a day and recordings up to 15 minutes long."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$11.67 a month, save 17%. Billed $140 yearly. The Studio allowance, paid once a year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Read across a row to see where the plans differ.",
+      "table": {
+        "caption": "Plan limits",
+        "columns": [
+          "Limit",
+          "Plus",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Monthly usage",
+              "6,000",
+              "20,000"
+            ]
+          },
+          {
+            "cells": [
+              "Conversions per day",
+              "200",
+              "600"
+            ]
+          },
+          {
+            "cells": [
+              "Longest recording",
+              "300 seconds",
+              "900 seconds"
+            ]
+          },
+          {
+            "cells": [
+              "How you pay",
+              "Monthly, yearly or once for Lifetime",
+              "Monthly or yearly"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers on choosing, paying and cancelling."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which plan suits singing a long line, such as a guitar riff, note by note?",
+      "answer": "Choose by length: the comparison table above lists the longest recording each plan takes. If your take fits within Plus, there is no reason to pay for Studio."
+    },
+    {
+      "question": "How does the yearly billing work?",
+      "answer": "You pay the yearly price once at checkout and the plan runs for twelve months. It renews at the end of that period unless you cancel first."
+    },
+    {
+      "question": "Can I cancel, and what happens to my MIDI file downloads?",
+      "answer": "Yes, cancel anytime from your account. Your plan keeps running until the end of the period you paid for. MIDI files you already downloaded are yours to keep in any music software."
+    },
+    {
+      "question": "What does the Lifetime plan include?",
+      "answer": "Plus Lifetime is paid once and never renews. It includes the same allowance as Plus with no monthly bill."
+    },
+    {
+      "question": "What is the refund policy?",
+      "answer": "Charges are handled as described on the [refund policy page](/refund/). If a charge looks wrong, write through the [contact page](/contact/) with the date and amount."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Voice to Instrument",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which plan suits singing a long line, such as a guitar riff, note by note?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose by length: the comparison table above lists the longest recording each plan takes. If your take fits within Plus, there is no reason to pay for Studio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the yearly billing work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You pay the yearly price once at checkout and the plan runs for twelve months. It renews at the end of that period unless you cancel first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel, and what happens to my MIDI file downloads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, cancel anytime from your account. Your plan keeps running until the end of the period you paid for. MIDI files you already downloaded are yours to keep in any music software."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the Lifetime plan include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Plus Lifetime is paid once and never renews. It includes the same allowance as Plus with no monthly bill."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the refund policy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Charges are handled as described on the refund policy page. If a charge looks wrong, write through the contact page with the date and amount."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

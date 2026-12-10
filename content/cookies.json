@@ -1,0 +1,49 @@
+{
+  "title": "Voice to Instrument cookie policy",
+  "description": "Which cookies Voice to Instrument sets when you record a melody or pay for a plan, what each one does, and how to block them.",
+  "h1": "Voice to Instrument cookie policy",
+  "heroText": "Voice to Instrument sets a small number of cookies. None are used for advertising.",
+  "ctas": [
+    {
+      "label": "Convert a melody",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-set",
+      "title": "Cookies this site sets",
+      "body": "Two kinds of cookies are used.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "Keeps you logged in after you sign in, so your plan and allowance are recognised when you record."
+        },
+        {
+          "title": "Checkout",
+          "body": "Stripe sets its own cookies on the payment pages so a purchase can be completed. See Stripe's policy for those."
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "You can delete or block cookies in your browser settings.",
+      "items": [
+        {
+          "title": "What changes if you block them",
+          "body": "The tool still converts in your browser without cookies. Signing in and buying a plan need them."
+        },
+        {
+          "title": "Other tracking",
+          "body": "No advertising or social media trackers run on the site. If that changes, this page will be updated first."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
