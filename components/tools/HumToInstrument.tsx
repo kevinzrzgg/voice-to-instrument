@@ -246,7 +246,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
 
   function download(format: "wav" | "midi") {
     if (!rawNotes) return;
-    const blob = format === "wav" && result ? new Blob([encodeWav(result)], { type: "audio/wav" }) : new Blob([encodeMidi(rawNotes)], { type: "audio/midi" });
+    const blob = format === "wav" && result ? new Blob([encodeWav(result)], { type: "audio/wav" }) : new Blob([encodeMidi(rawNotes, 500000, instrument, key ?? "C major")], { type: "audio/midi" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
