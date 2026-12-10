@@ -54,7 +54,7 @@
         },
         {
           "title": "Adjust the notes if needed",
-          "body": "If quiet sounds became notes, lower Note sensitivity. If real notes are missing, raise it. Use Transpose to move the melody up or down."
+          "body": "If quiet sounds became notes, set Note sensitivity to Strict. If real notes are missing, set it to Loose. Use Transpose to move the melody up or down."
         },
         {
           "title": "Listen to the result",

@@ -51,7 +51,7 @@ async function runFlow(ctx, label, file, real) {
   const more = page.getByRole("button", { name: /more options/i });
   if (await more.count()) { await more.first().click(); add(`${label}: more options`, await page.getByText(/sensitivity/i).first().isVisible(), "options expanded"); }
   const slider = page.locator('#tool input[type="range"]').first();
-  if (await slider.count()) { await slider.focus(); await page.keyboard.press("ArrowRight"); add(`${label}: sensitivity slider`, true, "keyboard step"); }
+  if (await slider.count()) { await slider.focus(); await page.keyboard.press("ArrowRight"); add(`${label}: sensitivity select`, true, "keyboard step"); }
   const t0 = Date.now();
   await page.locator('#tool button:not([aria-disabled="true"])', { hasText: /^Convert this recording$|^Convert$/i }).first().click();
   let progress = false;
