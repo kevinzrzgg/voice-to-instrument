@@ -299,7 +299,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
   const playDuration = playing === "original" ? buffer?.duration ?? 0 : duration;
 
   return (
-    <div ref={toolRef} className="vt-console" data-tool="hum-to-instrument" data-capability="hum-to-instrument" data-state={dataState} data-tool-id="hum-to-instrument" aria-labelledby={`${id}label`}>
+    <div ref={toolRef} className="vt-console" data-tool="hum-to-instrument" data-capability="hum-to-instrument" data-operation="tool-spec" data-state={dataState} data-tool-id="hum-to-instrument" aria-labelledby={`${id}label`}>
       <p id={`${id}label`} className="vt-tool-label">{t.toolLabel}</p>
       <div className="vt-grid">
         <div className="vt-inputs">
@@ -345,7 +345,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
             <div className="vt-options" data-options>
               <div className="vt-field">
                 <label htmlFor="sensitivity">{t.sensitivityLabel}: <output htmlFor="sensitivity">{sensitivity}</output></label>
-                <input id="sensitivity" type="range" min="0" max="100" value={sensitivity} onChange={(e) => setSensitivity(Number(e.target.value))} />
+                <input id="sensitivity" type="range" data-tool-input="sensitivity" min="0" max="100" value={sensitivity} onChange={(e) => setSensitivity(Number(e.target.value))} />
                 <p className="vt-hint">{t.sensitivityHint}</p>
               </div>
               <div className="vt-field">
@@ -358,7 +358,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
               </div>
             </div>
           ) : null}
-          <button type="button" className="vt-btn vt-btn-primary vt-convert" data-primary aria-disabled={!ready} aria-busy={status === "working"} onClick={pressPrimary}>
+          <button type="button" className="vt-btn vt-btn-primary vt-convert" data-primary data-jtbd-action aria-disabled={!ready} aria-busy={status === "working"} onClick={pressPrimary}>
             {status === "working" ? <span className="vt-progress-inline" aria-hidden="true" /> : null}
             {status === "working" ? t.working : hasRecording ? t.start : t.convertNotReady}
           </button>
