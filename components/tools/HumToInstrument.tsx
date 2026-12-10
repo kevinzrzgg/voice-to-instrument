@@ -292,7 +292,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
   const playDuration = playing === "original" ? buffer?.duration ?? 0 : duration;
 
   return (
-    <div ref={toolRef} className="vt-console" data-tool="hum-to-instrument" data-capability="hum-to-instrument" data-state={dataState} data-tool-id="hum-to-instrument" aria-labelledby={`${id}label`}>
+    <div ref={toolRef} className="vt-console" data-tool="hum-to-instrument" data-capability="hum-to-instrument" data-operation="tool-spec" data-state={dataState} data-tool-id="hum-to-instrument" aria-labelledby={`${id}label`}>
       <p id={`${id}label`} className="vt-tool-label">{t.toolLabel}</p>
       <div className="vt-grid">
         <div className="vt-inputs">
