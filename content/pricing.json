@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan opens all 24 instruments. Yearly plans are shown with their monthly price.",
+      "body": "Every plan opens all 24 instruments. Yearly plans are shown with their monthly price. The conversion itself is the same on every plan: see [how voice to instrument works](/how-it-works/).",
       "items": [
         {
           "title": "Plus",

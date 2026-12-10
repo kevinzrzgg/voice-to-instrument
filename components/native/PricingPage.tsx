@@ -71,7 +71,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         </div>
         <p className="vt-in-terms">{intro}</p>
 
-        {rest.map((s) =>
+        <p className="vt-in-terms">
+          {prose(
+            "Cancel any time from your account and keep what you paid for until the period ends. A full refund within 14 days of a charge if you have not used its paid allowance, as set out on the [refund policy page](/refund/).",
+          )}
+        </p>
+
+{rest.map((s) =>
           s.id === "faq" ? (
             <section className="vt-in-sec" key={s.id} id={s.id}>
               <h2>{s.title}</h2>
@@ -100,6 +106,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
 
         <section className="vt-in-closing" id="back">
           <h2>{t.closingTitle}</h2>
+          <p>
+            New to the converter? See{" "}
+            <a href="/how-it-works/">how the voice-to-instrument converter works</a>, step
+            by step.
+          </p>
           <a className="vt-btn vt-convert" href="/#tool">{t.closingAction}</a>
         </section>
       </div>

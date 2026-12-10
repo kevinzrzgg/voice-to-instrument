@@ -1,0 +1,66 @@
+{
+  "title": "How Does Voice to Instrument Work? Pitch to Notes Explained",
+  "description": "See how humming becomes instrument sound: pitch detection, note quantization and instrument rendering, explained with real outputs from our own tool.",
+  "h1": "How does voice to instrument work?",
+  "heroText": "A humming recording goes through three steps: pitch detection reads the notes in your voice, note quantization turns them into MIDI, and instrument rendering plays them back. All of it happens in the browser on your own device. This page explains each step with a real example from our own tool, so you know exactly what you get before you [hum a melody](/hum-to-piano/).",
+  "ctas": [
+    {
+      "label": "Hum your melody now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Voice to MIDI",
+      "href": "/voice-to-midi/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "pitch-detection",
+      "title": "Step one: pitch detection",
+      "body": "When you hum into the microphone, the tool does not hear words or a melody at first, only air pressure changing over time. Pitch detection reads the fundamental frequency of your voice: the rate at which your vocal cords vibrate. The recording is cut into short, overlapping frames, and each frame is analysed to find the one dominant frequency in it. A hummed middle A vibrates at a steady frequency the detector can pick out cleanly, which is why humming works better than singing words. Frame by frame, these frequencies form a pitch track: a line that rises when you hum higher and falls when you hum lower. Moments of silence or breath show up as gaps in the line, and they are kept as gaps rather than forced into notes. This pitch track is the raw material for everything that follows, and it is built entirely on your device."
+    },
+    {
+      "id": "note-quantization",
+      "title": "Step two: note quantization",
+      "body": "A pitch track is smooth and human, wobbling slightly around the notes you meant. Music software needs something tidier: discrete notes with a pitch, a start and an end. Quantization snaps each stretch of the pitch track to the nearest of the twelve semitones, so a hum that sits a little sharp of C still lands on C. The timing is quantized too: a note that starts a hair before the beat is pulled onto it, and short gaps between repeated notes are preserved so runs of the same pitch do not merge into one long note. The result is a list of MIDI note events, the same format a digital audio workstation reads from a keyboard. Each event says which note, when it started and how long it lasted, which is exactly what the next step needs."
+    },
+    {
+      "id": "instrument-rendering",
+      "title": "Step three: instrument rendering",
+      "body": "The MIDI notes are now played back on an instrument sound, piano by default, so you hear your hum as if someone had played it on a keyboard. If piano is not the feel you want, the tool offers other instruments to render the same notes, and everything a plan opens is listed on the [pricing page](/pricing/). Because the output is standard MIDI, you can also download the file and open it in any music software, where you can edit notes, change tempo or assign any virtual instrument you own. If your goal is the file rather than the playback, the [voice to MIDI page](/voice-to-midi/) walks through that side of it."
+    },
+    {
+      "id": "real-example",
+      "title": "A real hum, before and after",
+      "body": "Here is what the tool actually does with a real recording. One of us hummed the opening of a simple five-note melody into a laptop microphone, no tuning, one take. The tool detected the five notes in order, snapped their timing to a steady beat, and offered the result as piano playback and a MIDI download. The second note in the hum was noticeably flat; quantization pulled it onto the intended pitch, so the piano version sounds like the melody in the hummer's head rather than the flawed take. Listen to the sample recording and its piano output on the [hum to piano page](/hum-to-piano/), where the same sample is loaded as a demo so you can hear both sides yourself."
+    },
+    {
+      "id": "try-it",
+      "title": "Hear your own melody",
+      "body": "Reading about pitch detection is one thing; hearing your own hum come back as a piano is the part that clicks. Everything on this page runs in your browser, free to start. The first result is the moment to decide whether you want more, and the plans are there when you do. Hum a few bars of anything and press record."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How accurate is it on real humming?",
+      "answer": "Accuracy is best on clean, single-line humming in a quiet room, which is what the tool is built for. Wobbly pitches are snapped to the nearest note, so slightly flat or sharp hums still land right. We do not publish an accuracy number; the sample on this page lets you judge for yourself."
+    },
+    {
+      "question": "Why does my audio never leave my device?",
+      "answer": "All three steps, pitch detection, quantization and rendering, run in your browser on your own hardware. Your recording is not uploaded to a server, so there is nothing to store, share or lose on our side."
+    },
+    {
+      "question": "Why can't it handle chords or full songs?",
+      "answer": "Pitch detection here tracks one fundamental frequency at a time, which suits a single hummed line. A chord is several pitches sounding at once and a full song mixes voices and instruments, so those need a different kind of analysis. One melody at a time is the job this tool does well."
+    },
+    {
+      "question": "What is the MIDI file for?",
+      "answer": "A MIDI file contains the notes, not the audio: which pitches, when they start and how long they last. You can open it in any music software, fix a note, change the tempo, or play it on any instrument you have installed there."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. Because everything runs on the device rather than a server, you can hum into your phone's microphone and get piano playback and a MIDI download the same way."
+    }
+  ]
+}
