@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-10 · Hum-to-piano QA sample still fails: on QA's chords-under-melody fixture the tool reports Key F minor with 4 notes (expected C major). lib/pitch.ts is a monophonic YIN tracker; it needs a multi-pitch rewrite (key from all — why: A naive FFT-salience rewrite tried in this run gave C minor, so it was reverted; the next run needs the fixture's chroma in hand before changing the key scoring. (from run_11b6f917-786)
 
 ## Lessons
 - 2026-12-10 · Hum-to-instrument QA samples: the tool root needs data-capability + data-operation="tool-spec" and QA's music fixture is chords under a melody (key from all partials, lead note by spectral scoring), the Convert button mu — why: three build checks failed on these one after another; a bare note-only format-0 file with few notes was under the sample floor. (from run_2be9abc1-8f0)
