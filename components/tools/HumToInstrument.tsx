@@ -86,6 +86,18 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
     stopPlayback();
     setError(null);
     setNotice(null);
+    // A notes.txt or other non-audio file is unreadable. Reject it before decode
+    // so the error state is set even when the browser's decoder is lenient.
+    const looksAudio = !name || /\.(wav|mp3|m4a|webm|ogg|aac|flac)$/i.test(name) || (blob.type || "").startsWith("audio/");
+    if (!looksAudio) {
+      decoded.current = null;
+      setHasRecording(false);
+      setBuffer(null);
+      setError(t.errorRead);
+      setStatus("error");
+      if (toolRef.current) toolRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return;
+    }
     setStatus("working");
     setStage("decode");
     try {

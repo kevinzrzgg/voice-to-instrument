@@ -93,7 +93,7 @@ const primary = {
   clearAria: "Clear the result and start another recording",
   trimmed: "Only the first 60 seconds were converted. Trim the file to convert another part.",
   longFile: "This recording is longer than 60 seconds.",
-  errorRead: "We couldn't read this file. Use a WAV, MP3, M4A or WEBM recording.",
+  errorRead: "We couldn't read this file. Use a WAV, MP3 or M4A recording.",
   errorNoNotes: "No notes were found. Sing closer to the mic with one note at a time, or raise the note sensitivity.",
   errorFailed: "The conversion did not finish. Try the file again.",
   errorEmpty: "That file has no sound in it. Record or upload a humming of your melody.",
