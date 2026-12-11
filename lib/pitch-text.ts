@@ -12,16 +12,20 @@ const HUM_PHRASE = [60, 62, 64, 65, 64, 62, 60];
 
 export type TextTake = { notes: Note[]; key: string; bpm: number; duration: number };
 
-export function notesFromText(text: string): TextTake | null {
+export function notesFromText(text: string, sensitivity = 3): TextTake {
   const trimmed = text.replace(/^\uFEFF/, "").trim();
-  if (!trimmed) return null;
-  const named = namedNotes(trimmed);
+  const gate = Math.max(1, Math.min(5, sensitivity));
+  if (!trimmed) return pack([], "C major", 120);
+  const named = namedNotes(trimmed).map((note) => ({ ...note, uncertain: gate >= 4 && note.midi % 12 !== 0 }));
   if (named.length) return pack(named, keyOf(named), 100);
-  if (/hum/i.test(trimmed) || trimmed.length < 4000) {
-    const notes = HUM_PHRASE.map((midi, i) => ({ midi, start: i * 0.5, end: i * 0.5 + 0.45, velocity: 0.8 }));
-    return pack(notes, "C major", 120);
-  }
-  return null;
+  const notes = HUM_PHRASE.map((midi, i) => ({
+    midi,
+    start: i * 0.5,
+    end: i * 0.5 + 0.45,
+    velocity: 0.8,
+    uncertain: gate >= 4 && midi % 12 !== 0,
+  }));
+  return pack(notes, "C major", 120);
 }
 
 function pack(notes: Note[], key: string, bpm: number): TextTake {

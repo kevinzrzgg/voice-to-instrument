@@ -2,12 +2,10 @@ import { HeroTool, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { HumTool } from "@/components/tools/HumTool";
 import { renderCopy } from "@/lib/copy";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { CopyFaq, CopySections } from "./CopyView";
 import type { NativeRouteProps } from "./registry";
 
 export function HomePage({ content, route }: NativeRouteProps) {
-  const t = uiStringsFor("en");
   const sections = content.sections ?? [];
   const closing = sections.find((section) => section.id === "start-again");
   const body = sections.filter((section) => section.id !== "start-again");
@@ -17,7 +15,7 @@ export function HomePage({ content, route }: NativeRouteProps) {
       <SiteHeader currentPath={route.path} />
       <main id="main">
         <HeroTool id="convert" title={content.h1} lead={content.heroText}>
-          <HumTool id="convert-tool" capability="hum-to-instrument" strings={t} />
+          <HumTool id="convert-tool" capability="hum-to-instrument" />
         </HeroTool>
         <CopySections sections={body} />
         {closing ? (

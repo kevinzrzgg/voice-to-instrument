@@ -50,6 +50,18 @@
 .brand { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; font-weight: 700; }
 .brand-logo { display: block; width: 28px; height: 28px; }
 .vt-prose { max-width: 68ch; }
+.vt-tool { display: grid; gap: 12px; }
+.vt-file { display: grid; gap: 6px; font-weight: 700; }
+.vt-file input { min-height: 44px; }
+.vt-progress { height: 8px; background: #d7d0c4; border-radius: 999px; overflow: hidden; }
+.vt-progress span { display: block; height: 100%; background: #c42b22; }
+.vt-stage { margin: 6px 0 0; }
+.vt-error { margin: 0; color: #7a1d16; font-weight: 700; }
+.vt-result { display: grid; gap: 12px; }
+.vt-roll { display: block; width: 100%; height: auto; background: #fff8f4; border-radius: 8px; }
+.vt-meta { margin: 0; }
+.vt-play { display: flex; flex-wrap: wrap; gap: 8px; }
+.vt-play button, .vt-result a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: #c42b22; color: #fff8f4; border: 0; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .vt-back { font-weight: 700; }
 .vt-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .vt-plan { background: var(--surface); color: var(--ink); padding: 20px; border-radius: 12px; }

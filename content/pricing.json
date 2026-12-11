@@ -3,40 +3,7 @@
   "description": "Plans for people who want a paid cloud result after trying the free hum converter. Monthly prices show first; yearly cards bill once a year.",
   "h1": "Voice to Instrument pricing",
   "heroText": "These plans are for people who have tried [hum to piano](/hum-to-piano/) or [Voice to Instrument](/) and want a paid result.",
-  "ctas": [
-    {
-      "label": "Start Plus",
-      "href": "/checkout/",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Plus yearly",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus_yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Studio",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Studio yearly",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio_yearly",
-      "provider": "stripe"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "plans",

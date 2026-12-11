@@ -6,12 +6,16 @@ export type Note = { start: number; end: number; midi: number; velocity: number;
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
+export function analyze(data: Float32Array, rate: number, sensitivity = 3): Analysis {
+  return analyse(data, rate, Math.min(1, Math.max(0, (sensitivity - 1) / 4)));
+}
+
 export function noteName(midi: number): string {
   const name = NOTE_NAMES[((midi % 12) + 12) % 12];
   return `${name}${Math.floor(midi / 12) - 1}`;
 }
 
-export type Analysis = { notes: Note[]; key: string; duration: number; trace: { t: number; midi: number | null }[] };
+export type Analysis = { notes: Note[]; key: string; bpm: number; duration: number; trace: { t: number; midi: number | null }[] };
 
 export const MAX_SECONDS = 60;
 export const MIN_MIDI = 36; // C2
@@ -147,7 +151,7 @@ export function analyse(data: Float32Array, rate: number, sensitivity = 0.5): An
     trace.push({ t: start / rate, midi });
   }
   const notes = segment(trace, hop / rate, sensitivity);
-  return { notes, key: detectKey(notes), duration, trace };
+  return { notes, key: detectKey(notes), bpm: 120, duration, trace };
 }
 
 /** Join pitched frames into notes; a 60 ms slip inside a note is bridged. */

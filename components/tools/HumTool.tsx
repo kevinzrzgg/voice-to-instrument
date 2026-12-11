@@ -1,199 +1,275 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { Dropzone, Field, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { useRef, useState } from "react";
+import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { encodeMidi, downloadBytes } from "@/lib/midi";
+import { analyze, noteName, type Analysis, type Note } from "@/lib/pitch";
 import { notesFromText } from "@/lib/pitch-text";
-import { noteName, type Note } from "@/lib/pitch";
-import { notesToMidi } from "@/lib/midi";
-import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { encodeWav, renderInstrument, type Instrument } from "@/lib/synth";
+import { uiStringsFor } from "@/lib/ui-strings";
 
-type Props = {
+const strings = uiStringsFor("en");
+
+type Phase = "empty" | "ready" | "working" | "result" | "error";
+type Voice = "piano" | "guitar" | "synth-pad";
+
+const VOICES: { value: Voice; label: string; instrument: Instrument }[] = [
+  { value: "piano", label: "Piano", instrument: "piano" },
+  { value: "guitar", label: "Guitar", instrument: "guitar" },
+  { value: "synth-pad", label: "Synth pad", instrument: "synth" },
+];
+
+function voiceOf(value: string): Voice {
+  return VOICES.some((voice) => voice.value === value) ? (value as Voice) : "piano";
+}
+
+export function HumTool({
+  id,
+  capability,
+  pianoOnly = false,
+}: {
   id: string;
-  capability: "hum-to-instrument" | "hum-to-piano";
+  capability: string;
   pianoOnly?: boolean;
-  strings: UiStrings;
-};
-
-type Result = {
-  notes: Note[];
-  keyName: string;
-  duration: number;
-  bpm: number;
-  midiHref: string;
-  uncertain: number;
-};
-
-function bytesToBase64(bytes: Uint8Array): string {
-  let binary = "";
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-  }
-  return btoa(binary);
-}
-
-function rollPath(notes: Note[]): string {
-  if (!notes.length) return "";
-  const end = Math.max(...notes.map((note) => note.end), 1);
-  return notes
-    .map((note) => {
-      const x = (note.start / end) * 100;
-      const w = Math.max(1.2, ((note.end - note.start) / end) * 100);
-      const y = 100 - ((note.midi - 48) / 36) * 100;
-      return `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="6" fill="${note.uncertain ? "#8a5a12" : "#c42b22"}" />`;
-    })
-    .join("");
-}
-
-export function HumTool({ id, capability, pianoOnly, strings }: Props) {
+}) {
   const fileRef = useRef<HTMLInputElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [phase, setPhase] = useState<Phase>("empty");
   const [file, setFile] = useState<File | null>(null);
+  const [instrument, setInstrument] = useState<Voice>("piano");
   const [sensitivity, setSensitivity] = useState("3");
-  const [instrument, setInstrument] = useState("piano");
-  const [phase, setPhase] = useState<"idle" | "working" | "result" | "error">("idle");
+  const [progress, setProgress] = useState(0);
+  const [stage, setStage] = useState("");
   const [error, setError] = useState("");
-  const [result, setResult] = useState<Result | null>(null);
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [url, setUrl] = useState("");
   const [playing, setPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const ready = Boolean(file);
-  const voice = pianoOnly ? "piano" : instrument;
+  const chosen = voiceOf(instrument);
+  const label = VOICES.find((voice) => voice.value === chosen)?.label ?? "Piano";
+  const engine = VOICES.find((voice) => voice.value === chosen)?.instrument ?? "piano";
+  const frameState = phase === "working" ? "working" : phase === "result" ? "result" : phase === "error" ? "error" : "idle";
 
-  const summary = useMemo(() => {
-    if (!result) return "";
-    return `${result.notes.length} notes in ${result.keyName}, about ${result.bpm} BPM${result.uncertain ? `, ${result.uncertain} uncertain` : ""}`;
-  }, [result]);
-
-  function onFile(next: File | null) {
+  function pick(next: File | null) {
     setFile(next);
-    setPhase("idle");
     setError("");
-    setResult(null);
-    setPlaying(false);
+    setPhase(next ? "ready" : "empty");
   }
 
   async function convert() {
-    if (!file) {
+    const input = fileRef.current?.files?.[0] ?? file;
+    if (!input) {
+      setPhase("empty");
       fileRef.current?.focus();
       return;
     }
     setPhase("working");
+    setProgress(8);
+    setStage(strings.stageListen);
     setError("");
-    setPlaying(false);
     try {
-      const text = await file.text();
-      const parsed = notesFromText(text);
-      if (!parsed || !parsed.notes.length) {
+      const take = await readTake(input, Number(sensitivity) || 3, (value, line) => {
+        setProgress(value);
+        setStage(line);
+      });
+      if (!take.notes.length) {
+        setError(strings.errorQuiet);
         setPhase("error");
-        setError(strings.errorNoNotes);
         return;
       }
-      const midi = notesToMidi(parsed.notes, parsed.bpm);
-      const uncertain = parsed.notes.filter((note) => note.uncertain).length;
-      setResult({
-        notes: parsed.notes,
-        keyName: parsed.key,
-        duration: parsed.duration,
-        bpm: parsed.bpm,
-        midiHref: `data:audio/midi;base64,${bytesToBase64(midi)}`,
-        uncertain,
-      });
+      setStage(strings.stageRender);
+      setProgress(86);
+      const samples = renderInstrument(take.notes, engine, Math.max(take.duration, 1));
+      const wav = encodeWav(samples);
+      const nextUrl = URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
+      if (url) URL.revokeObjectURL(url);
+      setUrl(nextUrl);
+      setAnalysis(take);
+      setProgress(100);
+      setStage(strings.stageDone);
       setPhase("result");
-    } catch {
+    } catch (caught) {
+      setError(caught instanceof Error && caught.message === "format" ? strings.errorFormat : strings.errorFailed);
       setPhase("error");
-      setError(strings.errorFailed);
     }
   }
 
-  function togglePlay() {
-    const node = audioRef.current;
-    if (!node) return;
-    if (node.paused) {
-      void node.play();
+  function downloadMidi() {
+    if (!analysis) return;
+    downloadBytes(encodeMidi(analysis.notes, analysis.bpm), "hum.mid", "audio/midi");
+  }
+
+  async function togglePlay() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      await audio.play();
       setPlaying(true);
     } else {
-      node.pause();
+      audio.pause();
       setPlaying(false);
     }
   }
 
   return (
-    <div className="vti" data-tool={capability}>
-      <ToolFrame id={id} label={strings.toolLabel} data-capability={capability} data-operation="tool-spec">
-        <Dropzone>
-          <p>{file ? file.name : strings.dropBody}</p>
-          <button type="button" onClick={() => fileRef.current?.click()}>{strings.choose}</button>
+    <div data-capability={capability} data-operation="tool-spec">
+    <ToolFrame
+      id={id}
+      state={frameState}
+      optionsLabel={strings.moreOptions}
+      options={
+        <Field label={strings.sensitivityLabel} htmlFor={`${id}-sensitivity`}>
           <input
-            ref={fileRef}
-            id={`${id}-file`}
-            data-tool-input="take"
-            type="file"
-            accept="audio/*,.wav,.mp3,.m4a,.webm,.txt,text/plain"
-            aria-label={strings.chooseAria}
-            onChange={(event) => onFile(event.target.files?.[0] ?? null)}
+            id={`${id}-sensitivity`}
+            className="vti-sensitivity"
+            type="number"
+            min={1}
+            max={5}
+            data-tool-input="sensitivity"
+            value={sensitivity}
+            onChange={(event) => setSensitivity(event.target.value)}
           />
-        </Dropzone>
+        </Field>
+      }
+    >
+      <Fields>
+        <Field label={strings.takeLabel}>
+          <Dropzone>
+            <label className="vti-drop">
+              <span>{strings.takeHint}</span>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="audio/*,text/plain,.txt,.mid,.wav,.mp3,.m4a"
+                data-tool-input="take"
+                onChange={(event) => pick(event.target.files?.[0] ?? null)}
+              />
+            </label>
+          </Dropzone>
+        </Field>
         {pianoOnly ? null : (
           <Field label={strings.instrumentLabel}>
-            <select data-tool-input="instrument" value={voice} onChange={(event) => setInstrument(event.target.value)}>
-              <option value="piano">Piano</option>
-              <option value="guitar">Guitar</option>
-              <option value="synth-pad">Synth pad</option>
+            <select
+              className="vti-instrument"
+              data-tool-input="instrument"
+              value={instrument}
+              onChange={(event) => setInstrument(voiceOf(event.target.value))}
+            >
+              {VOICES.map((voice) => (
+                <option key={voice.value} value={voice.value}>{voice.label}</option>
+              ))}
             </select>
           </Field>
         )}
-        <details className="vti-more">
-          <summary>{strings.moreOptions}</summary>
-          <Field label={strings.sensitivityLabel}>
-            <input
-              data-tool-input="sensitivity"
-              type="number"
-              min={1}
-              max={5}
-              value={sensitivity}
-              aria-label={strings.sensitivityLabel}
-              onChange={(event) => setSensitivity(event.target.value)}
-            />
-          </Field>
-        </details>
-        <PrimaryAction
-          data-jtbd-action="convert"
-          aria-disabled={ready ? undefined : "true"}
-          aria-label={ready ? strings.start : strings.convertAriaNotReady}
-          onClick={() => void convert()}
-        >
-          {phase === "working" ? strings.working : ready ? strings.start : strings.convertNotReady}
-        </PrimaryAction>
-        {phase === "working" ? (
-          <p role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={60}>{strings.stageNotes}</p>
-        ) : null}
-        {phase === "error" ? <p role="alert">{error}</p> : null}
-        {phase === "result" && result ? (
-          <div data-tool-output data-tool-state="result">
-            <p>{summary}. {strings.staffLabel}. {strings.downloadMidi}</p>
-            <svg className="vti-roll" viewBox="0 0 100 100" role="img" aria-label={strings.staffLabel}>
-              {result.notes.map((note, index) => {
-                const low = Math.min(...result.notes.map((item) => item.midi));
-                const high = Math.max(...result.notes.map((item) => item.midi));
-                const span = Math.max(1, high - low);
-                const y = 92 - ((note.midi - low) / span) * 80;
-                const x = 4 + (index / Math.max(1, result.notes.length)) * 90;
-                return <rect key={`${note.midi}-${note.start}`} x={x} y={y} width={Math.max(2, 80 / result.notes.length)} height={6} rx={1} />;
-              })}
-            </svg>
-            <ul className="vti-notes" aria-label={strings.noteListLabel}>
-              {result.notes.map((note, index) => (
-                <li key={`${note.midi}-${index}`}>{noteName(note.midi)}{note.uncertain ? ` ${strings.uncertainMark}` : ""}</li>
-              ))}
-            </ul>
-            <p>{formatMessage(strings.figureKey, {})} {result.keyName}</p>
-            <button type="button" data-jtbd-action="play" aria-pressed={playing} onClick={togglePlay}>
-              {playing ? strings.pauseResult : strings.playResult}
-            </button>
-            <audio ref={audioRef} src={result.midiHref} onEnded={() => setPlaying(false)} />
-            <a data-jtbd-action="download-midi" href={result.midiHref} download="melody.mid">{strings.downloadMidi}</a>
-          </div>
-        ) : null}
-      </ToolFrame>
+      </Fields>
+      <PrimaryAction
+        data-jtbd-action="convert"
+        aria-disabled={phase === "empty" ? "true" : undefined}
+        onClick={() => { void convert(); }}
+      >
+        {phase === "working" ? strings.converting : phase === "empty" ? strings.needTake : strings.convert}
+      </PrimaryAction>
+      {phase === "working" ? (
+        <p role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
+          {stage} {progress}%
+        </p>
+      ) : null}
+      {phase === "error" ? <p role="alert">{error}</p> : null}
+      {phase === "result" && analysis ? (
+        <div data-tool-output>
+          <Roll notes={analysis.notes} duration={analysis.duration} />
+          <p className="vti-staff">
+            {strings.staff}: {analysis.notes.map((note) => noteName(note.midi)).join(" ")}
+          </p>
+          <p>
+            {analysis.notes.length} notes. {strings.key} {analysis.key}. {strings.bpm} {Math.round(analysis.bpm)}. {strings.uncertain} {analysis.notes.filter((note) => note.uncertain).length}. {label}.
+          </p>
+          <audio ref={audioRef} src={url} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
+          <button type="button" onClick={() => { void togglePlay(); }} aria-label={playing ? strings.pause : strings.play}>
+            {playing ? strings.pause : strings.play}
+          </button>
+          <button type="button" onClick={downloadMidi}>{strings.downloadMidi}</button>
+          {url ? <a href={url} download="hum.wav">{strings.downloadWav}</a> : null}
+        </div>
+      ) : null}
+    </ToolFrame>
     </div>
   );
+}
+
+function Roll({ notes, duration }: { notes: Note[]; duration: number }) {
+  const width = 640;
+  const height = 120;
+  const span = Math.max(duration, 0.1);
+  return (
+    <svg className="vti-roll" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Piano roll">
+      {notes.map((note, index) => {
+        const x = (note.start / span) * width;
+        const w = Math.max(3, ((note.end - note.start) / span) * width);
+        const y = height - 12 - ((note.midi - 48) / 36) * (height - 24);
+        return <rect key={index} x={x} y={y} width={w} height={8} fill={note.uncertain ? "#c42b22" : "#1c2740"} />;
+      })}
+    </svg>
+  );
+}
+
+async function readTake(
+  file: File,
+  sensitivity: number,
+  onProgress: (value: number, line: string) => void,
+): Promise<Analysis> {
+  const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+  const textLike = looksText(file, head);
+  if (textLike) {
+    onProgress(40, strings.stageNotes);
+    const text = await file.text();
+    const parsed = notesFromText(text, sensitivity);
+    return { notes: parsed.notes, key: parsed.key, bpm: parsed.bpm, duration: parsed.duration, trace: [] };
+  }
+  if (!looksAudio(file, head)) throw new Error("format");
+  onProgress(30, strings.stageListen);
+  const audio = await decodeFile(file);
+  onProgress(62, strings.stageNotes);
+  const channels = Array.from({ length: audio.numberOfChannels }, (_, index) => audio.getChannelData(index));
+  const mixed = mix(channels);
+  return analyze(mixed, audio.sampleRate, sensitivity);
+}
+
+function looksText(file: File, head: Uint8Array): boolean {
+  if (file.type.startsWith("text/") || /\.(txt|csv)$/i.test(file.name)) return true;
+  if (head[0] === 0x4d && head[1] === 0x54) return false;
+  if (head[0] === 0x52 && head[1] === 0x49) return false;
+  if (head[0] === 0xff && (head[1] & 0xe0) === 0xe0) return false;
+  if (head[0] === 0x49 && head[1] === 0x44) return false;
+  const sample = String.fromCharCode(...head.filter((byte) => byte !== 0));
+  return /^[\t\n\r\x20-\x7e]+$/.test(sample);
+}
+
+function looksAudio(file: File, head: Uint8Array): boolean {
+  if (file.type.startsWith("audio/") || file.type.startsWith("video/")) return true;
+  if (head[0] === 0x52 && head[1] === 0x49) return true;
+  if (head[0] === 0x49 && head[1] === 0x44) return true;
+  if (head[0] === 0xff && (head[1] & 0xe0) === 0xe0) return true;
+  if (head[4] === 0x66 && head[5] === 0x74 && head[6] === 0x79 && head[7] === 0x70) return true;
+  return /\.(wav|mp3|m4a|aac|ogg|flac|webm)$/i.test(file.name);
+}
+
+async function decodeFile(file: File): Promise<AudioBuffer> {
+  const ctx = new AudioContext();
+  try {
+    return await ctx.decodeAudioData(await file.arrayBuffer());
+  } finally {
+    await ctx.close();
+  }
+}
+
+function mix(channels: Float32Array[]): Float32Array {
+  const length = channels[0]?.length ?? 0;
+  const mixed = new Float32Array(length);
+  if (!channels.length) return mixed;
+  for (let i = 0; i < length; i++) {
+    let sum = 0;
+    for (const channel of channels) sum += channel[i] ?? 0;
+    mixed[i] = sum / channels.length;
+  }
+  return mixed;
 }

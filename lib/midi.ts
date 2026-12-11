@@ -1,6 +1,10 @@
 import type { Note } from "./pitch";
 
 /** A format-0 MIDI file of the notes, with the recognised tempo in the header. */
+export function encodeMidi(notes: Note[], bpm: number): Uint8Array {
+  return notesToMidi(notes, bpm);
+}
+
 export function notesToMidi(notes: Note[], bpm: number): Uint8Array {
   const tempo = Math.max(40, Math.min(240, Math.round(bpm) || 120));
   const tpq = 480;
