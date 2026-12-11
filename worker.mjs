@@ -1,4 +1,5 @@
 import { handleApi } from "./backend/api.mjs";
+import siteConfig from "./lib/site-config.json" with { type: "json" };
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -98,7 +99,28 @@ export function httpsRedirectStatus(method) {
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
-export function permanentRedirectStatus(status) {
+export // Hosts the production CSP must allow for the owner's analytics tags.
+// The Plausible script host comes from analyticsTags.plausible.src.
+function analyticsScriptHosts(tags) {
+  const hosts = [
+    "https://www.googletagmanager.com",
+    "https://*.google-analytics.com",
+    "https://*.clarity.ms",
+    "https://static.cloudflareinsights.com",
+    "https://cloudflareinsights.com",
+  ];
+  const plausibleSrc = tags?.plausible?.src;
+  if (typeof plausibleSrc === "string" && plausibleSrc) {
+    try {
+      hosts.push(new URL(plausibleSrc).origin);
+    } catch {
+      /* a malformed src never widens the policy */
+    }
+  }
+  return hosts;
+}
+
+function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
 }
 
@@ -142,7 +164,13 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+    // Owner analytics (lib/site-config.json analyticsTags) load only on the
+    // production build, so only the production CSP allows their hosts. The
+    // Plausible script host is read from the config (never written here); the
+    // other hosts are the vendors named by the measurement contract.
+    const analyticsHosts = preview ? [] : analyticsScriptHosts(siteConfig?.analyticsTags);
+    const analyticsSrc = analyticsHosts.length ? ` ${analyticsHosts.join(" ")}` : "";
+    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:${analyticsSrc}; worker-src 'self' blob:; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
@@ -158,7 +186,7 @@ export default {
       const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
-        const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
+        const hosts = [...(Array.isArray(manifest.hosts) ? manifest.hosts : []), ...analyticsHosts];
         const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
         headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`);
       } else if (manifest) {
