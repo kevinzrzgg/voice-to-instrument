@@ -1,8 +1,9 @@
 "use client";
 
-import { AccountArea } from "@/components/AccountArea";
+import { usePathname } from "next/navigation";
 import { Footer, Header } from "@/components/Layout";
-import { siteConfig } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
+import { siteConfig as defaultConfig } from "@/lib/site-config";
 
 const NAV = [
   { label: "Hum to Piano", href: "/hum-to-piano/" },
@@ -25,30 +26,31 @@ function ChromeLink({ href, label, path }: { href: string; label: string; path: 
   );
 }
 
-export function SiteHeader({ currentPath }: { currentPath: string }) {
-  const logo = siteConfig.brandLogo ? (
-    <img src={siteConfig.brandLogo} alt={siteConfig.brandName} className="brand-logo" width={28} height={28} />
+export function SiteHeader({ config = defaultConfig, currentPath }: { config?: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname() || currentPath || "/";
+  const logo = config.brandLogo ? (
+    <img src={config.brandLogo} alt={config.brandName} className="brand-logo" width={28} height={28} />
   ) : null;
-  const links = NAV.map((item) => <ChromeLink key={item.href} {...item} path={currentPath} />);
+  const items = config.nav.length ? config.nav : NAV;
+  const links = items.map((item) => <ChromeLink key={item.href} {...item} path={pathname} />);
   return (
     <Header
       brand={
-        <a href="/" className="brand" aria-current={current(currentPath, "/") ? "page" : undefined}>
+        <a href="/" className="brand" aria-current={current(pathname, "/") ? "page" : undefined}>
           {logo}
-          <span className="brand-wordmark">{siteConfig.brandName}</span>
+          <span className="brand-wordmark">{config.brandName}</span>
         </a>
       }
       links={links}
-      actions={<AccountArea layout="menu" labels={{ account: "Account", plan: (name) => `Plan: ${name}`, signIn: "Sign in", signOut: "Sign out", comingSoon: "Sign-in coming soon", manage: "Manage subscription", upgrade: "Upgrade" }} />}
       menuLabel="Menu"
     />
   );
 }
 
-export function SiteFooter() {
-  const groups = siteConfig.footerGroups ?? [];
+export function SiteFooter({ config = defaultConfig }: { config?: SiteConfig }) {
+  const groups = config.footerGroups ?? [];
   return (
-    <Footer smallprint={siteConfig.footerNote}>
+    <Footer smallprint={config.footerNote}>
       {groups.map((group) => (
         <nav key={group.title} aria-label={group.title}>
           <h2>{group.title}</h2>

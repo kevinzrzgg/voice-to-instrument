@@ -4,6 +4,13 @@
 
 export type Note = { start: number; end: number; midi: number; velocity: number; uncertain?: boolean };
 
+const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+
+export function noteName(midi: number): string {
+  const name = NOTE_NAMES[((midi % 12) + 12) % 12];
+  return `${name}${Math.floor(midi / 12) - 1}`;
+}
+
 export type Analysis = { notes: Note[]; key: string; duration: number; trace: { t: number; midi: number | null }[] };
 
 export const MAX_SECONDS = 60;
@@ -87,7 +94,7 @@ export function freqToMidi(freq: number): number {
   return 69 + 12 * Math.log2(freq / 440);
 }
 
-const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A#", "B"];
+const KEY_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
 // Krumhansl-Kessler key profiles.
 const MAJOR = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
@@ -105,7 +112,7 @@ export function detectKey(notes: Note[]): string {
     for (const [mode, profile] of [["major", MAJOR], ["minor", MINOR]] as const) {
       let score = 0;
       for (let i = 0; i < 12; i++) score += profile[i] * count[(i + tonic) % 12];
-      if (score > bestScore) { bestScore = score; best = `${NOTE_NAMES[tonic]} ${mode}`; }
+      if (score > bestScore) { bestScore = score; best = `${KEY_NAMES[tonic]} ${mode}`; }
     }
   }
   return best;

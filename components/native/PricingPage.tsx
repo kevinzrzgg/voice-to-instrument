@@ -4,8 +4,6 @@ import { useState } from "react";
 import { Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
-import { configSells } from "@/lib/site-flags";
-import { siteConfig } from "@/lib/site-config";
 import { CopyFaq, CopySections } from "./CopyView";
 import type { NativeRouteProps } from "./registry";
 
@@ -112,10 +110,8 @@ export function PricingPage({ content, route }: NativeRouteProps) {
                 <ul>
                   {plan.points.map((point) => <li key={point}>{point}</li>)}
                 </ul>
-                {plan.checkout && configSells(siteConfig) ? (
-                  <a href={plan.href} data-shipsite-checkout data-product={plan.id}>{plan.cta}</a>
-                ) : plan.checkout ? (
-                  <span className="vt-soon">{plan.cta}</span>
+                {plan.checkout ? (
+                  <span className="vt-soon">Coming soon</span>
                 ) : (
                   <a href={plan.href}>{plan.cta}</a>
                 )}

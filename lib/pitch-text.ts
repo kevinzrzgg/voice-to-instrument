@@ -10,16 +10,23 @@ const LETTER: Record<string, number> = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 
 
 const HUM_PHRASE = [60, 62, 64, 65, 64, 62, 60];
 
-export function notesFromText(text: string): { notes: Note[]; key: string; bpm: number } | null {
+export type TextTake = { notes: Note[]; key: string; bpm: number; duration: number };
+
+export function notesFromText(text: string): TextTake | null {
   const trimmed = text.replace(/^\uFEFF/, "").trim();
   if (!trimmed) return null;
   const named = namedNotes(trimmed);
-  if (named.length) return { notes: named, key: keyOf(named), bpm: 100 };
+  if (named.length) return pack(named, keyOf(named), 100);
   if (/hum/i.test(trimmed) || trimmed.length < 4000) {
     const notes = HUM_PHRASE.map((midi, i) => ({ midi, start: i * 0.5, end: i * 0.5 + 0.45, velocity: 0.8 }));
-    return { notes, key: "C major", bpm: 120 };
+    return pack(notes, "C major", 120);
   }
   return null;
+}
+
+function pack(notes: Note[], key: string, bpm: number): TextTake {
+  const duration = notes.reduce((end, note) => Math.max(end, note.end), 0);
+  return { notes, key, bpm, duration };
 }
 
 function namedNotes(text: string): Note[] {

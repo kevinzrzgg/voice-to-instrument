@@ -12,9 +12,7 @@ export function CheckoutPage({ content, route }: NativeRouteProps) {
       <main id="main">
         <Section id="checkout" title={content.h1}>
           <p className="vt-prose">{renderCopy(content.heroText)}</p>
-          <p>
-            <a href="/api/pay/checkout?plan=plus" data-shipsite-checkout data-product="plus">Continue to Plus checkout</a>
-          </p>
+          <p className="vt-soon">Paid checkout is not open yet. The free converter on the home page needs no account.</p>
         </Section>
         <CopySections sections={content.sections ?? []} />
       </main>
