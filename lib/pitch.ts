@@ -2,7 +2,7 @@
 // that line is in. Pure functions on a mono Float32 signal: no DOM, so they
 // run in a worker and are easy to test.
 
-export type Note = { start: number; end: number; midi: number; velocity: number };
+export type Note = { start: number; end: number; midi: number; velocity: number; uncertain?: boolean };
 
 export type Analysis = { notes: Note[]; key: string; duration: number; trace: { t: number; midi: number | null }[] };
 

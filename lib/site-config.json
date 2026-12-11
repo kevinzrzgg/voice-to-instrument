@@ -1054,6 +1054,12 @@
 },
   "fontLinks": ["https://fonts.googleapis.com/css2?family=Literata:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
   "ogImage": "/images/humming-into-phone-mic.png",
+  "nav": [
+    { "label": "Hum to Piano", "href": "/hum-to-piano/" },
+    { "label": "Pricing", "href": "/pricing/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
   {
