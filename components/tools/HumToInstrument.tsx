@@ -358,7 +358,7 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
               </div>
             </div>
           ) : null}
-          <button type="button" className="vt-btn vt-btn-primary vt-convert" data-primary data-jtbd-action aria-disabled={!ready} aria-busy={status === "working"} onClick={pressPrimary}>
+          <button type="button" className="vt-btn vt-btn-primary vt-convert" data-primary data-jtbd-action aria-busy={status === "working"} onClick={pressPrimary}>
             {status === "working" ? <span className="vt-progress-inline" aria-hidden="true" /> : null}
             {status === "working" ? t.working : hasRecording ? t.start : t.convertNotReady}
           </button>

@@ -111,8 +111,7 @@ main .vt-btn-secondary:hover{background:var(--text);color:var(--background);bord
 .vt-convert{width:100%;min-height:56px;background:var(--accent);color:var(--on-field);border-color:var(--accent)}
 .vt-convert:hover{background:#A0144C;border-color:#A0144C}
 .vt-convert:active{background:#7E0F3A;transform:translateY(1px)}
-.vt-convert[aria-disabled=true]{opacity:.5;cursor:not-allowed}
-.vt-convert[aria-disabled=true]:hover{background:var(--accent)}
+.vt-convert:disabled{opacity:.5;cursor:not-allowed}
 .vt-convert[aria-busy=true]{background:#5A0F2C;border-color:#5A0F2C}
 .vt-field{display:grid;gap:var(--space-2)}
 .vt-field label,.vt-seek span{font-weight:700}
