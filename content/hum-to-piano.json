@@ -18,7 +18,7 @@
   "updated": "11 Dec 2026",
   "sections": [
     {
-      "id": "hum-first",
+      "id": "about",
       "title": "Hum first, hear the piano at once",
       "body": "Hum a melody to piano notes without an account. The converter sits at the top of this page, so the first thing you do is hum, not read a guide.",
       "steps": [
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "id": "record-or-upload",
+      "id": "worked-example",
       "title": "Record or upload",
       "body": "Use the microphone, or drop a file you already have. Both paths feed the same piano line.",
       "items": [
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "id": "side-by-side",
+      "id": "reading-notes",
       "title": "Voice and piano side by side",
       "body": "After the conversion you hear the recording and the piano on the same result, so you can judge the line before you keep it.",
       "items": [
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "id": "sensitivity-transpose",
+      "id": "before-you-play",
       "title": "Sensitivity and transpose",
       "body": "More options, beside the recording, holds the two settings that change the line. They stay collapsed until you open them.",
       "items": [
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "id": "download",
+      "id": "get-piano-notes",
       "title": "Download WAV or MIDI",
       "body": "When the line sounds right, take it with you. Both files are that same piano line, not an arrangement and not a recording of your voice.",
       "items": [
@@ -112,7 +112,7 @@
         },
         {
           "title": "MIDI",
-          "body": "Download MIDI is the note list for another music app. Apps that open a MIDI file can play it, and you pick the instrument sound there."
+          "body": "A MIDI file keeps pitch, start and length for each note, and nothing of the room or the voice. Open it where you want a different instrument sound."
         },
         {
           "title": "Start another",
@@ -142,7 +142,7 @@
             "observedAt": "2026-12-11"
           },
           {
-            "cells": ["MIDI file", "A single-line MIDI file for another music app"],
+            "cells": ["MIDI file", "Pitch, start and length for each note, with no room sound"],
             "status": "working",
             "recordKey": "piano-midi",
             "observedAt": "2026-12-11"
@@ -152,7 +152,7 @@
       }
     },
     {
-      "id": "after-free",
+      "id": "not-this-page",
       "title": "What happens after the free 60 seconds",
       "body": "The free converter runs on your device and keeps piano only. A longer take, a cleaner cloud line, and the other instrument sounds are paid plans. Prices are the plan prices, shown here from the same catalog as the pricing page. Nothing is for sale until checkout is connected; the plans stay marked coming soon, and the free tool does not ask you to sign in.",
       "items": [
@@ -182,7 +182,7 @@
     },
     {
       "question": "How do I get hum to piano notes I can play?",
-      "answer": "Record or upload, then read the note list beside the piano roll. Download MIDI if you want the same notes in another app."
+      "answer": "Record or upload, then read the note list beside the piano roll. A leap stays a leap: the list does not fill the notes between two pitches. A free take stops at 60 seconds; the rest of a longer hum is not in the list."
     },
     {
       "question": "Is there a phone app?",
@@ -245,7 +245,7 @@
             "name": "How do I get hum to piano notes I can play?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Record or upload, then read the note list beside the piano roll. Download MIDI if you want the same notes in another app."
+              "text": "Record or upload, then read the note list beside the piano roll. A leap stays a leap: the list does not fill the notes between two pitches. A free take stops at 60 seconds; the rest of a longer hum is not in the list."
             }
           },
           {

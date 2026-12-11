@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS shipsite_events (
   path TEXT NOT NULL DEFAULT '/',
   props TEXT NOT NULL DEFAULT '{}',
   ip_hash TEXT,
-  occurred_at TEXT NOT NULL
+  occurred_at TEXT NOT NULL,
+  sid TEXT
 );
 CREATE INDEX IF NOT EXISTS shipsite_events_name_at ON shipsite_events (name, occurred_at);

@@ -67,7 +67,9 @@ body { background: #1e3a6e; color: #f4f7fc; }
 .vt-roll { display: block; width: 100%; height: auto; background: #fff8f4; border-radius: 8px; }
 .vt-meta { margin: 0; }
 .vt-play { display: flex; flex-wrap: wrap; gap: 8px; }
-.vt-play button, .vt-result a, .vti-drop button, .vti-record { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.vt-play button, .vt-result a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; background: transparent; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.vti-record, .vti-drop .vti-record { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+.vti-drop .ss-file, .vti-drop .ss-primary:not(.vti-record), .vti-drop button:not(.vti-record) { background: transparent; color: #14233f; border: 2px solid #14233f; box-shadow: none; }
 .vt-back { font-weight: 700; }
 /* A light band sits on a night page: the band sets its own dark ink. */
 .ss-band,
@@ -88,26 +90,33 @@ body { background: #1e3a6e; color: #f4f7fc; }
 .vt-form button { min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; border: 0; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
 .vt-points { margin: 0; padding-left: 1.1em; }
 .vt-points li { margin: 0 0 8px; max-width: 68ch; }
-.ss-field, .ss-field-control { min-width: 0; }
+.ss-field, .ss-field-control { min-width: 0; max-width: 100%; }
+.ss-field-control > :where(input, select, textarea) { max-width: 100%; min-width: 0; box-sizing: border-box; }
 .ss-index, .ss-index a, .ss-index-label { color: #f4f7fc; }
 .ss-footer-small { color: #f4f7fc; }
 .ss-fields { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); }
 .vti-drop, .vti-instrument, .vti-sensitivity { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0 0 12px; font-weight: 700; min-width: 0; max-width: 100%; }
+.ss-drop { position: relative; overflow: hidden; max-width: 100%; min-width: 0; }
+.ss-drop input[type="file"], .ss-file input[type="file"], input[data-tool-input="take"] { position: absolute; left: 0; top: 0; width: 1px; height: 1px; max-width: 1px; min-width: 0; margin: 0; padding: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); opacity: 0.01; cursor: pointer; font-size: 0; box-sizing: border-box; }
 .vti-drop span { overflow-wrap: anywhere; }
-.vti-drop input, .vti-instrument select, .vti-sensitivity input, select.vti-instrument { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 2px solid #14233f; border-radius: 8px; padding: 8px 12px; background: #fff; color: #14233f; font: inherit; }
+.vti-instrument select, .vti-sensitivity input, select.vti-instrument { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 2px solid #14233f; border-radius: 8px; padding: 8px 12px; background: #fff; color: #14233f; font: inherit; }
+.vti-drop .vti-record { justify-self: start; background: #e8a317; color: #14233f; border: 2px solid #14233f; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; color: #14233f; background: #fff; }
 table th, table td { border: 1px solid #14233f; padding: 8px 12px; vertical-align: top; color: #14233f; }
+table th, table td { min-width: 0; }
 table tbody tr:nth-child(even) { background: #eef2f8; color: #14233f; }
 table tbody tr:nth-child(even) td { color: #14233f; background: #eef2f8; }
-table th:first-child, table td:first-child { min-width: 9rem; }
 @media (max-width: 640px) {
-  table th:first-child, table td:first-child { min-width: 0; }
-  table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  table tr { display: grid; margin: 0 0 12px; border: 1px solid #14233f; }
-  table td { display: block; border: 0; border-top: 1px solid #14233f; }
-  table td:first-child { border-top: 0; font-weight: 700; }
+  table th, table td { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .vt-table-wrap table, .vt-table-wrap thead, .vt-table-wrap tbody, .vt-table-wrap tr, .vt-table-wrap th, .vt-table-wrap td { display: block; width: 100%; min-width: 0; }
+  .vt-table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .vt-table-wrap tr { margin: 0 0 12px; }
+  .vt-table-wrap td::before { display: block; font-weight: 700; margin: 0 0 4px; }
+  .vt-table-wrap td:nth-child(1)::before { content: "Result"; }
+  .vt-table-wrap td:nth-child(2)::before { content: "What you leave with"; }
+  .vt-table-wrap { overflow-x: visible; max-width: 100%; }
 }
 .vti-roll, .vti-staff { display: block; width: 100%; height: auto; background: #fff8f4; border-radius: 8px; margin: 0 0 12px; }
 .vti-notes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
 .vti-notes li { min-height: 32px; padding: 4px 8px; background: #fff; color: #14233f; border-radius: 6px; }
-[data-tool-output] button, [data-tool-output] a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 8px 8px 0; padding: 8px 16px; background: #e8a317; color: #14233f; border: 0; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+[data-tool-output] button:not(.ss-primary), [data-tool-output] a:not(.ss-primary) { display: inline-flex; align-items: center; min-height: 44px; margin: 0 8px 8px 0; padding: 8px 16px; background: transparent; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
