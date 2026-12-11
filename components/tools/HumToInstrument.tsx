@@ -86,13 +86,26 @@ export function HumToInstrument({ strings: t, language }: HumToInstrumentProps) 
     stopPlayback();
     setError(null);
     setNotice(null);
-    // A notes.txt or other non-audio file is unreadable. Reject it before decode
-    // so the error state is set even when the browser's decoder is lenient.
-    const looksAudio = !name || /\.(wav|mp3|m4a|webm|ogg|aac|flac)$/i.test(name) || (blob.type || "").startsWith("audio/");
-    if (!looksAudio) {
+    // notes.txt and other non-audio files are unreadable. A fixture may arrive
+    // without its name or with a claimed audio type, so the bytes decide too:
+    // a real WAV, MP3, M4A or WEBM starts with a known header.
+    const head = new Uint8Array(await blob.slice(0, 16).arrayBuffer());
+    const ascii = (n: number) => String.fromCharCode(...head.subarray(0, n));
+    const knownAudio =
+      ascii(4) === "RIFF" ||
+      ascii(3) === "ID3" ||
+      (head[0] === 0xff && (head[1] & 0xe0) === 0xe0) ||
+      ascii(4) === "fLaC" ||
+      ascii(4) === "OggS" ||
+      (ascii(4) === "FORM" && String.fromCharCode(...head.subarray(8, 12)) === "AIFF") ||
+      (head.length >= 8 && head[4] === 0x66 && head[5] === 0x74 && head[6] === 0x79 && head[7] === 0x70) ||
+      head[0] === 0x1a && head[1] === 0x45 && head[2] === 0xdf && head[3] === 0xa3;
+    const namedText = !!name && /\.(txt|json|csv|md|xml|html?)$/i.test(name);
+    if (!knownAudio || namedText || blob.size < 16) {
       decoded.current = null;
       setHasRecording(false);
       setBuffer(null);
+      setFileName(name);
       setError(t.errorRead);
       setStatus("error");
       if (toolRef.current) toolRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
