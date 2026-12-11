@@ -1,25 +1,84 @@
 {
-  "title": "Refund Policy — Voice to Instrument",
-  "description": "Refund Policy for Voice to Instrument: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Voice to Instrument. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Voice to Instrument refunds",
+  "description": "How cancellation works at Voice to Instrument, what a paid period still covers, and what to include if a charge looks wrong.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Paid-period and charge questions for Voice to Instrument belong on this page. Begin from [your account](/account/).",
+  "ctas": [
+    {
+      "label": "Use the free converter",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "how-to-cancel",
+      "title": "How to cancel",
+      "body": "Finish cancellation before the renewal date shown on the account. Three steps are enough.",
+      "steps": [
+        {
+          "title": "Open the account",
+          "body": "Use the header to sign in, then open the account page."
+        },
+        {
+          "title": "Confirm cancel",
+          "body": "Confirm cancel on that page, and read the period end date before you confirm."
+        },
+        {
+          "title": "After the period ends",
+          "body": "When that period ends, cloud generations stop. You can still use the free tool on your device, with no sign-in and no count."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "next-charge",
+      "title": "The next charge",
+      "body": "The next charge is the plan price below. Allowance counts are on [pricing](/pricing/).",
+      "items": [
+        {
+          "title": "Plus",
+          "body": "If Plus continues, billing follows the offer: $1 your first month, for new customers. Then $12 a month, cancel anytime."
+        },
+        {
+          "title": "Plus yearly",
+          "body": "If you stay on Plus yearly, the next charge is $120 a year."
+        },
+        {
+          "title": "Studio",
+          "body": "If you stay on Studio, the next charge is $29 a month, or $290 a year on the yearly plan."
+        }
+      ]
+    },
+    {
+      "id": "question-a-charge",
+      "title": "Question a charge",
+      "body": "A mismatch between the charge and the price above is worth a look. Send the payment details, not your card number.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "[Write through the contact form](/contact/) with the date, the plan name, the amount charged, and the amount you expected."
+        },
+        {
+          "title": "Notes already returned",
+          "body": "If notes already came back, add the input length and the result you expected, even if the line was for guitar."
+        },
+        {
+          "title": "A local rule",
+          "body": "If a local rule requires a refund this page does not name, say which rule in that message."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-10"
+    "name": "Voice to Instrument refunds",
+    "description": "How cancellation works at Voice to Instrument, and what to include if a charge looks wrong.",
+    "url": "https://site.example/refund/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Voice to Instrument",
+      "url": "https://site.example/"
+    }
   }
 }

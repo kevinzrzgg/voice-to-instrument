@@ -1,0 +1,231 @@
+{
+  "title": "Hum to piano: Voice to Instrument",
+  "description": "Hum to piano and get notes you can read, play back, and save as a MIDI file. Free on your device, with no sign-up.",
+  "h1": "Hum to piano notes you can play",
+  "heroText": "Hum to piano turns a melody you hum into notes you can read and play on a piano, with playback of that line. It is free to try, and you do not need an account.",
+  "ctas": [
+    {
+      "label": "Get piano notes",
+      "href": "/hum-to-piano/",
+      "primary": true
+    },
+    {
+      "label": "See other instruments",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "about",
+      "title": "Hum to piano from a recording",
+      "body": "You hum into the microphone. The browser writes one piano line from the pitches it hears.",
+      "steps": [
+        {
+          "title": "Record the melody",
+          "body": "Hum one note at a time, a short phrase you could sing back. Hold each pitch long enough to hear it yourself. The recording stays in the browser. A take the microphone cannot hear cannot become notes."
+        },
+        {
+          "title": "Read the line",
+          "body": "You get a list of piano notes in the order you hummed them. You play that list with one hand. Two pitches hummed together are not written as a chord."
+        },
+        {
+          "title": "Hear it first",
+          "body": "Piano playback lets you hear the line before you sit at a keyboard. This page does not redraw one note for you."
+        },
+        {
+          "title": "Keep the MIDI file",
+          "body": "The MIDI file is that same line saved for other music software, and apps that open a MIDI file can play it. It is one piano line, not an arrangement and not a recording of your voice."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A short hum",
+      "body": "A separated hum is the phrase this page handles cleanly. Blurred notes may come back as one.",
+      "steps": [
+        {
+          "title": "Four slow notes",
+          "body": "Hum four pitches, each held about a beat, with a small gap between them. You should see four piano notes in that order, each lasting about as long as the hold."
+        },
+        {
+          "title": "A leap",
+          "body": "A jump from a low pitch to a high one stays a jump. The page does not fill in the notes between them."
+        },
+        {
+          "title": "A slide",
+          "body": "This page writes separate notes, not a slide between two pitches. Hum the two notes apart when you want both of them."
+        }
+      ]
+    },
+    {
+      "id": "reading-notes",
+      "title": "Reading the notes",
+      "body": "The list is what you play with your hands on a piano.",
+      "items": [
+        {
+          "title": "Find the key",
+          "body": "Each note is shown so you can find it on a piano. A low hum is a low key. The line is not moved into an easier octave."
+        },
+        {
+          "title": "Holds",
+          "body": "A long hold comes back as a long note, and a short hum comes back short. The list has no finger numbers."
+        },
+        {
+          "title": "One line only",
+          "body": "There is no second part written under the line. Your other hand can rest."
+        }
+      ],
+      "image": {
+        "src": "/images/how-to-hands-piano.png",
+        "alt": "Hands playing a piano keyboard",
+        "credit": "Pixabay via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/221569/pexels-photo-221569.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    },
+    {
+      "id": "before-you-play",
+      "title": "Before you play",
+      "body": "Play the line back in short pieces instead of the whole take at once.",
+      "steps": [
+        {
+          "title": "One breath",
+          "body": "Hum a phrase you can finish in one breath. A second phrase can be a second take, so the first line stays short enough to play."
+        },
+        {
+          "title": "Stop at the miss",
+          "body": "After playback, find the first note on the piano and play forward. Stop at the first miss and hum only that fragment again."
+        }
+      ]
+    },
+    {
+      "id": "not-this-page",
+      "title": "Not on this page",
+      "body": "This page writes a piano line from your hum. Other jobs are linked, not copied here.",
+      "items": [
+        {
+          "title": "Other instruments",
+          "body": "A guitar line, drums, or another single-line instrument lives on [Voice to Instrument](/). This page does not rewrite that job as piano notes."
+        },
+        {
+          "title": "Words",
+          "body": "Words you sing are not written down. The pitches still become piano notes."
+        },
+        {
+          "title": "Tune names",
+          "body": "You are not told the name of a tune you hummed. You only get the notes that were heard."
+        },
+        {
+          "title": "Cloud cleanup",
+          "body": "If the on-device line misses pitches, a paid plan uses a stronger cloud model and sends that recording to the site's server. Allowances sit on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "get-piano-notes",
+      "title": "Get piano notes",
+      "body": "Hum a short melody and read the line. [Get piano notes](/hum-to-piano/)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a phone app?",
+      "answer": "No separate app is offered, on a phone or a computer. Install nothing."
+    },
+    {
+      "question": "Should I wear headphones?",
+      "answer": "Headphones are not required. Wear them if piano playback would leak into the microphone and show up in the next take."
+    },
+    {
+      "question": "Does it name the musical key?",
+      "answer": "The page does not name a key or a scale. You decide how the notes sit under your hands."
+    },
+    {
+      "question": "What if other sound is in the room?",
+      "answer": "A radio, a second voice, or a piano already playing can be written into the line. Hum alone when you want only your melody."
+    },
+    {
+      "question": "What if the notes look wrong?",
+      "answer": "Write through the [contact form](/contact/). Include the hum you gave, the notes you got, and the notes you expected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Voice to Instrument",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://site.example/hum-to-piano/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Voice to Instrument",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Voice to Instrument",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Hum to piano",
+            "item": "https://site.example/hum-to-piano/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is there a phone app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No separate app is offered, on a phone or a computer. Install nothing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I wear headphones?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Headphones are not required. Wear them if piano playback would leak into the microphone and show up in the next take."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it name the musical key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The page does not name a key or a scale. You decide how the notes sit under your hands."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if other sound is in the room?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A radio, a second voice, or a piano already playing can be written into the line. Hum alone when you want only your melody."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the notes look wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the contact form. Include the hum you gave, the notes you got, and the notes you expected."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

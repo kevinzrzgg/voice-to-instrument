@@ -1,62 +1,46 @@
 {
-  "title": "Voice to Instrument privacy policy",
-  "description": "What Voice to Instrument keeps when you hum a melody, sign in, pay for a plan or send a message, and how to ask for it to be deleted.",
-  "h1": "Voice to Instrument privacy policy",
-  "heroText": "This policy explains what Voice to Instrument keeps when you [turn a recording into an instrument](/), pay for a plan or write a message, and how to ask for it to be deleted.",
+  "title": "Privacy: Voice to Instrument",
+  "description": "How Voice to Instrument handles a recording on your device, a cloud generation, and a message you send through the form.",
+  "h1": "Privacy",
+  "heroText": "This page says what happens to a recording, a cloud generation, and a message you send.",
   "ctas": [
     {
-      "label": "Convert a melody",
-      "href": "/",
+      "label": "Ask for deletion",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "collected",
-      "title": "What is kept",
-      "body": "Only what the service needs is kept.",
-      "items": [
-        {
-          "title": "Your audio",
-          "body": "The recording you make with your microphone is used to find the notes of your melody and create the MIDI file. It is not sold or shared."
-        },
-        {
-          "title": "Your account",
-          "body": "When you sign in, your email address and login details are stored so your plan can be recognised."
-        },
-        {
-          "title": "Payments",
-          "body": "Checkout is handled by Stripe. Card details go to Stripe and are never stored on this site."
-        },
-        {
-          "title": "Messages",
-          "body": "What you write through the [contact form](/contact/) is kept so the question can be answered."
-        }
-      ]
+      "id": "on-your-device",
+      "title": "On your device",
+      "body": "The free result is made on your device. That file is never uploaded."
     },
     {
-      "id": "rights",
-      "title": "Your choices",
-      "body": "You control what is held about you.",
-      "items": [
-        {
-          "title": "Delete or export",
-          "body": "Ask through the contact form to delete your account and recordings or to receive a copy of your data."
-        },
-        {
-          "title": "Cookies",
-          "body": "Which cookies the site sets is listed in the [cookie policy](/cookies/)."
-        }
-      ]
+      "id": "cloud-generations",
+      "title": "Cloud generations",
+      "body": "Each cloud generation sends your input to the site's server so a stronger cloud model can clean it. Cloud generations are sold on paid plans only, with allowances on [Pricing](/pricing/)."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "messages-and-accounts",
+      "title": "Messages and accounts",
+      "body": "The contact form keeps your message for the owner, and an account is created when you buy. The payment provider handles the card, so do not send card numbers through the [contact form](/contact/)."
+    },
+    {
+      "id": "deletion",
+      "title": "Deletion and cookies",
+      "body": "To ask for deletion, use the contact form and say what to delete. Cookie details are on the [cookies page](/cookies/), and this page does not state how long a message is kept."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Privacy: Voice to Instrument",
+    "url": "https://site.example/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Voice to Instrument",
+      "url": "https://site.example/"
+    }
   }
 }

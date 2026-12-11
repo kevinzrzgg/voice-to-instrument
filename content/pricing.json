@@ -1,117 +1,173 @@
 {
-  "title": "Voice to Instrument converter pricing: Plus and Studio plans",
-  "description": "Compare the Voice to Instrument converter plans: Plus and Studio, monthly or yearly, plus a one-time lifetime plan. See what each plan includes before you pay.",
+  "title": "Pricing: Voice to Instrument",
+  "description": "Plans for people who want a paid cloud result after trying the free hum converter. Monthly prices show first; yearly cards bill once a year.",
   "h1": "Voice to Instrument pricing",
-  "heroText": "These plans are for anyone who hums or sings a melody into a microphone and wants it back as a MIDI file to download and edit. Try the tool free first on the [Voice to Instrument home page](/), then pick a plan when you need more. Plans are not on sale yet; the converter is free to use today.",
+  "heroText": "These plans are for people who have tried [hum to piano](/hum-to-piano/) or [Voice to Instrument](/) and want a paid result.",
   "ctas": [
     {
-      "label": "Try it free",
-      "href": "/",
-      "primary": true
+      "label": "Start Plus",
+      "href": "/checkout/",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Plus yearly",
+      "href": "/checkout/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plus_yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio",
+      "href": "/checkout/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio yearly",
+      "href": "/checkout/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio_yearly",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan opens all 24 instruments. Yearly plans are shown with their monthly price.",
+      "body": "Monthly prices are shown first. Secure checkout, and you can cancel anytime.",
       "items": [
         {
           "title": "Plus",
-          "body": "$1 for your first month for new customers. Regular price $6 a month, charged from the second month on. For regular use: more monthly usage, up to 200 conversions a day and recordings up to 5 minutes long."
+          "body": "$1 your first month, for new customers. Then $12 a month, cancel anytime. A stronger cloud model cleans pitches the on-device reading missed. 200 cloud generations a month."
         },
         {
           "title": "Plus yearly",
-          "body": "$5 a month, save 17%. Billed $60 yearly. The same allowance as the monthly Plus plan, paid once a year."
-        },
-        {
-          "title": "Plus Lifetime",
-          "body": "$49 once. The Plus allowance, paid a single time."
+          "body": "$10 a month, save 17%, billed $120 yearly. 200 cloud generations a month."
         },
         {
           "title": "Studio",
-          "body": "$14 a month. For long takes and heavy days: up to 600 conversions a day and recordings up to 15 minutes long."
+          "body": "$29 a month. For people who convert many melodies. 600 cloud generations a month."
         },
         {
           "title": "Studio yearly",
-          "body": "$11.67 a month, save 17%. Billed $140 yearly. The Studio allowance, paid once a year."
+          "body": "$24.17 a month, save 17%, billed $290 yearly. 600 cloud generations a month."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "Read across a row to see where the plans differ.",
+      "title": "Compare plans",
+      "body": "Yearly cards match the monthly plan beside them, and this table separates the free path from the paid plans.",
       "table": {
-        "caption": "Plan limits",
+        "caption": "Plan differences",
         "columns": [
-          "Limit",
+          "Difference",
+          "Free",
           "Plus",
           "Studio"
         ],
         "rows": [
           {
             "cells": [
-              "Monthly usage",
-              "6,000",
-              "20,000"
-            ]
+              "Where it runs",
+              "On your device",
+              "On the site's server",
+              "On the site's server"
+            ],
+            "status": "working",
+            "recordKey": "where-it-runs",
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
-              "Conversions per day",
-              "200",
-              "600"
-            ]
+              "What is sent",
+              "That file is never uploaded",
+              "Your input is sent",
+              "Your input is sent"
+            ],
+            "status": "working",
+            "recordKey": "what-is-sent",
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
-              "Longest recording",
-              "300 seconds",
-              "900 seconds"
-            ]
+              "Account",
+              "No sign-in",
+              "Sign-in comes with buying",
+              "Sign-in comes with buying"
+            ],
+            "status": "working",
+            "recordKey": "account",
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
-              "How you pay",
-              "Monthly, yearly or once for Lifetime",
-              "Monthly or yearly"
-            ]
+              "Free cloud trial",
+              "None",
+              "None",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "cloud-trial",
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://site.example/pricing/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-10"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers on choosing, paying and cancelling."
+      "body": "Charging, cancelling, and refunds are answered below."
     }
   ],
   "faq": [
     {
-      "question": "Which plan suits singing a long line, such as a guitar riff, note by note?",
-      "answer": "Choose by length: the comparison table above lists the longest recording each plan takes. If your take fits within Plus, there is no reason to pay for Studio."
+      "question": "What happens if I cancel?",
+      "answer": "Cancelling stops the next renewal. You keep the plan until the end of the period you already paid. Money already charged is covered on [Refunds](/refund/)."
     },
     {
-      "question": "How does the yearly billing work?",
-      "answer": "You pay the yearly price once at checkout and the plan runs for twelve months. It renews at the end of that period unless you cancel first."
+      "question": "Do you refund a charge I did not use?",
+      "answer": "This page does not add a money-back window. The terms that apply are on [Refunds](/refund/). If a charge looks wrong, use the [contact form](/contact/) and include the plan name and the date."
     },
     {
-      "question": "Can I cancel, and what happens to my MIDI file downloads?",
-      "answer": "Yes, cancel anytime from your account. Your plan keeps running until the end of the period you paid for. MIDI files you already downloaded are yours to keep in any music software."
+      "question": "Is a yearly plan twelve monthly bills?",
+      "answer": "No. A yearly card is one charge for the year, shown as a monthly equivalent. It is not twelve separate monthly charges."
     },
     {
-      "question": "What does the Lifetime plan include?",
-      "answer": "Plus Lifetime is paid once and never renews. It includes the same allowance as Plus with no monthly bill."
+      "question": "What if this month's cloud allowance is used up?",
+      "answer": "The tool says the allowance is used and does not fake a result. You can move to the larger plan, or use the free path, which does not spend a cloud generation."
     },
     {
-      "question": "What is the refund policy?",
-      "answer": "Charges are handled as described on the [refund policy page](/refund/). If a charge looks wrong, write through the [contact page](/contact/) with the date and amount."
+      "question": "Does the intro price apply to a yearly card?",
+      "answer": "Only the monthly Plus card has an intro price. Yearly cards charge their yearly amount from the first day."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/pricing/#webpage",
+        "url": "https://site.example/pricing/",
+        "name": "Pricing: Voice to Instrument",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Voice to Instrument",
+          "url": "https://site.example/"
+        }
+      },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -134,42 +190,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which plan suits singing a long line, such as a guitar riff, note by note?",
+            "name": "What happens if I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Choose by length: the comparison table above lists the longest recording each plan takes. If your take fits within Plus, there is no reason to pay for Studio."
+              "text": "Cancelling stops the next renewal. You keep the plan until the end of the period you already paid. Money already charged is covered on the refunds page."
             }
           },
           {
             "@type": "Question",
-            "name": "How does the yearly billing work?",
+            "name": "Do you refund a charge I did not use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You pay the yearly price once at checkout and the plan runs for twelve months. It renews at the end of that period unless you cancel first."
+              "text": "This page does not add a money-back window. The terms that apply are on the refunds page. If a charge looks wrong, use the contact form and include the plan name and the date."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I cancel, and what happens to my MIDI file downloads?",
+            "name": "Is a yearly plan twelve monthly bills?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, cancel anytime from your account. Your plan keeps running until the end of the period you paid for. MIDI files you already downloaded are yours to keep in any music software."
+              "text": "No. A yearly card is one charge for the year, shown as a monthly equivalent. It is not twelve separate monthly charges."
             }
           },
           {
             "@type": "Question",
-            "name": "What does the Lifetime plan include?",
+            "name": "What if this month's cloud allowance is used up?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Plus Lifetime is paid once and never renews. It includes the same allowance as Plus with no monthly bill."
+              "text": "The tool says the allowance is used and does not fake a result. You can move to the larger plan, or use the free path, which does not spend a cloud generation."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the refund policy?",
+            "name": "Does the intro price apply to a yearly card?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Charges are handled as described on the refund policy page. If a charge looks wrong, write through the contact page with the date and amount."
+              "text": "Only the monthly Plus card has an intro price. Yearly cards charge their yearly amount from the first day."
             }
           }
         ]

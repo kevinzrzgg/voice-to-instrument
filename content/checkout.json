@@ -1,0 +1,73 @@
+{
+  "title": "Voice to Instrument checkout",
+  "description": "Checkout at Voice to Instrument charges the cloud plan you selected. The amount is shown before you pay. Free conversion is not billed here.",
+  "h1": "Checkout",
+  "heroText": "Checkout is the payment step for a Voice to Instrument cloud plan. Nothing on the free converter is billed here.",
+  "ctas": [
+    {
+      "label": "Choose a plan to pay",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-pay",
+      "title": "What you pay",
+      "body": "Match the plan name to one row below before you pay.",
+      "items": [
+        {
+          "title": "Plus",
+          "body": "Plus includes 200 cloud generations a month. The intro offer is $1 your first month, for new customers. Then $12 a month, cancel anytime."
+        },
+        {
+          "title": "Plus yearly",
+          "body": "Plus yearly is a single charge of $120 a year, not a monthly bill."
+        },
+        {
+          "title": "Studio",
+          "body": "Studio is $29 a month and includes 600 cloud generations a month."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "Studio yearly is a single charge of $290 a year."
+        }
+      ]
+    },
+    {
+      "id": "after-payment",
+      "title": "After you pay",
+      "body": "Stripe collects the payment. A successful payment includes sign-in and starts that plan's cloud generations.",
+      "items": [
+        {
+          "title": "If the amount differs",
+          "body": "If the amount on the payment screen is not the price above, go back to [pricing](/pricing/) and pick the plan again."
+        },
+        {
+          "title": "Not a software license",
+          "body": "This charge does not include music software. You download the MIDI file from the tool once a result is ready."
+        },
+        {
+          "title": "Later",
+          "body": "Later cancellation is explained on [refunds](/refund/). For a charge question, [write through the contact form](/contact/) with the plan name, date, and amount."
+        },
+        {
+          "title": "Terms",
+          "body": "Paying means you accept the [terms](/terms/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Voice to Instrument checkout",
+    "description": "Checkout at Voice to Instrument charges the cloud plan you selected. The amount is shown before you pay.",
+    "url": "https://site.example/checkout/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Voice to Instrument",
+      "url": "https://site.example/"
+    }
+  }
+}

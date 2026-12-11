@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-11 · Home first-screen render cannot run: the owner's Cloudflare browser is held (included hours used or cloud checks off) and the site runner cannot serve. — why: render_draft returned owner_browser_unavailable:cloud_browser_held twice this design run, so the home draft was aligned to the contract in source only. (from run_73311ebd-f04-design)
 - 2026-12-10 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec:hum-to-instrument:sample:hum-to-piano:tool_input_missing:sensitivity — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_25b8f3de-0c7)
 - 2026-12-10 · Hum-to-piano QA sample still fails: on QA's chords-under-melody fixture the tool reports Key F minor with 4 notes (expected C major). lib/pitch.ts is a monophonic YIN tracker; it needs a multi-pitch rewrite (key from all — why: A naive FFT-salience rewrite tried in this run gave C minor, so it was reverted; the next run needs the fixture's chroma in hand before changing the key scoring. (from run_11b6f917-786)
 
