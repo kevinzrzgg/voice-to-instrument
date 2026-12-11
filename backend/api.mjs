@@ -312,11 +312,6 @@ async function contact(request, env) {
 // ---- analytics events and conversion proof ----
 // A browser event is evt_ + 16 hex. Payment events (purchase, refund, checkout_*)
 // are written by the Worker itself with evs_ and are never accepted here.
-async function sha(value) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
-  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
 const BROWSER_EVENT = new Set(["page_view", "tool_open", "tool_job", "output_showcase", "paywall_view", "checkout_click", "task_start", "task_complete", "task_error", "export", "paywall_shown", "cta_click"]);
 const PAYMENT_EVENT = /^(purchase|refund|checkout_started|checkout_completed|checkout_abandoned)$/;
 

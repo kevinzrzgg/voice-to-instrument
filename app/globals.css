@@ -91,9 +91,10 @@ body { background: #1e3a6e; color: #f4f7fc; }
 .vti-drop, .vti-instrument, .vti-sensitivity { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0 0 12px; font-weight: 700; min-width: 0; max-width: 100%; }
 .vti-drop span { overflow-wrap: anywhere; }
 .vti-drop input, .vti-instrument select, .vti-sensitivity input, select.vti-instrument { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 2px solid #14233f; border-radius: 8px; padding: 8px 12px; background: #fff; color: #14233f; font: inherit; }
-table { border-collapse: separate; border-spacing: 0; width: 100%; }
-table th, table td { border: 1px solid #14233f; padding: 8px 12px; vertical-align: top; }
-table tbody tr:nth-child(even) { background: #eef2f8; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; color: #14233f; background: #fff; }
+table th, table td { border: 1px solid #14233f; padding: 8px 12px; vertical-align: top; color: #14233f; }
+table tbody tr:nth-child(even) { background: #eef2f8; color: #14233f; }
+table tbody tr:nth-child(even) td { color: #14233f; background: #eef2f8; }
 table th:first-child, table td:first-child { min-width: 9rem; }
 @media (max-width: 640px) {
   table th:first-child, table td:first-child { min-width: 0; }
