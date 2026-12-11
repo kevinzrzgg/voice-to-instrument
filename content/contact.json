@@ -1,55 +1,55 @@
 {
-  "title": "Contact Voice to Instrument",
-  "description": "Report a wrong note, a MIDI file that will not load, a billing question or a privacy request. Tell Voice to Instrument what happened and what you expected.",
+  "title": "Contact: Voice to Instrument",
+  "description": "Write to the owner of Voice to Instrument through the form on this page. Include what you tried and what you expected.",
   "h1": "Contact Voice to Instrument",
-  "heroText": "Use the form on this page to write to Voice to Instrument, an independent site run by its owner. Messages reach the owner directly. For plan prices, see the [pricing page](/pricing/) first.",
+  "heroText": "Write through the form on this page. Voice to Instrument is an independent site run by its owner, and the site keeps your message for that owner.",
   "ctas": [
     {
-      "label": "Convert a melody",
-      "href": "/",
+      "label": "Write a message",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to write about",
-      "body": "One kind of message per request helps it get answered faster.",
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A message is easier to act on when it names the page and what you expected.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Say what you sang or hummed, roughly how long the recording was, and what you expected: for example, a MIDI note that landed a step too high, or a download that would not open."
+          "title": "A result looks wrong",
+          "body": "Include the input you gave and the result you expected, plus the notes you got. Name the page, such as [hum to piano](/hum-to-piano/)."
         },
         {
-          "title": "A missing feature or instrument",
-          "body": "Name the instrument or the file format you hoped for, and what you wanted to do with the result, such as loading it into your guitar tab software."
+          "title": "A missing feature",
+          "body": "Name the job you wanted done and what the page did instead. How the free tool works is on [Voice to Instrument](/), unless a result looks wrong."
         },
         {
-          "title": "A plan or billing question",
-          "body": "Include the plan name, the date of the charge and the amount. Card details are not needed and should never be sent."
+          "title": "A plan or a charge",
+          "body": "Include the plan name and whether you are asking about a charge, a cancellation, or a receipt. Plan details are on [Pricing](/pricing/)."
         },
         {
-          "title": "A privacy request",
-          "body": "Ask to see or delete the information held about you. The [privacy policy](/privacy/) describes what is kept."
+          "title": "Privacy or deletion",
+          "body": "Say what you want deleted. If you bought a plan, include the account email you used at checkout. Do not send a card number."
         }
       ]
     },
     {
       "id": "cannot-help",
-      "title": "What this site cannot help with",
-      "body": "Some requests need someone else.",
+      "title": "What we cannot help with",
+      "body": "Some requests cannot be handled from this form.",
       "items": [
         {
-          "title": "Fixing your microphone or browser",
-          "body": "If nothing records, try another browser or check that the microphone is allowed. The site cannot diagnose your hardware remotely."
+          "title": "A take that never left your device",
+          "body": "A recording that was not uploaded cannot be recovered from this form. Hum it again on the page where you made it."
         },
         {
-          "title": "Using other music software",
-          "body": "Questions about a digital audio workstation belong to that program's support."
+          "title": "Another company's product",
+          "body": "This form cannot change imitone, VoiceToInstrument.ai, or VoiceToInstrument.com. Those are separate products."
         },
         {
-          "title": "Identifying a song",
-          "body": "The tool turns your voice into notes. It does not recognise an existing recording."
+          "title": "A set reply time",
+          "body": "The owner reads what the form keeps. This page does not promise a reply by a clock time."
         }
       ]
     }
@@ -58,14 +58,16 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Contact Voice to Instrument",
-    "description": "How to reach Voice to Instrument and what to include in a message.",
+    "url": "https://site.example/contact/",
     "author": {
       "@type": "Organization",
-      "name": "Voice to Instrument"
+      "name": "Voice to Instrument",
+      "url": "https://site.example/"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Voice to Instrument"
+      "name": "Voice to Instrument",
+      "url": "https://site.example/"
     }
   }
 }

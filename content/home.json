@@ -1,275 +1,323 @@
 {
-  "title": "Voice to Instrument: Hum a Melody, Hear It Played Free",
-  "description": "Hum, whistle or sing into your mic and hear it on piano, guitar and more. Free voice to instrument converter in your browser. No sign-up, nothing uploaded. Download MIDI.",
-  "h1": "Voice to Instrument: hum to piano",
-  "heroText": "Hum, whistle or sing a melody into your microphone and hear it back on a piano, guitar or other instrument a moment later. Voice to Instrument finds the notes in your voice, plays them and hands you a MIDI and WAV file to download. It runs in your browser, free, with no sign-up, and your recording is never uploaded.",
+  "title": "Voice to Instrument: free hum to MIDI",
+  "description": "Voice to Instrument turns a hummed melody into piano, guitar or bass you can hear, plus notes and a MIDI file. Free on your device, no sign-up.",
+  "h1": "Voice to Instrument",
+  "heroText": "A voice to instrument conversion starts with a hum. Hear that melody as piano, guitar or bass, then read the notes and take a MIDI file. The free result is made on your device, with no sign-in and no count.",
   "ctas": [
     {
-      "label": "Record my melody",
+      "label": "Convert my hum",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See plans and limits",
-      "href": "/pricing/",
+      "label": "Get piano notes",
+      "href": "/hum-to-piano/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "about",
-      "title": "About this tool",
-      "body": "Voice to Instrument listens to a recording of you humming, whistling or singing a melody and works out which notes it holds and when each one starts and ends. Those notes are then played by an instrument you choose, in your browser. Nothing is uploaded: the recording is analysed on your own device as soon as you stop or pick a file.",
+      "id": "what-you-get",
+      "title": "What you get back",
+      "body": "A free take returns one instrument line you can hear, the notes, and a MIDI file. Piano, guitar and bass are the three free sounds.",
       "items": [
         {
-          "title": "Six instruments on the free plan",
-          "body": "Piano, guitar, strings, flute, synth and drums. Each renders the same notes with its own attack and decay, so you can hear which part suits the melody before you build a track around it."
+          "title": "One line you can hear",
+          "body": "Playback is a single melody on piano, guitar or bass. It is not a full arrangement."
         },
         {
-          "title": "Record or upload",
-          "body": "Press Record and hum into your microphone, or choose an audio file (WAV, MP3, M4A, WebM, OGG). Recordings and files are converted to their first 60 seconds on the free plan; trim the file to convert another part."
+          "title": "Notes you can read",
+          "body": "The same line comes back as a list of notes, so you can play it or hand it on."
         },
         {
-          "title": "Two settings that change the notes",
-          "body": "Note sensitivity decides how quiet a sound counts as a note. Transpose moves the whole melody up or down in semitones when your voice sits in the wrong register for the instrument."
+          "title": "A MIDI file",
+          "body": "You leave with a single-line MIDI file you can open in another music app."
         },
         {
-          "title": "A piano roll you can check",
-          "body": "The result is drawn as a piano roll: one block per detected note, placed on the pitch and time it was heard. Play it back, then download the audio as a WAV or the notes as a MIDI file."
+          "title": "Twenty seconds",
+          "body": "Each free take is up to 20 seconds. A longer recording is a paid plan, on [pricing](/pricing/)."
         }
-      ]
-    },
-    {
-      "id": "how-to",
-      "title": "How to convert your voice",
-      "body": "",
-      "steps": [
-        {
-          "title": "Record or choose a recording",
-          "body": "Press Record and hum, whistle or sing the melody, then press Stop. Or drop an audio file on the upload area. Keep the melody simple: single notes with small gaps between them convert best."
-        },
-        {
-          "title": "Pick an instrument",
-          "body": "Choose piano, guitar, strings, flute, synth or drums. Drums turn low notes into kicks, middle notes into snares and high notes into hi-hats."
-        },
-        {
-          "title": "Adjust the notes if needed",
-          "body": "If quiet sounds became notes, lower Note sensitivity. If real notes are missing, raise it. Use Transpose to move the melody up or down."
-        },
-        {
-          "title": "Listen to the result",
-          "body": "Press Play on the result to hear the instrument play your melody. The piano roll above the playback shows every note the tool found."
-        },
-        {
-          "title": "Download WAV or MIDI",
-          "body": "Download a WAV file of the instrument's performance, or a MIDI file of the notes at 120 BPM to edit the timing and sounds in your music software."
-        }
-      ]
-    },
-    {
-      "id": "uses",
-      "title": "Ways to use it",
-      "body": "A melody you can hum is a melody you have already written. Voice to Instrument turns it into something you can hear properly, keep and build on.",
-      "items": [
-        {
-          "title": "Sketching a song",
-          "body": "Hum the vocal line or the hook while it is fresh, convert it to piano, and download the MIDI to start an arrangement in your DAW."
-        },
-        {
-          "title": "Hearing an idea on an instrument",
-          "body": "Not everyone plays. Sing the bass line, the lead or the string part and hear it played in time instead of imagining it."
-        },
-        {
-          "title": "Teaching and learning by ear",
-          "body": "Convert a phrase a student hums to see its notes on the piano roll, and play it back to compare with the recording."
-        },
-        {
-          "title": "Quick demos",
-          "body": "Send a friend a WAV of a guitar or synth playing the tune you had in mind, minutes after having it."
-        }
-      ]
-    },
-    {
-      "id": "fixes",
-      "title": "When notes come out wrong",
-      "body": "The tool takes your recording literally: it hears pitch and timing, not intention. Most wrong results come from the recording, and these changes fix them without changing any setting.",
+      ],
       "table": {
-        "caption": "Common results and what to do about them",
+        "caption": "What a free conversion returns",
         "columns": [
-          "What you hear",
-          "Likely cause",
-          "What to do"
+          "Result",
+          "What you leave with"
         ],
         "rows": [
           {
             "cells": [
-              "Extra notes between the real ones",
-              "Background noise or breath",
-              "Record again in a quieter room, closer to the mic"
+              "Playback",
+              "One instrument line: piano, guitar or bass"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "free-playback",
+            "observedAt": "2026-12-10"
           },
           {
             "cells": [
-              "One long note instead of several",
-              "Sung too smoothly, with no gap",
-              "Separate the notes slightly and re-record"
+              "Notes",
+              "A list of notes you can read and play"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "free-notes",
+            "observedAt": "2026-12-10"
           },
           {
             "cells": [
-              "Notes jump an octave",
-              "Voice too quiet at the ends of phrases",
-              "Hum louder and keep the volume even"
+              "MIDI file",
+              "A single-line MIDI file for another music app"
             ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Result is empty",
-              "Microphone permission was denied",
-              "Allow the mic in the browser address bar and retry"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Rhythm feels stiff",
-              "Timing taken literally from your hum",
-              "Fix the timing in your music software using the MIDI"
-            ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "free-midi",
+            "observedAt": "2026-12-10"
           }
         ],
         "lastCheckedAt": "2026-12-10"
       }
     },
     {
-      "id": "midi",
-      "title": "From MIDI into your song",
-      "body": "The MIDI download holds the detected notes on one track at a fixed 120 BPM, with each note's start and length taken from your recording. Load it into any music software and the melody is yours to edit.",
-      "items": [
+      "id": "about",
+      "title": "How a hum becomes notes",
+      "body": "Pitch detection follows the pitch of your melody and writes each held sound as a MIDI note with a start and a length.",
+      "steps": [
         {
-          "title": "Quantise the timing",
-          "body": "Your hum is not on a grid. Apply the quantise in your DAW to snap the notes to the beat, or drag individual notes by hand."
+          "title": "Hum one line",
+          "body": "Hold each sound long enough to hear it. A breath between phrases is fine. A chord, harmony, or beatboxed drums is not one melody, so leave those out."
         },
         {
-          "title": "Choose your own sounds",
-          "body": "The MIDI carries notes only. Replace the tool's instrument with any plugin you own: the same notes on a brass, pad or pluck change the feel completely."
+          "title": "Count the beat",
+          "body": "Tap a steady beat with your foot while you hum. The note lengths follow that beat, so a rushed phrase comes back rushed."
         },
         {
-          "title": "Fix pitch and add harmony",
-          "body": "Move a wrong note to the right key, then copy the track down a third or a fifth for a harmony. The piano roll in the tool shows you what was detected before you export."
+          "title": "Read, then fix",
+          "body": "Play the line back. If a note sits a step off, hum that phrase again more slowly. The list of notes is what you edit by ear, not a scored arrangement."
         }
       ]
     },
     {
-      "id": "closing",
-      "title": "Ready to hear it?",
-      "body": "Press Record, hum a melody and hear it played on a piano, guitar or strings a moment later."
+      "id": "quiet-room",
+      "title": "A quiet room helps",
+      "body": "The microphone has to hear your melody more clearly than the room. Headphones keep the playback from feeding back into the take.",
+      "items": [
+        {
+          "title": "One voice in the take",
+          "body": "Talking, a television or a second singer in the same take will show up as extra notes."
+        },
+        {
+          "title": "A steady start",
+          "body": "Begin on a clear pitch and hold it. A slide or a spoken ending can land on a neighbour note."
+        },
+        {
+          "title": "Short phrases",
+          "body": "Hum one breath at a time. A gap you leave between phrases comes back as a rest."
+        }
+      ]
+    },
+    {
+      "id": "fix-a-miss",
+      "title": "Fix a missed note",
+      "body": "A wrong note is easier to repair on a short phrase than by humming the whole take again.",
+      "steps": [
+        {
+          "title": "Find the odd pitch",
+          "body": "Play the line and stop on the note that sounds sharp, flat or late."
+        },
+        {
+          "title": "Hum that bar again",
+          "body": "Record only the shaky bar, closer to the microphone and at a steadier volume."
+        },
+        {
+          "title": "Keep the clearer list",
+          "body": "Compare the two lists of notes and keep the one you can play."
+        }
+      ]
+    },
+    {
+      "id": "ways-to-use",
+      "title": "Ways a short melody helps",
+      "body": "A hummed line is useful before it is polished. These jobs stay inside one melody.",
+      "items": [
+        {
+          "title": "Catch a hook",
+          "body": "Hum the phrase before it fades, then play it back so you can judge the shape."
+        },
+        {
+          "title": "Hand a sketch on",
+          "body": "Open the MIDI file in another music app instead of sending a voice memo."
+        },
+        {
+          "title": "Practice the interval",
+          "body": "Read the notes slowly and repeat the hard jump until your ear trusts it."
+        },
+        {
+          "title": "Change the colour later",
+          "body": "The file keeps the pitches. You pick the instrument sound in the app you open it in."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "What this page does not do",
+      "body": "This is a one-line converter, not an arranger. A limit below is a product choice, not a temporary gap.",
+      "items": [
+        {
+          "title": "One melody only",
+          "body": "Chords, a second voice and drums stay out. Beatboxing does not become a drum part."
+        },
+        {
+          "title": "No install",
+          "body": "imitone is desktop software, with no free trial listed on its site as of 10 Dec 2026 ([imitone](https://imitone.com/))."
+        },
+        {
+          "title": "Sign-in elsewhere",
+          "body": "VoiceToInstrument.ai asks you to sign up before credits, as of 10 Dec 2026 ([pricing](https://voicetoinstrument.ai/pricing))."
+        },
+        {
+          "title": "A longer, cleaner take",
+          "body": "A free take stays on your device and is not saved. [Plus](/pricing/) is the paid plan for a result without the wait, with cleaner notes."
+        }
+      ],
+      "table": {
+        "caption": "How the free start compares, as read on 10 Dec 2026",
+        "columns": [
+          "Site",
+          "Free start",
+          "Sign-in before a result"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Voice to Instrument",
+              "On your device, no count",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "own-free",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "imitone",
+              "No free trial listed",
+              "Desktop purchase"
+            ],
+            "status": "working",
+            "recordKey": "imitone-trial",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://imitone.com/"
+          },
+          {
+            "cells": [
+              "VoiceToInstrument.ai",
+              "Credits after sign-up",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "vti-ai-signup",
+            "evidenceRefs": [
+              "ev_049"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://voicetoinstrument.ai/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "next-step",
+      "title": "Where to go next",
+      "body": "Hearing the line is this page's job. Reading it as piano, and the paid plans, live on their own pages.",
+      "items": [
+        {
+          "title": "Piano notes you can play",
+          "body": "When you want the line written as piano you can read and play, use [hum to piano](/hum-to-piano/)."
+        },
+        {
+          "title": "Plans and allowances",
+          "body": "Prices, monthly counts and the first-month offer are only on [pricing](/pricing/)."
+        },
+        {
+          "title": "Who runs this",
+          "body": "The short account of the site is on [about](/about/). A wrong result goes to [contact](/contact/)."
+        }
+      ]
+    },
+    {
+      "id": "convert-again",
+      "title": "Convert another hum",
+      "body": "The converter is on this page. Convert my hum when the next line is ready."
     }
   ],
   "faq": [
     {
-      "question": "Do I need to install anything?",
-      "answer": "No. Voice to Instrument runs in your browser. Open the page, press Record, and the conversion happens on your device."
+      "question": "Can I use this on my phone?",
+      "answer": "Yes. The free conversion runs in the browser on a phone or a computer. Allow the microphone when the page asks."
     },
     {
-      "question": "What file types can I upload?",
-      "answer": "WAV, MP3, M4A, WebM and OGG audio files. On the free plan the first 60 seconds of a file are converted; trim the file to convert another part."
+      "question": "What if this month's paid conversions are used up?",
+      "answer": "The page says the month's allowance is used. You can keep converting on your device for free, or look at a larger plan on the pricing page."
     },
     {
-      "question": "Is my voice uploaded anywhere?",
-      "answer": "No. The recording is analysed in your browser and nothing you record is sent anywhere."
-    },
-    {
-      "question": "Can it detect chords or several notes at once?",
-      "answer": "No. It tracks one melody line at a time. Hum one note at a time, with small gaps between notes, for the cleanest result."
-    },
-    {
-      "question": "Does the tool work on phones?",
-      "answer": "Yes. It needs microphone permission for recording and a current browser; it also works on phones without WebGPU."
+      "question": "Is Voice to Instrument affiliated with the other tools named here?",
+      "answer": "No. Voice to Instrument is an independent site. It is not affiliated with imitone, VoiceToInstrument.ai or VoiceToInstrument.com. Competitor pages were read on 10 Dec 2026."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "@id": "https://site.example/#website",
+        "@type": "WebPage",
+        "name": "Voice to Instrument",
         "url": "https://site.example/",
-        "name": "Voice to Instrument",
-        "publisher": {
-          "@id": "https://site.example/#org"
+        "description": "Voice to Instrument turns a hummed melody into piano, guitar or bass you can hear, plus notes and a MIDI file.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Voice to Instrument",
+          "url": "https://site.example/"
         }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#org",
-        "name": "Voice to Instrument",
-        "url": "https://site.example/"
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://site.example/#app",
         "name": "Voice to Instrument",
-        "url": "https://site.example/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any (web browser)",
-        "description": "Hum, whistle or sing a melody and hear it played on an instrument, with MIDI and WAV download.",
-        "publisher": {
-          "@id": "https://site.example/#org"
-        },
+        "operatingSystem": "Web",
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD",
-          "name": "Free"
-        }
+          "priceCurrency": "USD"
+        },
+        "description": "Turns a hummed melody into piano, guitar or bass playback, a list of notes, and a MIDI file on the visitor's device."
       },
       {
         "@type": "FAQPage",
-        "@id": "https://site.example/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I hum chords or harmony?",
+            "name": "Can I use this on my phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not yet. The tool follows one melody line at a time, which suits humming and whistling. For harmonies, record each part separately and stack the MIDI files in your music software."
+              "text": "Yes. The free conversion runs in the browser on a phone or a computer. Allow the microphone when the page asks."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use the result in a song I release?",
+            "name": "What if this month's paid conversions are used up?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. A commercial-use licence with a PDF certificate is part of the Studio plan, which you can compare with the other plans on the pricing page. Works you make from your own melody are yours."
+              "text": "The page says the month's allowance is used. You can keep converting on your device for free, or look at a larger plan on the pricing page."
             }
           },
           {
             "@type": "Question",
-            "name": "Does it work on a phone?",
+            "name": "Is Voice to Instrument affiliated with the other tools named here?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It does. Open the page in a recent browser such as Chrome or Safari, allow the microphone and hum. Conversion runs on the phone itself, so an older model may take a few seconds longer."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I whistle instead of hum?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Whistling is often the cleanest input because it has no lyrics and a steady pitch. Singing with words also works if you keep the vowels long."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need headphones?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Not for this tool, because it converts after you finish rather than while you sing. Headphones help only if you want to record along to a backing track without bleeding into the mic."
+              "text": "No. Voice to Instrument is an independent site. It is not affiliated with imitone, VoiceToInstrument.ai or VoiceToInstrument.com. Competitor pages were read on 10 Dec 2026."
             }
           }
         ]

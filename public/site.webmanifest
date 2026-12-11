@@ -1,11 +1,11 @@
 {
   "name": "Voice to Instrument",
   "short_name": "Voice to Instrument",
-  "description": "Hum, whistle or sing a melody and hear it played on piano, guitar or drums in your browser. Free, no sign-up, nothing uploaded. Download the MIDI and WAV.",
+  "description": "Hum a melody and hear it as piano, guitar, or another instrument. Free in your browser, with MIDI to download. Nothing is uploaded.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#fff1f6",
-  "theme_color": "#fff1f6",
+  "background_color": "#1e3a6e",
+  "theme_color": "#1e3a6e",
   "icons": [
     {
       "src": "/favicon.svg",

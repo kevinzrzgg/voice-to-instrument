@@ -1,25 +1,57 @@
 {
-  "title": "Cookie Policy — Voice to Instrument",
-  "description": "Cookie Policy for Voice to Instrument: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Voice to Instrument. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Voice to Instrument cookies",
+  "description": "What cookies Voice to Instrument sets for sign-in and checkout, and how to block them in your browser. The free tool does not need a tracking cookie.",
+  "h1": "Cookies",
+  "heroText": "Voice to Instrument sets cookies so a paid plan stays signed in and so checkout can finish. Humming a melody in the free tool does not need a tracking cookie. Recordings are described in the [privacy policy](/privacy/).",
+  "ctas": [
+    {
+      "label": "Convert a melody",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-set",
+      "title": "What we set",
+      "body": "Session cookies are set only when you buy or pay. This site does not run ads.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "After you buy, this cookie keeps that browser signed in. The free converter does not create it, because that path never asks you to sign in."
+        },
+        {
+          "title": "Checkout session",
+          "body": "During payment, a short-lived cookie holds the plan you chose. It is dropped when checkout ends. Prices sit on [pricing](/pricing/)."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "your-choice",
+      "title": "Your choice",
+      "body": "You can block or delete cookies in your browser. Checkout cannot finish in that browser until the essential cookie is allowed again.",
+      "items": [
+        {
+          "title": "Browser controls",
+          "body": "Use your browser's controls for this site to delete its cookies. A file already saved on your device is left as it is."
+        },
+        {
+          "title": "Ask about a name",
+          "body": "If a cookie name is unclear, [write through the contact form](/contact/). Include the cookie name and the page you were on."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-10"
+    "name": "Voice to Instrument cookies",
+    "description": "What cookies Voice to Instrument sets for sign-in and checkout, and how to block them in your browser.",
+    "url": "https://site.example/cookies/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Voice to Instrument",
+      "url": "https://site.example/"
+    }
   }
 }

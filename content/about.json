@@ -1,75 +1,84 @@
 {
   "title": "About Voice to Instrument",
-  "description": "Who runs Voice to Instrument, how it turns a hum into notes in your browser, what it leaves out on purpose and how to get in touch.",
+  "description": "Voice to Instrument is an independent site that turns a hummed melody into instrument playback, notes and a MIDI file.",
   "h1": "About Voice to Instrument",
-  "heroText": "Voice to Instrument is a free web tool for people who have a tune in their head and no instrument to play it on. You hum a line, and it comes back as that melody on an instrument and as a MIDI file.",
+  "heroText": "Voice to Instrument is for people who have a melody in their head and no keyboard under their hands. You hum, and the page gives that line back as something you can hear and keep.",
   "ctas": [
     {
-      "label": "Try the tool",
+      "label": "Convert my hum",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "The tool takes one recording of a single melodic line, sung, hummed or whistled into a microphone. It works out the pitch and timing of each note, then plays those notes back with an instrument sound.",
+      "body": "The page reads one hummed melody from your microphone. Pitch detection follows that melody and writes each steady pitch as a MIDI note.",
       "items": [
         {
-          "title": "Where it runs",
-          "body": "Everything happens in your browser, on your phone or computer. Your recording is processed on your own device and is not uploaded for conversion."
-        },
-        {
-          "title": "What you need",
-          "body": "A microphone and a recent browser such as Chrome, Edge, Safari or Firefox. The first visit loads a small note-detection model, which takes longer on an older phone."
-        },
-        {
           "title": "What comes back",
-          "body": "A playback of your line on the instrument you chose, plus a MIDI file and a WAV file to download."
+          "body": "You get instrument playback of that single line, a list of notes, and a MIDI file. Piano playback is the starting sound."
         },
         {
-          "title": "What the method cannot do",
-          "body": "It follows one note at a time, so chords, harmony and several voices sung together come out as a single line. A noisy room adds stray notes."
+          "title": "Where the free result runs",
+          "body": "The free result is made on your own device, and that file is never uploaded. A phone or a laptop browser can run it. A browser that cannot play audio in the page cannot."
+        },
+        {
+          "title": "What the paid plan adds",
+          "body": "Each paid conversion sends your input to the site's server and runs a stronger cloud model, for a cleaner line and a longer take. No server conversion is free."
         }
       ]
     },
     {
-      "id": "what-it-leaves-out",
-      "title": "What it leaves out",
-      "body": "This is a small tool with one job, and some things are left out on purpose.",
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "The product leaves these out on purpose. A device or browser limit sits with how a result is made, not here.",
       "items": [
         {
-          "title": "Live playing",
-          "body": "It does not turn your voice into an instrument while you sing. You record first and get the result after."
+          "title": "No full song",
+          "body": "It does not write chords, a second part, lyrics or drums. Beatboxing stays a hum, not a drum kit."
         },
         {
-          "title": "A finished song",
-          "body": "It does not add drums, bass or backing to your melody. The MIDI is meant for you to build on in your own music software."
+          "title": "No desktop plugin",
+          "body": "It does not control another music app while you sing. The file is what you take with you."
         },
         {
-          "title": "A fuller mix",
-          "body": "It does not clean up pitch or timing for you. Small corrections are easiest in the editor that opens the MIDI file."
+          "title": "No voice changer",
+          "body": "It does not remove a vocal from a mix or turn speech into a different singer."
         }
       ]
     },
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "Voice to Instrument is an independent site run by its owner. It is not affiliated with Spotify, imitone or any other brand named on these pages. If a result looks wrong or you have a question, write through the message form on the [contact page](/contact/), or go back to the [tool](/) and hum another line."
+      "body": "Voice to Instrument is an independent site run by its owner. It is not affiliated with imitone, VoiceToInstrument.ai or VoiceToInstrument.com.",
+      "items": [
+        {
+          "title": "How to reach the owner",
+          "body": "A wrong result, a billing question or a deletion request goes through the form on [contact](/contact/). Include the input and the result you expected."
+        },
+        {
+          "title": "Names used for comparison",
+          "body": "imitone is desktop software, as described on [imitone](https://imitone.com/) as of 10 Dec 2026. VoiceToInstrument.ai lists paid plans on [its pricing page](https://voicetoinstrument.ai/pricing), read the same day. This site is neither of those products."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "About Voice to Instrument",
-    "description": "Who runs Voice to Instrument, how it turns a hum into notes in your browser, what it leaves out on purpose and how to get in touch.",
-    "author": {
-      "@id": "https://site.example/#org"
-    },
-    "publisher": {
-      "@id": "https://site.example/#org"
-    },
-    "mainEntityOfPage": "https://site.example/about/"
+    "@type": "WebPage",
+    "name": "About Voice to Instrument",
+    "url": "https://site.example/about/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Voice to Instrument",
+      "url": "https://site.example/"
+    }
   }
 }

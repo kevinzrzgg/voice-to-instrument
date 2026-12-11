@@ -1,112 +1,68 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { Footer, Header } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { siteConfig as defaultConfig } from "@/lib/site-config";
 
-type ChromeProps = { config: SiteConfig; path?: string; currentPath?: string };
+const NAV = [
+  { label: "Hum to Piano", href: "/hum-to-piano/" },
+  { label: "Pricing", href: "/pricing/" },
+  { label: "About", href: "/about/" },
+  { label: "Contact", href: "/contact/" },
+];
 
-function isCurrent(href: string, path: string) {
-  const norm = (p: string) => (p.split("?")[0].replace(/\/+$/, "") || "/");
-  return norm(href) === norm(path);
+function current(path: string, href: string): boolean {
+  const here = path.replace(/\/+$/, "") || "/";
+  const target = href.replace(/\/+$/, "") || "/";
+  return here === target;
 }
 
-function NavLinks({ config, path, onPick }: { config: SiteConfig; path: string; onPick?: () => void }) {
-  const links = [...config.nav];
-  for (const g of config.footerGroups ?? []) for (const l of g.links) if (!links.some((x) => x.href === l.href) && (l.href === "/about/" || l.href === "/contact/")) links.push(l);
+function ChromeLink({ href, label, path }: { href: string; label: string; path: string }) {
   return (
-    <>
-      {links.map((l) => {
-        const current = isCurrent(l.href, path);
-        return (
-          <a key={l.href} href={l.href} aria-current={current ? "page" : undefined} onClick={onPick}>
-            {l.label}
-          </a>
-        );
-      })}
-    </>
+    <a href={href} aria-current={current(path, href) ? "page" : undefined}>
+      {label}
+    </a>
   );
 }
 
-export function SiteHeader({ config, path, currentPath }: ChromeProps) {
-  const fromHook = usePathname();
-  const here = path ?? currentPath ?? fromHook ?? "/";
-  const t = uiStringsFor(config.language);
-  const [open, setOpen] = useState(false);
+export function SiteHeader({ config = defaultConfig, currentPath }: { config?: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname() || currentPath || "/";
+  const logo = config.brandLogo ? (
+    <img src={config.brandLogo} alt={config.brandName} className="brand-logo" width={28} height={28} />
+  ) : null;
+  const items = config.nav.length ? config.nav : NAV;
+  const links = items.map((item) => <ChromeLink key={item.href} {...item} path={pathname} />);
   return (
-    <header className="vt-header">
-      <div className="vt-container vt-header-row">
-        <a className="vt-brand" href="/" aria-label={config.brandName}>
-          {config.brandLogo ? <img src={config.brandLogo} alt="" width="34" height="34" /> : null}
-          <span>{config.brandName}</span>
+    <Header
+      brand={
+        <a href="/" className="brand" aria-current={current(pathname, "/") ? "page" : undefined}>
+          {logo}
+          <span className="brand-wordmark">{config.brandName}</span>
         </a>
-        <nav className="vt-nav" aria-label={t.siteNav}>
-          <NavLinks config={config} path={here} />
-        </nav>
-        <a className="vt-header-cta" href="/#tool">
-          {t.headerCta}
-        </a>
-        <button type="button" className="vt-menu-btn" aria-expanded={open} aria-controls="vt-phone-menu" onClick={() => setOpen((v) => !v)}>
-          {open ? t.close : t.menu}
-        </button>
-      </div>
-      {open ? (
-        <nav id="vt-phone-menu" className="vt-phone-menu" aria-label={t.siteNav}>
-          <NavLinks config={config} path={here} onPick={() => setOpen(false)} />
-        </nav>
-      ) : null}
-    </header>
+      }
+      links={links}
+      menuLabel="Menu"
+    />
   );
 }
 
-export function SiteFooter({ config }: ChromeProps) {
+export function SiteFooter({ config = defaultConfig }: { config?: SiteConfig }) {
   const groups = config.footerGroups ?? [];
   return (
-    <footer className="vt-footer">
-      <div className="vt-container vt-footer-grid">
-        <div className="vt-footer-brand">
-          <a className="vt-brand" href="/">
-            {config.brandLogo ? <img src={config.brandLogo} alt="" width="34" height="34" /> : null}
-            <span>{config.brandName}</span>
-          </a>
-          {config.contactEmail ? (
-            <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
-          ) : null}
-        </div>
-        {groups.map((g) => (
-          <div className="vt-footer-group" key={g.title}>
-            <p>{g.title}</p>
-            <ul>
-              {g.links.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      {config.footerNote ? (
-        <div className="vt-container">
-          <p className="vt-footer-note">{config.footerNote}</p>
-        </div>
-      ) : null}
-    </footer>
-  );
-}
-
-/** Every page's frame: skip link, header, the page's own body, footer. */
-export function PageFrame({ config, path, children }: ChromeProps & { children: ReactNode }) {
-  const t = uiStringsFor(config.language);
-  return (
-    <>
-      <a className="vt-skip" href="#vt-main">
-        {t.skip}
-      </a>
-      <SiteHeader config={config} path={path} />
-      <main id="vt-main">{children}</main>
-      <SiteFooter config={config} />
-    </>
+    <Footer smallprint={config.footerNote}>
+      {groups.map((group) => (
+        <nav key={group.title} aria-label={group.title}>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </Footer>
   );
 }

@@ -4,14 +4,14 @@
 
 const SESSION_COOKIE = "shipsite_session";
 const SESSION_DAYS = 30;
-const PAID_TIERS = ["plus", "plus-annual", "studio", "studio-annual", "plus-lifetime"];
-const TIER_OF = { plus: "plus", plus_yearly: "plus-annual", studio: "studio", studio_yearly: "studio-annual", lifetime: "plus-lifetime" };
-const BASE_PLAN = { plus: "plus", "plus-annual": "plus", "plus-lifetime": "plus", studio: "studio", "studio-annual": "studio" };
-// The pricing contract's limits, keyed by base plan.
+const PAID_TIERS = ["plus", "plus-annual", "studio", "studio-annual"];
+const TIER_OF = { plus: "plus", plus_yearly: "plus-annual", "plus-annual": "plus-annual", studio: "studio", studio_yearly: "studio-annual", "studio-annual": "studio-annual" };
+const BASE_PLAN = { plus: "plus", "plus-annual": "plus", studio: "studio", "studio-annual": "studio" };
+// The pricing contract's limits, keyed by base plan. An annual tier shares its monthly twin.
 const LIMITS = {
-  free: { instruments: 6, max_seconds: 60, saved_works: 5, batch_files: 1 },
-  plus: { instruments: 24, max_seconds: 300, saved_works: 100, batch_files: 1 },
-  studio: { instruments: 24, max_seconds: 900, saved_works: 500, batch_files: 10 },
+  free: { conversions_per_month: 0, max_seconds: 20, instruments: 3, saved_works: 0 },
+  plus: { conversions_per_month: 200, max_seconds: 60, instruments: 7, saved_works: 30 },
+  studio: { conversions_per_month: 600, max_seconds: 180, instruments: 14, saved_works: 200 },
 };
 const CONTACT_PER_HOUR = 5;
 const enc = new TextEncoder();
@@ -247,9 +247,23 @@ async function webhook(request, env) {
   return json({ received: true });
 }
 async function payPlan(request, env) {
+  const url = new URL(request.url);
+  const sessionId = url.searchParams.get("session_id");
+  if (sessionId) {
+    if (!env.DB) return json({ status: "pending", plan: null, paid: false });
+    const order = await env.DB.prepare("SELECT plan, status FROM orders WHERE stripe_session_id = ?").bind(sessionId).first();
+    if (!order) return json({ status: "pending", plan: null, paid: false });
+    const status = order.status === "refunded" ? "refunded" : order.status === "canceled" ? "canceled" : order.status === "paid" ? "active" : "pending";
+    return json({ status, plan: order.plan || null, paid: status === "active" });
+  }
   const user = await currentUser(request, env);
   const p = await planOf(env, await withPlan(env, user));
-  return json({ plan: p.plan, status: p.status, limits: p.limits });
+  const paid = p.plan !== "free";
+  const plans = {};
+  for (const id of ["free", "plus", "plus-annual", "studio", "studio-annual"]) {
+    plans[id] = { limits: LIMITS[BASE_PLAN[id] || id] };
+  }
+  return json({ paid, plan: paid ? p.plan : null, limits: p.limits, used: { conversions_per_month: 0 }, status: p.status, plans });
 }
 async function payStatus(_request, env) {
   const key = paymentKey(env);

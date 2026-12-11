@@ -1,0 +1,69 @@
+{
+  "title": "Voice to Instrument account",
+  "description": "The Voice to Instrument account shows your plan and the cloud generations left this month. Free use on your device needs no account.",
+  "h1": "Account",
+  "heroText": "Your account is created when you buy a Voice to Instrument plan. Sign-in comes with that purchase. The free converter does not require an account.",
+  "ctas": [
+    {
+      "label": "Open Hum to Piano",
+      "href": "/hum-to-piano/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-shows",
+      "title": "What it shows",
+      "body": "The account shows the plan you bought, when the current period ends, and how many cloud generations remain this month.",
+      "items": [
+        {
+          "title": "Plan name",
+          "body": "The plan name matches checkout. Prices and monthly allowances are listed on [pricing](/pricing/)."
+        },
+        {
+          "title": "This month",
+          "body": "The remaining figure counts cloud generations still unused in the current month."
+        },
+        {
+          "title": "Saved MIDI",
+          "body": "A MIDI download from the free tool stays on your device. This account does not list it."
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "title": "Changes and requests",
+      "body": "Cancellation is covered on the refunds page. Use the contact form for a billing or deletion request.",
+      "items": [
+        {
+          "title": "Cancel",
+          "body": "The effect on a period you already paid is set out on [refunds](/refund/)."
+        },
+        {
+          "title": "A charge",
+          "body": "[Write through the contact form](/contact/) with the plan name, the date, and the amount. Do not send a full card number."
+        },
+        {
+          "title": "Deletion",
+          "body": "For deletion, say that in the same message. Add the month of the last charge if you know it."
+        },
+        {
+          "title": "Another melody",
+          "body": "When you want another take, [convert another melody](/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Voice to Instrument account",
+    "description": "The Voice to Instrument account shows your plan and the cloud generations left this month.",
+    "url": "https://site.example/account/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Voice to Instrument",
+      "url": "https://site.example/"
+    }
+  }
+}

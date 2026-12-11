@@ -5,15 +5,16 @@
     "/images/humming-into-phone-mic.png",
     "/images/uses-home-midi-setup.png",
     "/images/vision-manifest.json",
-    "/images/entities/extra-notes-between-the-real-ones.svg",
-    "/images/entities/one-long-note-instead-of-several.svg",
-    "/images/entities/notes-jump-an-octave.svg",
-    "/images/entities/result-is-empty.svg",
-    "/images/entities/rhythm-feels-stiff.svg",
-    "/images/entities/monthly-usage.svg",
-    "/images/entities/conversions-per-day.svg",
-    "/images/entities/longest-recording.svg",
-    "/images/entities/how-you-pay.svg"
+    "/images/entities/free-playback.svg",
+    "/images/entities/free-notes.svg",
+    "/images/entities/free-midi.svg",
+    "/images/entities/own-free.svg",
+    "/images/entities/imitone-trial.svg",
+    "/images/entities/vti-ai-signup.svg",
+    "/images/entities/where-it-runs.svg",
+    "/images/entities/what-is-sent.svg",
+    "/images/entities/account.svg",
+    "/images/entities/cloud-trial.svg"
   ],
   "missing": []
 }
