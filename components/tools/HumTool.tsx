@@ -47,7 +47,7 @@ export function HumTool({
   const chosen = voiceOf(instrument);
   const label = VOICES.find((voice) => voice.value === chosen)?.label ?? "Piano";
   const engine = VOICES.find((voice) => voice.value === chosen)?.instrument ?? "piano";
-  const frameState = phase === "working" ? "working" : phase === "result" ? "result" : phase === "error" ? "error" : "idle";
+  const frameState = phase === "working" ? "working" : phase === "result" ? "success" : phase === "error" ? "error" : "idle";
 
   function pick(next: File | null) {
     setFile(next);
@@ -111,7 +111,11 @@ export function HumTool({
   }
 
   return (
-    <div data-capability={capability} data-operation="tool-spec">
+    <div
+      data-capability={capability}
+      data-operation="tool-spec"
+      data-state={frameState}
+    >
     <ToolFrame
       id={id}
       state={frameState}
