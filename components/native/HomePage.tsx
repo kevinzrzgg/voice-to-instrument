@@ -69,7 +69,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <h1>{content.h1}</h1>
         <p className="vt-lede">{prose(content.heroText)}</p>
       </div>
-      <div className="vt-container" id="tool" data-tool-section="hum-to-instrument">
+      <div className="vt-container" id="tool" data-tool-section="hum-to-instrument" data-capability="hum-to-instrument" data-operation="tool-spec" data-state="idle" data-tool-id="hum-to-instrument">
         <HumToInstrument strings={t} language={config.language} />
       </div>
       {sections.map((s) => (
