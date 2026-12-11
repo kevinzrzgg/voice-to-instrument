@@ -50,8 +50,9 @@ body { background: #1e3a6e; color: #f4f7fc; }
   --radius-control: var(--radius-control);
 }
 
-.skip { position: absolute; left: 12px; top: 12px; background: #e8a317; color: #14233f; padding: 10px 14px; z-index: 20; white-space: normal; max-width: min(24rem, calc(100vw - 24px)); width: max-content; height: auto; overflow: visible; }
-.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: 12px; background: #e8a317; color: #14233f; padding: 10px 14px; z-index: 20; white-space: normal; max-width: min(24rem, calc(100vw - 24px)); width: max-content; height: auto; min-height: 32px; overflow: visible; }
+.skip:not(:focus):not(:focus-visible) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip:focus, .skip:focus-visible { width: max-content; height: auto; min-height: 32px; padding: 10px 14px; margin: 0; overflow: visible; clip: auto; white-space: normal; }
 .brand { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; font-weight: 700; }
 .brand-logo { display: block; width: 28px; height: 28px; }
 .vt-prose { max-width: 68ch; }
@@ -66,7 +67,7 @@ body { background: #1e3a6e; color: #f4f7fc; }
 .vt-roll { display: block; width: 100%; height: auto; background: #fff8f4; border-radius: 8px; }
 .vt-meta { margin: 0; }
 .vt-play { display: flex; flex-wrap: wrap; gap: 8px; }
-.vt-play button, .vt-result a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; border: 0; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.vt-play button, .vt-result a, .vti-drop button, .vti-record { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .vt-back { font-weight: 700; }
 .vt-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .vt-plan { background: var(--surface); color: var(--ink); padding: 20px; border-radius: 12px; }

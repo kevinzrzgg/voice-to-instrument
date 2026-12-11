@@ -207,7 +207,7 @@ export function HumTool({
                 onChange={(event) => pick(event.target.files?.[0] ?? null)}
               />
             </label>
-            <button type="button" onClick={() => { void toggleRecord(); }} aria-pressed={recording}>
+            <button type="button" className="vti-record" onClick={() => { void toggleRecord(); }} aria-pressed={recording}>
               {recording ? strings.stopRecording : strings.record}
             </button>
           </Dropzone>
@@ -291,8 +291,8 @@ export function HumTool({
               </button>
             </div>
           </div>
-          <button type="button" onClick={downloadMidi}>{strings.downloadMidi}</button>
-          {url ? <a href={url} download="hum.wav">{strings.downloadWav}</a> : null}
+          <button type="button" data-shipsite-export="" onClick={downloadMidi}>{strings.downloadMidi}</button>
+          {url ? <a href={url} download="hum.wav" data-shipsite-export="">{strings.downloadWav}</a> : null}
           <button type="button" onClick={resetTake}>{strings.cleared}</button>
         </div>
       ) : null}

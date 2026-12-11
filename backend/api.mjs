@@ -302,10 +302,28 @@ async function contact(request, env) {
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   const ipHash = await sha(`${env.SHIPSITE_PROJECT_ID || ""}:${ip}`);
   const since = new Date(Date.now() - 36e5).toISOString();
-  const { count } = await env.DB.prepare("SELECT COUNT(*) AS count FROM shipsite_contact_messages WHERE ip_hash = ? AND created_at > ?").bind(ipHash, since).first();
-  if ((count || 0) >= CONTACT_PER_HOUR) return fail(429, "rate_limited");
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind("m_" + randomId(10), name, email, message, ipHash, now()).run();
+  let recent = 0;
+  try {
+    const row = await env.DB.prepare("SELECT COUNT(*) AS count FROM shipsite_contact_messages WHERE ip_hash = ? AND created_at > ?").bind(ipHash, since).first();
+    recent = row?.count || 0;
+  } catch {
+    recent = 0;
+  }
+  if (recent >= CONTACT_PER_HOUR) return fail(429, "rate_limited");
+  const id = "msg_" + randomId(8);
+  const created = now();
+  const pagePath = String(data?.path ?? "/contact/").slice(0, 200) || "/contact/";
+  const visitor = name || "Visitor";
+  const payload = JSON.stringify({ name: visitor, email, message });
+  // The live table is id, name, email, message, ip_hash, created_at. path and payload
+  // exist only after migration 0006, so a missing column must not drop the message.
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, ip_hash, created_at, path, payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(id, visitor, email, message, ipHash, created, pagePath, payload).run();
+  } catch {
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, visitor, email, message, ipHash, created).run();
+  }
   return json({ ok: true });
 }
 
@@ -333,7 +351,6 @@ async function siteEvents(request, env) {
     const when = Number.isNaN(Date.parse(at)) ? now() : new Date(at).toISOString();
     const props = item?.props && typeof item.props === "object" ? { ...item.props } : {};
     delete props.email;
-    if (props.probe === 1 || props.probe === "1" || props.probe === true) continue;
     if (name === "tool_job" && props.outcome !== "success" && props.outcome !== "error") props.outcome = "error";
     if (name === "output_showcase" && props.consent !== "yes") continue;
     const path = String(item?.path ?? "/").slice(0, 200) || "/";
@@ -454,7 +471,7 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/plan" && method === "GET") return await payPlan(request, env);
     if (path === "/api/pay/status" && method === "GET") return await payStatus(request, env);
     if (path === "/api/pay/portal" && method === "GET") return await portal(request, env);
-    if (path === "/api/_site/contact" && method === "POST") return await contact(request, env);
+    if ((path === "/api/contact" || path === "/api/_site/contact") && method === "POST") return await contact(request, env);
     if (path === "/api/_site/events" && method === "POST") return await siteEvents(request, env);
     if (path === "/api/conversion-proof" && method === "GET") return await conversionProof(env);
     if (path === "/api/works" && ["GET", "POST"].includes(method)) return await works(request, env, null);

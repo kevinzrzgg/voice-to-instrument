@@ -1,5 +1,5 @@
 {
-  "title": "Pricing: Voice to Instrument",
+  "title": "voice to instrument converter pricing",
   "description": "Plans for people who want a paid cloud result after trying the free hum converter. Monthly prices show first; yearly cards bill once a year.",
   "h1": "Voice to Instrument pricing",
   "heroText": "These plans are for people who have tried [hum to piano](/hum-to-piano/) or [Voice to Instrument](/) and want a paid result.",
@@ -12,19 +12,19 @@
       "items": [
         {
           "title": "Plus",
-          "body": "$1 your first month, for new customers. Then $12 a month, cancel anytime. A stronger cloud model cleans pitches the on-device reading missed. 200 cloud generations a month."
+          "body": "$1 your first month, for new customers. Then $12 a month, cancel anytime. A stronger cloud model cleans pitches the on-device reading missed."
         },
         {
           "title": "Plus yearly",
-          "body": "$10 a month, save 17%, billed $120 yearly. 200 cloud generations a month."
+          "body": "$10 a month, save 17%, billed $120 yearly. Same cloud model and seven sounds as monthly Plus."
         },
         {
           "title": "Studio",
-          "body": "$29 a month. For people who convert many melodies. 600 cloud generations a month."
+          "body": "$29 a month. For people who convert many melodies."
         },
         {
           "title": "Studio yearly",
-          "body": "$24.17 a month, save 17%, billed $290 yearly. 600 cloud generations a month."
+          "body": "$24.17 a month, save 17%, billed $290 yearly. Same fourteen sounds and longest takes as monthly Studio."
         }
       ]
     },
