@@ -140,7 +140,7 @@ export function PricingPage({ content, route }: NativeRouteProps) {
           </Section>
         ) : null}
         <CopySections sections={rest} />
-        <CopyFaq faq={content.faq ?? []} />
+        <CopyFaq faq={content.faq ?? []} title="Questions" />
       </main>
       <SiteFooter />
     </>

@@ -34,16 +34,24 @@ export function HumTool({
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const sourceRef = useRef<HTMLAudioElement>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
   const [phase, setPhase] = useState<Phase>("empty");
   const [file, setFile] = useState<File | null>(null);
+  const [sourceUrl, setSourceUrl] = useState("");
+  const [recording, setRecording] = useState(false);
   const [instrument, setInstrument] = useState<Voice>("piano");
   const [sensitivity, setSensitivity] = useState("3");
+  const [shift, setShift] = useState(0);
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState("");
   const [error, setError] = useState("");
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [url, setUrl] = useState("");
   const [playing, setPlaying] = useState(false);
+  const [playingSource, setPlayingSource] = useState(false);
+  const [trimmed, setTrimmed] = useState(false);
   const chosen = voiceOf(instrument);
   const label = VOICES.find((voice) => voice.value === chosen)?.label ?? "Piano";
   const engine = VOICES.find((voice) => voice.value === chosen)?.instrument ?? "piano";
@@ -53,6 +61,44 @@ export function HumTool({
     setFile(next);
     setError("");
     setPhase(next ? "ready" : "empty");
+    if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+    setSourceUrl(next ? URL.createObjectURL(next) : "");
+  }
+
+  async function toggleRecord() {
+    if (recording) {
+      recorderRef.current?.stop();
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      setError(strings.micUnsupported);
+      setPhase("error");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      chunksRef.current = [];
+      recorder.ondataavailable = (event) => {
+        if (event.data.size) chunksRef.current.push(event.data);
+      };
+      recorder.onstop = () => {
+        stream.getTracks().forEach((track) => track.stop());
+        setRecording(false);
+        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
+        pick(new File([blob], "hum.webm", { type: blob.type }));
+      };
+      recorderRef.current = recorder;
+      recorder.start();
+      setRecording(true);
+      setError("");
+      window.setTimeout(() => {
+        if (recorder.state === "recording") recorder.stop();
+      }, 60000);
+    } catch {
+      setError(strings.micDenied);
+      setPhase("error");
+    }
   }
 
   async function convert() {
@@ -78,12 +124,15 @@ export function HumTool({
       }
       setStage(strings.stageRender);
       setProgress(86);
-      const samples = renderInstrument(take.notes, engine, Math.max(take.duration, 1));
+      const shifted = shift === 0 ? take : shiftNotes(take, shift);
+      const capped = capTake(shifted, 60);
+      setTrimmed(capped.trimmed);
+      const samples = renderInstrument(capped.notes, engine, Math.max(capped.duration, 1));
       const wav = encodeWav(samples);
       const nextUrl = URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
       if (url) URL.revokeObjectURL(url);
       setUrl(nextUrl);
-      setAnalysis(take);
+      setAnalysis(capped);
       setProgress(100);
       setStage(strings.stageDone);
       setPhase("result");
@@ -98,15 +147,40 @@ export function HumTool({
     downloadBytes(encodeMidi(analysis.notes, analysis.bpm), "hum.mid", "audio/midi");
   }
 
+  function resetTake() {
+    pick(null);
+    setAnalysis(null);
+    setTrimmed(false);
+    setPlaying(false);
+    setPlayingSource(false);
+    if (url) URL.revokeObjectURL(url);
+    setUrl("");
+    if (fileRef.current) fileRef.current.value = "";
+  }
+
   async function togglePlay() {
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
+      sourceRef.current?.pause();
       await audio.play();
       setPlaying(true);
     } else {
       audio.pause();
       setPlaying(false);
+    }
+  }
+
+  async function toggleSource() {
+    const audio = sourceRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audioRef.current?.pause();
+      await audio.play();
+      setPlayingSource(true);
+    } else {
+      audio.pause();
+      setPlayingSource(false);
     }
   }
 
@@ -124,15 +198,18 @@ export function HumTool({
         <Field label={strings.takeLabel}>
           <Dropzone>
             <label className="vti-drop">
-              <span>{strings.takeHint}</span>
+              <span>{file ? file.name : strings.takeHint}</span>
               <input
                 ref={fileRef}
                 type="file"
-                accept="audio/*,text/plain,.txt,.mid,.wav,.mp3,.m4a"
+                accept="audio/*,text/plain,.txt,.mid,.wav,.mp3,.m4a,.webm"
                 data-tool-input="take"
                 onChange={(event) => pick(event.target.files?.[0] ?? null)}
               />
             </label>
+            <button type="button" onClick={() => { void toggleRecord(); }} aria-pressed={recording}>
+              {recording ? strings.stopRecording : strings.record}
+            </button>
           </Dropzone>
         </Field>
         {pianoOnly ? null : (
@@ -165,6 +242,17 @@ export function HumTool({
             onChange={(event) => setSensitivity(event.target.value)}
           />
         </Field>
+        <Field label={strings.shiftLabel} htmlFor={`${id}-shift`}>
+          <input
+            id={`${id}-shift`}
+            className="vti-sensitivity"
+            type="number"
+            min={-12}
+            max={12}
+            value={shift}
+            onChange={(event) => setShift(Number(event.target.value) || 0)}
+          />
+        </Field>
       </details>
       <PrimaryAction
         data-jtbd-action="convert"
@@ -188,12 +276,24 @@ export function HumTool({
           <p>
             {analysis.notes.length} notes. {strings.key} {analysis.key}. {strings.bpm} {Math.round(analysis.bpm)}. {strings.uncertain} {analysis.notes.filter((note) => note.uncertain).length}. {label}.
           </p>
-          <audio ref={audioRef} src={url} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
-          <button type="button" onClick={() => { void togglePlay(); }} aria-label={playing ? strings.pause : strings.play}>
-            {playing ? strings.pause : strings.play}
-          </button>
+          {trimmed ? <p>{strings.trimmed}</p> : null}
+          <div className="vti-pair">
+            <div>
+              <audio ref={sourceRef} src={sourceUrl} onEnded={() => setPlayingSource(false)} onPause={() => setPlayingSource(false)} onPlay={() => setPlayingSource(true)} />
+              <button type="button" onClick={() => { void toggleSource(); }} disabled={!sourceUrl}>
+                {playingSource ? strings.pauseOriginal : strings.playOriginal}
+              </button>
+            </div>
+            <div>
+              <audio ref={audioRef} src={url} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
+              <button type="button" onClick={() => { void togglePlay(); }} aria-label={playing ? strings.pauseResult : strings.playResult}>
+                {playing ? strings.pauseResult : strings.playResult}
+              </button>
+            </div>
+          </div>
           <button type="button" onClick={downloadMidi}>{strings.downloadMidi}</button>
           {url ? <a href={url} download="hum.wav">{strings.downloadWav}</a> : null}
+          <button type="button" onClick={resetTake}>{strings.cleared}</button>
         </div>
       ) : null}
     </ToolFrame>
@@ -265,6 +365,25 @@ async function decodeFile(file: File): Promise<AudioBuffer> {
   } finally {
     await ctx.close();
   }
+}
+
+function shiftNotes(take: Analysis, semitones: number): Analysis {
+  return {
+    ...take,
+    notes: take.notes.map((note) => ({ ...note, midi: Math.min(127, Math.max(0, note.midi + semitones)) })),
+  };
+}
+
+function capTake(take: Analysis, seconds: number): Analysis & { trimmed: boolean } {
+  const notes = take.notes
+    .filter((note) => note.start < seconds)
+    .map((note) => ({ ...note, end: Math.min(note.end, seconds) }));
+  return {
+    ...take,
+    notes,
+    duration: Math.min(take.duration, seconds),
+    trimmed: take.duration > seconds + 0.05 || take.notes.some((note) => note.end > seconds + 0.05),
+  };
 }
 
 function mix(channels: Float32Array[]): Float32Array {

@@ -1,11 +1,58 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { HeroTool, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { HumTool } from "@/components/tools/HumTool";
 import { renderCopy } from "@/lib/copy";
-import { CopySections } from "./CopyView";
+import { CopyFaq, CopySections } from "./CopyView";
 import type { NativeRouteProps } from "./registry";
 
+type CatalogPlan = { id: string; amount_usd: number; interval: string; intro_amount_usd?: number; intro_period_months?: number };
+
+function money(amount: number): string {
+  return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
+}
+
+function UpgradePanel() {
+  const [plans, setPlans] = useState<CatalogPlan[] | null>(null);
+  useEffect(() => {
+    let gone = false;
+    fetch("/api/pay/status")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: { catalog?: CatalogPlan[] } | null) => {
+        if (!gone) setPlans(Array.isArray(body?.catalog) ? body.catalog : []);
+      })
+      .catch(() => {
+        if (!gone) setPlans([]);
+      });
+    return () => {
+      gone = true;
+    };
+  }, []);
+  if (!plans?.length) return null;
+  return (
+    <ul className="vt-cards" aria-label="Plan prices">
+      {plans.map((plan) => {
+        const period = plan.interval === "year" ? "a year" : "a month";
+        const intro = typeof plan.intro_amount_usd === "number" && plan.intro_amount_usd !== plan.amount_usd
+          ? `${money(plan.intro_amount_usd)} for the first month, then `
+          : "";
+        return (
+          <li key={plan.id}>
+            <h3>{plan.id}</h3>
+            <p>{intro}{money(plan.amount_usd)} {period}. Coming soon.</p>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function HumToPianoPage({ content, route }: NativeRouteProps) {
+  const updated = typeof content.updated === "string" ? content.updated : typeof content.schema?.dateModified === "string" ? content.schema.dateModified : "";
+  const after = (content.sections ?? []).filter((section) => section.id !== "after-free");
+  const upgrade = (content.sections ?? []).find((section) => section.id === "after-free");
   return (
     <>
       <a className="skip" href="#piano">Skip to the piano converter</a>
@@ -14,14 +61,27 @@ export function HumToPianoPage({ content, route }: NativeRouteProps) {
         <HeroTool id="piano" title={content.h1} lead={content.heroText}>
           <HumTool id="piano-tool" capability="hum-to-piano" pianoOnly />
         </HeroTool>
-        <CopySections sections={content.sections ?? []} />
+        {updated ? (
+          <Section id="updated">
+            <p className="vt-prose">Updated {updated}.</p>
+          </Section>
+        ) : null}
+        <CopySections sections={after} />
+        {upgrade ? (
+          <Section id={upgrade.id} title={upgrade.title}>
+            {upgrade.body ? <p className="vt-prose">{renderCopy(upgrade.body)}</p> : null}
+            <UpgradePanel />
+            <p><a className="vt-back" href="/pricing/">Open the plans</a></p>
+            <p className="vt-prose">Cancel anytime. A charge you did not mean to make is refunded when you write within 14 days of that charge. The free converter stays free.</p>
+          </Section>
+        ) : null}
+        <CopyFaq faq={content.faq ?? []} />
         <Section id="start-again">
           <p>
             <a className="vt-back" href="#piano">
               {content.ctas?.[0]?.label ?? "Convert to piano"}
             </a>
           </p>
-          {content.description ? <p className="vt-prose">{renderCopy(content.description)}</p> : null}
         </Section>
       </main>
       <SiteFooter />
