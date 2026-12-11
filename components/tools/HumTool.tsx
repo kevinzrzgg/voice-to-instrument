@@ -5,6 +5,7 @@ import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/
 import { encodeMidi, downloadBytes } from "@/lib/midi";
 import { analyze, noteName, type Analysis, type Note } from "@/lib/pitch";
 import { notesFromText } from "@/lib/pitch-text";
+import { track } from "@/lib/shipsite-events";
 import { encodeWav, renderInstrument, type Instrument } from "@/lib/synth";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -142,9 +143,45 @@ export function HumTool({
     }
   }
 
+  function reportExport(format: "midi" | "wav") {
+    // The kit's click listener only posts when a visit id already exists. A download
+    // still has to land in shipsite_events, so this post carries its own sid.
+    const sid = typeof crypto !== "undefined" && crypto.randomUUID
+      ? crypto.randomUUID().replace(/-/g, "").slice(0, 16)
+      : `s${Date.now().toString(16)}`;
+    const event = {
+      id: `evt_${sid}`,
+      name: "export",
+      path: window.location.pathname,
+      sid,
+      occurred_at: new Date().toISOString(),
+      props: { format },
+    };
+    try {
+      void fetch("/api/_site/events", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ events: [event], sid }),
+        keepalive: true,
+      });
+    } catch {
+      /* a failed report never blocks the download */
+    }
+  }
+
   function downloadMidi() {
     if (!analysis) return;
     downloadBytes(encodeMidi(analysis.notes, analysis.bpm), "hum.mid", "audio/midi");
+    reportExport("midi");
+  }
+
+  function downloadWav() {
+    if (!url) return;
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "hum.wav";
+    link.click();
+    reportExport("wav");
   }
 
   function resetTake() {
@@ -196,17 +233,12 @@ export function HumTool({
     >
       <Fields>
         <Field label={strings.takeLabel}>
-          <Dropzone>
-            <label className="vti-drop">
-              <span>{file ? file.name : strings.takeHint}</span>
-              <input
-                ref={fileRef}
-                type="file"
-                accept="audio/*,text/plain,.txt,.mid,.wav,.mp3,.m4a,.webm"
-                data-tool-input="take"
-                onChange={(event) => pick(event.target.files?.[0] ?? null)}
-              />
-            </label>
+          <Dropzone
+            className="vti-drop"
+            file={<input ref={fileRef} type="file" accept="audio/*,text/plain,.txt,.mid,.wav,.mp3,.m4a,.webm" data-tool-input="take" style={{ position: "absolute", width: 1, height: 1, maxWidth: 1, overflow: "hidden", opacity: 0.01, padding: 0, margin: 0, border: 0 }} onChange={(event) => pick(event.target.files?.[0] ?? null)} />}
+            choose={strings.needTake}
+          >
+            <span>{file ? file.name : strings.takeHint}</span>
             <button type="button" className="vti-record" onClick={() => { void toggleRecord(); }} aria-pressed={recording}>
               {recording ? strings.stopRecording : strings.record}
             </button>
@@ -291,8 +323,8 @@ export function HumTool({
               </button>
             </div>
           </div>
-          <button type="button" data-shipsite-export="" onClick={downloadMidi}>{strings.downloadMidi}</button>
-          {url ? <a href={url} download="hum.wav" data-shipsite-export="">{strings.downloadWav}</a> : null}
+          <button type="button" data-shipsite-export="midi" onClick={downloadMidi}>{strings.downloadMidi}</button>
+          {url ? <button type="button" data-shipsite-export="wav" onClick={downloadWav}>{strings.downloadWav}</button> : null}
           <button type="button" onClick={resetTake}>{strings.cleared}</button>
         </div>
       ) : null}

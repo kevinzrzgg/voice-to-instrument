@@ -51,8 +51,8 @@ function UpgradePanel() {
 
 export function HumToPianoPage({ content, route }: NativeRouteProps) {
   const updated = typeof content.updated === "string" ? content.updated : typeof content.schema?.dateModified === "string" ? content.schema.dateModified : "";
-  const after = (content.sections ?? []).filter((section) => section.id !== "after-free");
-  const upgrade = (content.sections ?? []).find((section) => section.id === "after-free");
+  const after = (content.sections ?? []).filter((section) => section.id !== "not-this-page");
+  const upgrade = (content.sections ?? []).find((section) => section.id === "not-this-page");
   return (
     <>
       <a className="skip" href="#piano">Skip to the piano converter</a>
@@ -62,10 +62,16 @@ export function HumToPianoPage({ content, route }: NativeRouteProps) {
           <HumTool id="piano-tool" capability="hum-to-piano" pianoOnly />
         </HeroTool>
         {updated ? (
-          <Section id="updated">
-            <p className="vt-prose">Updated {updated}.</p>
-          </Section>
+          <p className="ss-container vt-prose">Updated <time dateTime="2026-12-11" itemProp="dateModified">{updated}</time>.</p>
         ) : null}
+        <nav className="ss-container" aria-label="On this page">
+          <a href="#about">About</a>
+          <a href="#worked-example">Worked example</a>
+          <a href="#reading-notes">Reading notes</a>
+          <a href="#before-you-play">Before you play</a>
+          <a href="#not-this-page">Not this page</a>
+          <a href="#get-piano-notes">Get piano notes</a>
+        </nav>
         <CopySections sections={after} />
         {upgrade ? (
           <Section id={upgrade.id} title={upgrade.title}>

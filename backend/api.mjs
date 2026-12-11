@@ -339,7 +339,7 @@ async function siteEvents(request, env) {
   try { body = await request.json(); } catch { return fail(400, "bad_event"); }
   const list = Array.isArray(body?.events) ? body.events.slice(0, 20) : body?.name ? [body] : [];
   if (!list.length) return fail(400, "bad_event");
-  const stmt = env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, ip_hash, occurred_at) VALUES (?, ?, ?, ?, ?, ?)");
+  const stmt = env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, ip_hash, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?, ?)");
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   const ipHash = await sha(`${env.SHIPSITE_PROJECT_ID || ""}:${ip}`);
   const batch = [];
@@ -347,14 +347,15 @@ async function siteEvents(request, env) {
     const name = String(item?.name ?? "");
     if (!BROWSER_EVENT.has(name) || PAYMENT_EVENT.test(name)) continue;
     const id = /^evt_[0-9a-f]{16}$/.test(String(item?.id ?? "")) ? String(item.id) : "evt_" + randomId(8);
-    const at = String(item?.at ?? "");
+    const at = String(item?.occurred_at ?? item?.at ?? "");
     const when = Number.isNaN(Date.parse(at)) ? now() : new Date(at).toISOString();
     const props = item?.props && typeof item.props === "object" ? { ...item.props } : {};
     delete props.email;
     if (name === "tool_job" && props.outcome !== "success" && props.outcome !== "error") props.outcome = "error";
     if (name === "output_showcase" && props.consent !== "yes") continue;
     const path = String(item?.path ?? "/").slice(0, 200) || "/";
-    batch.push(stmt.bind(id, name, path, JSON.stringify(props).slice(0, 4000), ipHash, when));
+    const sid = typeof item?.sid === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(item.sid) ? item.sid : (typeof body.sid === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(body.sid) ? body.sid : null);
+    batch.push(stmt.bind(id, name, path, JSON.stringify(props).slice(0, 4000), ipHash, when, sid));
   }
   if (!batch.length) return fail(400, "bad_event");
   await env.DB.batch(batch);
