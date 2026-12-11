@@ -112,7 +112,7 @@
         },
         {
           "title": "MIDI",
-          "body": "A MIDI file keeps pitch, start and length for each note, and nothing of the room or the voice. Open it where you want a different instrument sound."
+          "body": "A MIDI file keeps pitch, start and length for each note, and nothing of the room or the voice. Open it where you want a different instrument sound. Need one MIDI file to open in a music app instead of piano notes? [Turn a hum into MIDI](/voice-to-midi/)."
         },
         {
           "title": "Start another",

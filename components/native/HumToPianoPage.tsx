@@ -88,6 +88,9 @@ export function HumToPianoPage({ content, route }: NativeRouteProps) {
               {content.ctas?.[0]?.label ?? "Convert to piano"}
             </a>
           </p>
+          <p className="vt-prose">
+            Need one MIDI file to open in a music app instead of piano notes? <a href="/voice-to-midi/">Turn a hum into MIDI</a>.
+          </p>
         </Section>
       </main>
       <SiteFooter />

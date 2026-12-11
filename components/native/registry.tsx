@@ -10,6 +10,7 @@ import { CheckoutPage } from "./CheckoutPage";
 import { ContactPage } from "./ContactPage";
 import { LegalPage } from "./LegalPage";
 import { HumToPianoPage } from "./HumToPianoPage";
+import { VoiceToMidiPage } from "./VoiceToMidiPage";
 import { PricingPage } from "./PricingPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -29,6 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": LegalPage,
   "/hum-to-piano/": HumToPianoPage,
+  "/voice-to-midi/": VoiceToMidiPage,
   "/pricing/": PricingPage,
   "/privacy/": LegalPage,
   "/refund/": LegalPage,

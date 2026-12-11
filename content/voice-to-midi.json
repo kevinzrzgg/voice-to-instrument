@@ -1,0 +1,175 @@
+{
+  "title": "Voice to MIDI: Hum, Hear It, Download One File",
+  "description": "Record a hum or whistle in your browser, hear piano, guitar or bass first, then download one single-melody MIDI file for a music app. Not a voice effect.",
+  "h1": "Turn a hum or whistle into one MIDI file",
+  "heroText": "The converter on this page takes a hum or a whistle from the microphone and writes notes a music app can open. The take is yours to check, then keep.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "converter",
+      "title": "The converter is on this page",
+      "body": "The site's converter is embedded here, already preset, so you start with a take rather than a link away to the home page. The input is the microphone in the browser. The take is one hum or one whistle. The placeholder on the record control says to hum or whistle a line. Beside it, the example is a sample result of this variant: a short whistled phrase already written as a row of notes, so you can see the kind of output before you record. Record, and your take replaces that example. The result it is set to give you is one MIDI file to download. Audio stays on the device while the notes are written. This page has no price, no paywall, and no upgrade offer.",
+      "items": [
+        {
+          "title": "Microphone already chosen",
+          "body": "The record control uses the browser microphone. You do not pick an effect, a chord mode, or another input before you start."
+        },
+        {
+          "title": "Placeholder for this job",
+          "body": "The empty state asks for a hum or a whistle of one line. It does not ask for a song title, a lyric sheet, or a beat."
+        },
+        {
+          "title": "Sample result",
+          "body": "The example on the converter is a whistled phrase turned into notes in order, with playback and the file from that same line beside it. That is the finished shape this page shows. Your recording takes the example's place."
+        }
+      ]
+    },
+    {
+      "id": "one-melody",
+      "title": "One melody for a music app",
+      "body": "The file is a single line of notes for a music app, written in the order of the hum or the whistle.",
+      "items": [
+        {
+          "title": "Not chords",
+          "body": "A chord is two or more pitches sounding together. This line does not write that. Each moment is one note, then the next, the way one voice moves."
+        },
+        {
+          "title": "Not several voices",
+          "body": "A second singer, or a harmony laid over the line, is not written as another part. Call and response is not split into two tracks."
+        },
+        {
+          "title": "Not a full song",
+          "body": "No verse, chorus, or accompaniment is generated. Drums and other parts are not filled in around the melody. You bring the line; the file does not invent the rest of a song."
+        },
+        {
+          "title": "Opening it in music software",
+          "body": "When the file is on your device, open the music app you use. Choose that app's open or import command and select the file. A track of the notes appears. Assign that track to a sound the app provides. Anything you later add around the line is work you do in the app."
+        }
+      ]
+    },
+    {
+      "id": "hear-first",
+      "title": "Hear an instrument before you download",
+      "body": "Before download, play the melody as piano, guitar, or bass. Stay on this page for that check, with the line still in front of you.",
+      "items": [
+        {
+          "title": "A real instrument, not your voice",
+          "body": "You hear the instrument you picked. You do not hear the hum or the whistle played back as the result. The voice was only the input."
+        },
+        {
+          "title": "What to listen for",
+          "body": "An instrument makes a stray pitch easier to spot than the memory of your own humming. Listen for a note that is not the one you held, or one that ends sooner than you sang it."
+        },
+        {
+          "title": "Same notes, three sounds",
+          "body": "Switching among those sounds does not write a new melody. You are checking the same line, not starting another one."
+        }
+      ]
+    },
+    {
+      "id": "clear-line",
+      "title": "One clear line, about ten to thirty seconds",
+      "body": "Hum or whistle one clear line of about ten to thirty seconds, so pitch detection can follow the notes.",
+      "items": [
+        {
+          "title": "One pitch at a time",
+          "body": "Hold each pitch long enough that you can hear it yourself. A small gap for a breath is fine. A line you could sing back is a line detection can follow. A blur of several pitches at once is not."
+        },
+        {
+          "title": "Hum or whistle alone",
+          "body": "Keep other sound away from the microphone. A radio, another person, or an instrument already playing can be followed with you and written into the line. Stay alone in the take when the melody should be only yours."
+        },
+        {
+          "title": "Words are optional",
+          "body": "A hum and a whistle are the same kind of input: a pitch. A steady vowel is enough. You do not need lyrics for the pitches to be followed."
+        }
+      ]
+    },
+    {
+      "id": "wrong-note",
+      "title": "If a note is wrong",
+      "body": "If a note is wrong, correct it in the music app after you have the file, or record again and keep the file you want.",
+      "items": [
+        {
+          "title": "No note editor on this page",
+          "body": "You cannot drag a pitch, shorten a note, or rewrite the line here. The change happens in the music app, on the file you opened there."
+        },
+        {
+          "title": "No saved-work account",
+          "body": "Nothing asks you to sign in, and nothing keeps a library of takes. A take you do not save is not stored for a later visit."
+        },
+        {
+          "title": "Record again when the line is off",
+          "body": "If the phrase as a whole is not the one you meant, record a new hum or whistle. Two takes are not merged. You decide which file to hold onto. The page does not pick one for you."
+        }
+      ]
+    },
+    {
+      "id": "not-a-voice-effect",
+      "title": "Not a vocoder or a voice effect",
+      "body": "This is not a buzzy vocoder, and it is not a voice effect.",
+      "items": [
+        {
+          "title": "Notes from pitch",
+          "body": "It writes instrument notes from pitch. The height of the hum or the whistle is what gets followed, and those pitches become notes."
+        },
+        {
+          "title": "The voice is not processed",
+          "body": "It does not process the voice as an effect. You will not get a buzz, a filter, or a talk-box laid on the vocal. The voice is not returned as a treated recording."
+        },
+        {
+          "title": "Why the two get mixed up",
+          "body": "A vocoder blends a voice with an instrument so the instrument seems to talk. This page does not blend anything. Pitch goes in, and notes come out. If you wanted a robot vocal, this will not imitate one."
+        }
+      ]
+    },
+    {
+      "id": "piano-notes",
+      "title": "If you only want piano notes to play",
+      "body": "If you only want piano notes to play, use the [hum to piano](/hum-to-piano/) page. There the line is heard and read as piano. This page stays about the file you take to a music app.",
+      "items": [
+        {
+          "title": "Stay for the file",
+          "body": "Stay here when the next step is software you already use, and a sound that app provides."
+        },
+        {
+          "title": "Leave only for that job",
+          "body": "Go to that page only when playing the line there is the whole thing you want. It does not change what this page writes, and this page does not become a piano lesson."
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "title": "Record",
+      "body": "The converter is at the top of this page.",
+      "items": [
+        {
+          "title": "Record",
+          "body": "[Record](#converter)"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is stored in the file?",
+      "answer": "Each note's pitch, the moment it starts, and how long it lasts. The recording of your voice is not in the file, and neither is the sound of the room. Words you may have sung are not written down. The file is not given the name of a tune."
+    },
+    {
+      "question": "If I leap from a low pitch to a high one, does the line fill the notes in between?",
+      "answer": "No. A leap stays a leap. Only the pitches you held are written. The gap between a low note and a high note is not filled with a scale, and a slide is written as separate notes rather than one bent tone."
+    },
+    {
+      "question": "What if the browser microphone will not start?",
+      "answer": "Allow the microphone for this site in the browser prompt, or in the browser's site settings, then return to the converter. No separate microphone app is installed from here. The converter uses the microphone the browser can already reach."
+    },
+    {
+      "question": "Can I open the file in music software after I close this tab?",
+      "answer": "Yes. After you have saved the file, closing the tab does not delete it. Open it in your music software whenever you like. The converter does not have to be running for that app to open the file."
+    },
+    {
+      "question": "My music app plays a different tone than I heard while checking. Did the notes change?",
+      "answer": "The notes are the ones written into the file. Your app uses its own sound, so the tone can differ even when the pitches match. Choose another sound in the app if you want a different tone. You do not come back here to repaint the line."
+    }
+  ]
+}

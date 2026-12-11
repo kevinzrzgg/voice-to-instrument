@@ -28,10 +28,12 @@ export function HumTool({
   id,
   capability,
   pianoOnly = false,
+  midiOnly = false,
 }: {
   id: string;
   capability: string;
   pianoOnly?: boolean;
+  midiOnly?: boolean;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -244,7 +246,7 @@ export function HumTool({
             </button>
           </Dropzone>
         </Field>
-        {pianoOnly ? null : (
+        {pianoOnly || midiOnly ? null : (
           <Field label={strings.instrumentLabel}>
             <select
               className="vti-instrument"
@@ -324,7 +326,7 @@ export function HumTool({
             </div>
           </div>
           <button type="button" data-shipsite-export="midi" onClick={downloadMidi}>{strings.downloadMidi}</button>
-          {url ? <button type="button" data-shipsite-export="wav" onClick={downloadWav}>{strings.downloadWav}</button> : null}
+          {url && !midiOnly ? <button type="button" data-shipsite-export="wav" onClick={downloadWav}>{strings.downloadWav}</button> : null}
           <button type="button" onClick={resetTake}>{strings.cleared}</button>
         </div>
       ) : null}
