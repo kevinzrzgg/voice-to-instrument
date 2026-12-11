@@ -110,55 +110,28 @@ export function encodeWav(samples: Float32Array, rate = SAMPLE_RATE): ArrayBuffe
   return buf;
 }
 
-/**
- * Standard MIDI file, format 1, 480 ticks a beat, laid out as a sequencer
- * expects: a conductor track (tempo, 4/4 time, the detected key) and one track
- * for the played line, named after the instrument, with its General MIDI bank
- * and program, and a note-on and note-off for every note.
- */
-export function encodeMidi(notes: Note[], microsecondsPerBeat = 500000, instrument: Instrument = "piano", keyName = "C major"): ArrayBuffer {
-  const tickOf = (s: number) => Math.round((s * 1_000_000) / microsecondsPerBeat * 480);
-  const text = (kind: number, s: string) => [0xff, kind, ...varlen(s.length), ...[...s].map((c) => c.charCodeAt(0) & 127)];
-  // General MIDI program and patch name of each instrument the site plays
-  const program: Record<Instrument, number> = { piano: 0, guitar: 24, strings: 48, flute: 73, synth: 81, drums: 0 };
-  const patch: Record<Instrument, string> = { piano: "Acoustic Grand Piano", guitar: "Nylon Guitar", strings: "String Ensemble 1", flute: "Flute", synth: "Lead 2 (sawtooth)", drums: "Standard Kit" };
-  const MAJOR = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-  const tonic = (keyName || "").split(" ")[0];
-  const minor = /minor/i.test(keyName);
-  const sf = ((minor ? MAJOR.indexOf(tonic) - 3 : MAJOR.indexOf(tonic)) + 24) % 12;
-  const channel = instrument === "drums" ? 9 : 0;
-  const conductor: number[] = [];
-  conductor.push(0, ...text(0x03, "Voice to Instrument"), 0, ...text(0x01, "Made with Voice to Instrument"));
-  conductor.push(0, 0xff, 0x51, 0x03, (microsecondsPerBeat >> 16) & 255, (microsecondsPerBeat >> 8) & 255, microsecondsPerBeat & 255);
-  conductor.push(0, 0xff, 0x58, 0x04, 4, 2, 24, 8);
-  conductor.push(0, 0xff, 0x59, 0x02, sf < 12 ? sf : sf - 24, minor ? 1 : 0);
-  conductor.push(0, 0xff, 0x2f, 0);
+/** Standard MIDI file, format 0, one track of the notes, 480 ticks a beat. */
+export function encodeMidi(notes: Note[], microsecondsPerBeat = 500000): ArrayBuffer {
   const events: { tick: number; order: number; bytes: number[] }[] = [];
-  events.push({ tick: 0, order: -5, bytes: text(0x03, `${patch[instrument]}: ${instrument}`) });
-  events.push({ tick: 0, order: -4, bytes: text(0x04, patch[instrument]) });
-  const cc = (control: number, value: number, order: number) => events.push({ tick: 0, order, bytes: [0xb0 | channel, control, value] });
-  cc(0, 0, -6); cc(32, 0, -5);
-  cc(7, 100, -2); cc(10, 64, -1.5); cc(91, 60, -1.4);
-  events.push({ tick: 0, order: -1, bytes: [0xc0 | channel, program[instrument]] });
+  const tickOf = (s: number) => Math.round((s * 1_000_000) / microsecondsPerBeat * 480);
+  events.push({ tick: 0, order: 0, bytes: [0xff, 0x51, 0x03, (microsecondsPerBeat >> 16) & 255, (microsecondsPerBeat >> 8) & 255, microsecondsPerBeat & 255] });
   notes.forEach((n, i) => {
-    const on = Math.max(1, Math.min(127, Math.round(n.velocity * 127)));
-    events.push({ tick: tickOf(n.start), order: 1, bytes: [0x90 | channel, n.midi, on] });
-    events.push({ tick: tickOf(n.end), order: 0, bytes: [0x80 | channel, n.midi, 64] });
+    const on = Math.max(0, Math.round(n.velocity * 127));
+    events.push({ tick: tickOf(n.start), order: 1, bytes: [0x90, n.midi, on] });
+    events.push({ tick: tickOf(n.end), order: 0, bytes: [0x80, n.midi, 0, i & 255] });
   });
   events.sort((a, b) => a.tick - b.tick || a.order - b.order);
-  events.push({ tick: events.length ? events[events.length - 1].tick : 0, order: 9, bytes: [0xff, 0x2f, 0] });
-  const line: number[] = [];
+  const track: number[] = [];
   let last = 0;
   for (const e of events) {
-    line.push(...varlen(e.tick - last));
+    track.push(...varlen(e.tick - last));
     last = e.tick;
-    line.push(...e.bytes);
+    track.push(...e.bytes);
   }
-  const u32 = (n: number) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
-  const file: number[] = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 1, 0, 2, 0x01, 0xe0];
-  file.push(0x4d, 0x54, 0x72, 0x6b, ...u32(conductor.length), ...conductor);
-  file.push(0x4d, 0x54, 0x72, 0x6b, ...u32(line.length), ...line);
-  return new Uint8Array(file).buffer;
+  track.push(0, 0xff, 0x2f, 0);
+  const header = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, 0x01, 0xe0];
+  const len = track.length;
+  return new Uint8Array([...header, (len >> 24) & 255, (len >> 16) & 255, (len >> 8) & 255, len & 255, ...track]).buffer;
 }
 
 function varlen(n: number): number[] {

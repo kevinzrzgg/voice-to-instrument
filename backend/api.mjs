@@ -288,6 +288,73 @@ async function contact(request, env) {
   return json({ ok: true });
 }
 
+// ---- analytics events and conversion proof ----
+// A browser event is evt_ + 16 hex. Payment events (purchase, refund, checkout_*)
+// are written by the Worker itself with evs_ and are never accepted here.
+const BROWSER_EVENT = new Set(["page_view", "tool_open", "tool_job", "output_showcase", "paywall_view", "checkout_click"]);
+const PAYMENT_EVENT = /^(purchase|refund|checkout_started|checkout_completed|checkout_abandoned)$/;
+
+async function siteEvents(request, env) {
+  if (!env.DB) return fail(503, "storage_not_connected");
+  let body;
+  try { body = await request.json(); } catch { return fail(400, "bad_event"); }
+  const list = Array.isArray(body?.events) ? body.events.slice(0, 20) : body?.name ? [body] : [];
+  if (!list.length) return fail(400, "bad_event");
+  const stmt = env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)");
+  const batch = [];
+  for (const item of list) {
+    const name = String(item?.name ?? "");
+    if (!BROWSER_EVENT.has(name) || PAYMENT_EVENT.test(name)) continue;
+    const id = /^evt_[0-9a-f]{16}$/.test(String(item?.id ?? "")) ? String(item.id) : "evt_" + randomId(8);
+    const at = String(item?.at ?? "");
+    const when = Number.isNaN(Date.parse(at)) ? now() : new Date(at).toISOString();
+    const props = item?.props && typeof item.props === "object" ? { ...item.props } : {};
+    delete props.email;
+    if (props.probe === 1 || props.probe === "1" || props.probe === true) continue;
+    if (name === "tool_job" && props.outcome !== "success" && props.outcome !== "error") props.outcome = "error";
+    if (name === "output_showcase" && props.consent !== "yes") continue;
+    const path = String(item?.path ?? "/").slice(0, 200) || "/";
+    batch.push(stmt.bind(id, name, path, JSON.stringify(props).slice(0, 4000), when));
+  }
+  if (!batch.length) return fail(400, "bad_event");
+  await env.DB.batch(batch);
+  return json({ ok: true, stored: batch.length });
+}
+
+async function conversionProof(env) {
+  const empty = { usage: "off", testimonials: "off", showcase: "off", results_7d: 0, comments: [] };
+  if (!env.DB) return json(empty);
+  const since = new Date(Date.now() - 7 * 864e5).toISOString();
+  let results = 0;
+  try {
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS count FROM shipsite_events WHERE name = 'tool_job' AND occurred_at >= ? AND json_extract(props, '$.outcome') = 'success' AND COALESCE(json_extract(props, '$.probe'), 0) != 1"
+    ).bind(since).first();
+    results = Number(row?.count || 0);
+  } catch {
+    return json(empty);
+  }
+  let comments = [];
+  try {
+    const { results: rows } = await env.DB.prepare(
+      "SELECT props FROM shipsite_events WHERE name = 'output_showcase' AND occurred_at >= ? AND json_extract(props, '$.consent') = 'yes' ORDER BY occurred_at DESC LIMIT 12"
+    ).bind(since).all();
+    comments = (rows || []).map((row) => {
+      const props = JSON.parse(row.props || "{}");
+      const text = String(props.comment || props.text || "").trim().slice(0, 280);
+      if (!text) return null;
+      return { text, name: props.name ? String(props.name).slice(0, 60) : null };
+    }).filter(Boolean);
+  } catch { comments = []; }
+  return json({
+    usage: results > 0 ? "live" : "off",
+    testimonials: comments.length ? "live" : "off",
+    showcase: "off",
+    results_7d: results,
+    comments,
+  });
+}
+
 // ---- saved works ----
 const WORK_LIMIT_BYTES = 60 * 1024 * 1024;
 async function works(request, env, id) {
@@ -365,6 +432,8 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/status" && method === "GET") return await payStatus(request, env);
     if (path === "/api/pay/portal" && method === "GET") return await portal(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await contact(request, env);
+    if (path === "/api/_site/events" && method === "POST") return await siteEvents(request, env);
+    if (path === "/api/conversion-proof" && method === "GET") return await conversionProof(env);
     if (path === "/api/works" && ["GET", "POST"].includes(method)) return await works(request, env, null);
     const work = path.match(/^\/api\/works\/([A-Za-z0-9_-]+)$/);
     if (work && ["PUT", "DELETE"].includes(method)) return await works(request, env, work[1]);
