@@ -265,9 +265,16 @@ async function payPlan(request, env) {
   }
   return json({ paid, plan: paid ? p.plan : null, limits: p.limits, used: { conversions_per_month: 0 }, status: p.status, plans });
 }
+const PLAN_AMOUNTS = {
+  "plus-monthly": { amount_usd: 12, interval: "month", intro_amount_usd: 1, intro_period_months: 1 },
+  "studio-monthly": { amount_usd: 29, interval: "month" },
+  "plus-annual": { amount_usd: 120, interval: "year" },
+  "studio-annual": { amount_usd: 290, interval: "year" },
+};
 async function payStatus(_request, env) {
   const key = paymentKey(env);
-  return json({ keysBound: Boolean(key), mode: key ? (/^sk_live_|^rk_live_/.test(key) ? "live" : "test") : null, project: env.SHIPSITE_PROJECT_ID || null, products: Object.fromEntries(Object.entries(prices(env)).map(([k, v]) => [k, v.id || v])) });
+  const catalog = Object.entries(PLAN_AMOUNTS).map(([id, plan]) => ({ id, ...plan }));
+  return json({ keysBound: Boolean(key), mode: key ? (/^sk_live_|^rk_live_/.test(key) ? "live" : "test") : null, project: env.SHIPSITE_PROJECT_ID || null, products: Object.fromEntries(Object.entries(prices(env)).map(([k, v]) => [k, v.id || v])), catalog });
 }
 async function portal(request, env) {
   if (!paymentKey(env)) return fail(503, "payment_not_connected");
@@ -305,7 +312,12 @@ async function contact(request, env) {
 // ---- analytics events and conversion proof ----
 // A browser event is evt_ + 16 hex. Payment events (purchase, refund, checkout_*)
 // are written by the Worker itself with evs_ and are never accepted here.
-const BROWSER_EVENT = new Set(["page_view", "tool_open", "tool_job", "output_showcase", "paywall_view", "checkout_click"]);
+async function sha(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+const BROWSER_EVENT = new Set(["page_view", "tool_open", "tool_job", "output_showcase", "paywall_view", "checkout_click", "task_start", "task_complete", "task_error", "export", "paywall_shown", "cta_click"]);
 const PAYMENT_EVENT = /^(purchase|refund|checkout_started|checkout_completed|checkout_abandoned)$/;
 
 async function siteEvents(request, env) {
@@ -314,7 +326,9 @@ async function siteEvents(request, env) {
   try { body = await request.json(); } catch { return fail(400, "bad_event"); }
   const list = Array.isArray(body?.events) ? body.events.slice(0, 20) : body?.name ? [body] : [];
   if (!list.length) return fail(400, "bad_event");
-  const stmt = env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)");
+  const stmt = env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, ip_hash, occurred_at) VALUES (?, ?, ?, ?, ?, ?)");
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const ipHash = await sha(`${env.SHIPSITE_PROJECT_ID || ""}:${ip}`);
   const batch = [];
   for (const item of list) {
     const name = String(item?.name ?? "");
@@ -328,7 +342,7 @@ async function siteEvents(request, env) {
     if (name === "tool_job" && props.outcome !== "success" && props.outcome !== "error") props.outcome = "error";
     if (name === "output_showcase" && props.consent !== "yes") continue;
     const path = String(item?.path ?? "/").slice(0, 200) || "/";
-    batch.push(stmt.bind(id, name, path, JSON.stringify(props).slice(0, 4000), when));
+    batch.push(stmt.bind(id, name, path, JSON.stringify(props).slice(0, 4000), ipHash, when));
   }
   if (!batch.length) return fail(400, "bad_event");
   await env.DB.batch(batch);

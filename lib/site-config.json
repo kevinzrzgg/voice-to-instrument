@@ -6,632 +6,400 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Voice to Instrument",
-    "description": "Hum a melody and hear it as piano, guitar, or synth pad. Free in your browser. Download MIDI. Your recording stays on your device.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Voice to Instrument",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "f8e11d64523e2c0c4cf90290951dba5596a1e44893eafb0b55b33a450aefedfe",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:186fa261667fb045e95e654500a4ef97542fd6bda92b154aa94caccec752f8c2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/hum-to-piano/",
-    "contentKey": "hum-to-piano",
-    "title": "Hum to Piano — Notes You Can Play",
-    "description": "Hum a melody and get piano notes you can play. Hear the piano, read the staff, and download MIDI free in your browser.",
-    "index": true,
-    "canonical": "/hum-to-piano/",
-    "navLabel": "Hum to Piano",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/hum-to-piano/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5b46b2be85c8e159a5229dd145ff2467ede07f2b20deb89f2ee38658c1fda12d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:5994c49b175ceb98a2c0ff65d232cc37505b2791a05e4d4f83b06ae5fe77d51c",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Voice to Instrument Pricing",
-    "description": "Free piano, guitar, and synth pad in your browser. Plus and Studio add more instruments, longer recordings, sheet music, and saved pieces.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "6de34dd6a4fe2653b251c8192f674fba4608de4e84db6933c25cafabf701fdb6",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:411c5064e7069e6b4ee053a89455e1206e149a23156749d1024cf9369509de10",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Voice to Instrument",
-    "description": "Voice to Instrument turns a hummed melody into instrument notes in your browser. Recordings are not uploaded on the free path.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "37564781cfd97332d776d74d89dfa2e490b32030b25b934c57e7a1c8f879ff7e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:795c71c4310eea430019d20fb273483a58de8b4eb22ddbfe901651bab68521dc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Voice to Instrument",
-    "description": "Contact Voice to Instrument about a recording, a download, or a plan. Use the form on this page.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ced599cffffa64fe22e68fef0eed64250c4a62eee05046eabf837c762339e285",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:86f6f9704651263af127db10d9c2e61d9dac47f6d61a4388423effe9f1f3ca26",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy",
-    "description": "How Voice to Instrument handles recordings, saved pieces, and aggregate counts. Free conversions stay on your device.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:1c36d18e612a1101c4c032c60a68aabda37a3625a8d3b7eadef0175f55167979",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use",
-    "description": "Terms for using Voice to Instrument, including browser-based conversion, saved pieces, and paid plans.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a8c964ca8e88bc54cea83354116136a0c160f4316d2b3795f0188ca78e01f925",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy",
-    "description": "Voice to Instrument uses aggregate, identifier-free counts and does not store a tracking cookie for analytics.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c6824f451ff4820e364af873d1e3ec103772f5abb36a3473a55167733c14cca6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund and Cancel",
-    "description": "How to cancel a Voice to Instrument plan and how refunds work if a paid feature is not delivered.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:26eb7da5b87cb003bd92b5988b8f7c328a46b78048849d0f6c3e97e17105e72f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/checkout/",
-    "contentKey": "checkout",
-    "title": "Checkout",
-    "description": "Upgrade Voice to Instrument. Payment is confirmed by Stripe before paid features unlock.",
-    "index": false,
-    "canonical": "/checkout/",
-    "navLabel": "Checkout",
-    "role": "billing",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/checkout/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9f85908f31a06894362f68b8353d5e855426f49faf9ee38df99535fcc0920039",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b7b9f3a0014c54015f3dce2161751614b786b96b9523f16a167baa27125ae5d0",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Voice to Instrument",
+      "description": "Hum a melody and hear it as piano, guitar, or synth pad. Free in your browser. Download MIDI. Your recording stays on your device.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Voice to Instrument",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f8e11d64523e2c0c4cf90290951dba5596a1e44893eafb0b55b33a450aefedfe",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:186fa261667fb045e95e654500a4ef97542fd6bda92b154aa94caccec752f8c2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/hum-to-piano/",
+      "contentKey": "hum-to-piano",
+      "title": "Hum to Piano — Notes You Can Play",
+      "description": "Hum a melody and get piano notes you can play. Hear the piano, read the staff, and download MIDI free in your browser.",
+      "index": true,
+      "canonical": "/hum-to-piano/",
+      "navLabel": "Hum to Piano",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/hum-to-piano/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5b46b2be85c8e159a5229dd145ff2467ede07f2b20deb89f2ee38658c1fda12d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:5994c49b175ceb98a2c0ff65d232cc37505b2791a05e4d4f83b06ae5fe77d51c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Voice to Instrument Pricing",
+      "description": "Free piano, guitar, and synth pad in your browser. Plus and Studio add more instruments, longer recordings, sheet music, and saved pieces.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "6de34dd6a4fe2653b251c8192f674fba4608de4e84db6933c25cafabf701fdb6",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:411c5064e7069e6b4ee053a89455e1206e149a23156749d1024cf9369509de10",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Voice to Instrument",
+      "description": "Voice to Instrument turns a hummed melody into instrument notes in your browser. Recordings are not uploaded on the free path.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "37564781cfd97332d776d74d89dfa2e490b32030b25b934c57e7a1c8f879ff7e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:795c71c4310eea430019d20fb273483a58de8b4eb22ddbfe901651bab68521dc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Voice to Instrument",
+      "description": "Contact Voice to Instrument about a recording, a download, or a plan. Use the form on this page.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ced599cffffa64fe22e68fef0eed64250c4a62eee05046eabf837c762339e285",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:86f6f9704651263af127db10d9c2e61d9dac47f6d61a4388423effe9f1f3ca26",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy",
+      "description": "How Voice to Instrument handles recordings, saved pieces, and aggregate counts. Free conversions stay on your device.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1c36d18e612a1101c4c032c60a68aabda37a3625a8d3b7eadef0175f55167979",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use",
+      "description": "Terms for using Voice to Instrument, including browser-based conversion, saved pieces, and paid plans.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a8c964ca8e88bc54cea83354116136a0c160f4316d2b3795f0188ca78e01f925",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy",
+      "description": "Voice to Instrument uses aggregate, identifier-free counts and does not store a tracking cookie for analytics.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c6824f451ff4820e364af873d1e3ec103772f5abb36a3473a55167733c14cca6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund and Cancel",
+      "description": "How to cancel a Voice to Instrument plan and how refunds work if a paid feature is not delivered.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:26eb7da5b87cb003bd92b5988b8f7c328a46b78048849d0f6c3e97e17105e72f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/checkout/",
+      "contentKey": "checkout",
+      "title": "Checkout",
+      "description": "Upgrade Voice to Instrument. Payment is confirmed by Stripe before paid features unlock.",
+      "index": false,
+      "canonical": "/checkout/",
+      "navLabel": "Checkout",
+      "role": "billing",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/checkout/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9f85908f31a06894362f68b8353d5e855426f49faf9ee38df99535fcc0920039",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b7b9f3a0014c54015f3dce2161751614b786b96b9523f16a167baa27125ae5d0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    }
+  ],
   "nav": [
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Hum to Piano",
-    "href": "/hum-to-piano/"
-  }
-],
+    {
+      "label": "Hum to Piano",
+      "href": "/hum-to-piano/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#1e3a6e",
-  "surface": "#f4f7fc",
-  "text": "#14233f",
-  "accent": "#e8a317",
-  "font": "Literata, Georgia, serif"
-},
-  "visual": {
-  "layoutArchetype": "Tool first, then the visitor's questions in the frozen order",
-  "navigationModel": "Mark at the left, four links grouped beside it, sign in at t",
-  "heroComposition": "Headline and one sentence, then the tool card. Nothing else.",
-  "radiusFamily": "14px on the tool card, 10px on buttons and fields.",
-  "buttonGeometry": "52px tall primary, 10px corners, one flat gold fill with ink",
-  "surfaceTreatment": "One pale card on the deep blue field. No rules, no shadows a",
-  "backgroundTexture": "none",
-  "dataDisplay": "The piano roll is drawn in code; note names sit in a plain l",
-  "iconLanguage": "No icon tiles. The only drawn marks are the roll blocks and",
-  "sectionSequence": [
-    "tool",
-    "what-you-get",
-    "how",
-    "quiet-room",
-    "fix-a-miss",
-    "ways",
-    "limits",
-    "next",
-    "questions",
-    "hand-back"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "The roll blocks fade in from the left when a result arrives,"
-  ],
-  "typeScale": 1.25,
-  "headingWeight": 650,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#1e3a6e",
     "surface": "#f4f7fc",
     "text": "#14233f",
     "accent": "#e8a317",
-    "secondary": "#2f5eae",
-    "gradient": {
-      "angle": 180,
-      "from": "#364764",
-      "to": "#5b5a54"
+    "font": "Literata, Georgia, serif"
+  },
+  "visual": {
+    "layoutArchetype": "Tool first, then the visitor's questions in the frozen order",
+    "navigationModel": "Mark at the left, four links grouped beside it, sign in at t",
+    "heroComposition": "Headline and one sentence, then the tool card. Nothing else.",
+    "radiusFamily": "14px on the tool card, 10px on buttons and fields.",
+    "buttonGeometry": "52px tall primary, 10px corners, one flat gold fill with ink",
+    "surfaceTreatment": "One pale card on the deep blue field. No rules, no shadows a",
+    "backgroundTexture": "none",
+    "dataDisplay": "The piano roll is drawn in code; note names sit in a plain l",
+    "iconLanguage": "No icon tiles. The only drawn marks are the roll blocks and",
+    "sectionSequence": [
+      "tool",
+      "what-you-get",
+      "how",
+      "quiet-room",
+      "fix-a-miss",
+      "ways",
+      "limits",
+      "next",
+      "questions",
+      "hand-back"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "The roll blocks fade in from the left when a result arrives,"
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#1e3a6e",
+      "surface": "#f4f7fc",
+      "text": "#14233f",
+      "accent": "#e8a317",
+      "secondary": "#2f5eae",
+      "gradient": {
+        "angle": 180,
+        "from": "#364764",
+        "to": "#5b5a54"
+      },
+      "font": "Literata, Georgia, serif",
+      "headingFont": "Bricolage Grotesque, system-ui, sans-serif"
     },
-    "font": "Literata, Georgia, serif",
-    "headingFont": "Bricolage Grotesque, system-ui, sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "At most two lines and one sentence, nothing else above the t",
-    "tool": "One pale card. Before a take the result area is one line of",
-    "actions": "One filled button saying Convert my hum, linking to the tool"
-  },
-  "aestheticDirection": "night pitch grid",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "At most two lines and one sentence, nothing else above the t",
+      "tool": "One pale card. Before a take the result area is one line of",
+      "actions": "One filled button saying Convert my hum, linking to the tool"
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2,0.6,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your hum, as notes you can play.",
-    "lede": "Record one line and hear it as piano, guitar or synth pad, then take the MIDI."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "night pitch grid",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "label": "Voice to Instrument",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "label": "Record or upload",
-        "capability": "hum-to-instrument"
-      },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "cards",
-            "source": "what-you-get"
-          },
-          {
-            "type": "steps",
-            "source": "about"
-          },
-          {
-            "type": "cards",
-            "source": "quiet-room"
-          },
-          {
-            "type": "steps",
-            "source": "fix-a-miss"
-          },
-          {
-            "type": "cards",
-            "source": "ways-to-use"
-          },
-          {
-            "type": "table",
-            "source": "honest-limits",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "cards",
-            "source": "next-step"
-          },
-          {
-            "type": "faq"
-          },
-          {
-            "type": "actions",
-            "source": "convert-again"
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0.6,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/hum-to-piano/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Hum to Piano"
-        },
-        {
-          "type": "tool",
-          "capability": "hum-to-piano"
-        },
-        {
-          "type": "prose",
-          "source": "about"
-        },
-        {
-          "type": "prose",
-          "source": "worked-example"
-        },
-        {
-          "type": "steps",
-          "source": "reading-notes"
-        },
-        {
-          "type": "cards",
-          "source": "before-you-play"
-        },
-        {
-          "type": "prose",
-          "source": "not-this-page"
-        },
-        {
-          "type": "actions",
-          "source": "get-piano-notes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your hum, as notes you can play.",
+      "lede": "Record one line and hear it as piano, guitar or synth pad, then take the MIDI."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Voice to Instrument pricing"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "how-a-result-is-made"
-        },
-        {
-          "type": "cards",
-          "source": "what-it-does-not-do"
-        },
-        {
-          "type": "prose",
-          "source": "who-runs-it"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "what-to-include"
-        },
-        {
-          "type": "prose",
-          "source": "cannot-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/account/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-it-shows"
-        },
-        {
-          "type": "cards",
-          "source": "requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/checkout/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "what-you-pay"
-        },
-        {
-          "type": "prose",
-          "source": "after-payment"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -694,434 +462,694 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "hum-to-instrument",
-    "title": "Voice to Instrument",
-    "jtbd": "Record or upload one hummed line and play it back as piano, guitar, or synth pad notes in the browser, with uncertain notes marked.",
-    "inputs": [
-      {
-        "id": "take",
-        "kind": "file",
-        "label": "Hum",
-        "required": true,
-        "typical": {
-          "kind": "speech",
-          "profile": "one hummed melody, 10 to 30 seconds, wav or mp3"
-        }
-      },
-      {
-        "id": "instrument",
-        "kind": "select",
-        "label": "Instrument",
-        "required": true,
-        "options": [
+  },
+  "routeCompositions": {
+    "/hum-to-piano/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "piano",
-            "label": "Piano"
+            "type": "nav"
           },
           {
-            "value": "guitar",
-            "label": "Guitar"
+            "type": "hero",
+            "label": "Hum to Piano"
           },
           {
-            "value": "synth-pad",
-            "label": "Synth pad"
+            "type": "tool",
+            "capability": "hum-to-piano"
+          },
+          {
+            "type": "prose",
+            "source": "about"
+          },
+          {
+            "type": "prose",
+            "source": "worked-example"
+          },
+          {
+            "type": "steps",
+            "source": "reading-notes"
+          },
+          {
+            "type": "cards",
+            "source": "before-you-play"
+          },
+          {
+            "type": "prose",
+            "source": "not-this-page"
+          },
+          {
+            "type": "actions",
+            "source": "get-piano-notes"
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "id": "sensitivity",
-        "kind": "number",
-        "label": "Sensitivity"
       }
-    ],
-    "output": {
-      "label": "Instrument notes",
-      "description": "A piano roll of the hummed line, uncertain notes marked, playable in the browser and downloadable as MIDI."
     },
-    "acceptance": [
-      {
-        "id": "basic",
-        "given": {
-          "instrument": "piano",
-          "sensitivity": "3"
-        },
-        "expect": [
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "non-empty"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "notes"
+            "type": "hero",
+            "label": "Voice to Instrument pricing"
           },
           {
-            "kind": "contains",
-            "value": "uncertain"
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
           }
-        ],
-        "files": {
-          "take": {
-            "name": "hum.txt",
-            "mimeType": "text/plain",
-            "base64": "aHVt"
-          }
-        }
+        ]
       }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The free result is made on the visitor's device and that file is never uploaded."
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "how-a-result-is-made"
+          },
+          {
+            "type": "cards",
+            "source": "what-it-does-not-do"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "what-to-include"
+          },
+          {
+            "type": "prose",
+            "source": "cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-shows"
+          },
+          {
+            "type": "cards",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/checkout/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "what-you-pay"
+          },
+          {
+            "type": "prose",
+            "source": "after-payment"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Voice to Instrument",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "label": "Record or upload",
+            "capability": "hum-to-instrument"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "cards",
+                "source": "what-you-get"
+              },
+              {
+                "type": "steps",
+                "source": "about"
+              },
+              {
+                "type": "cards",
+                "source": "quiet-room"
+              },
+              {
+                "type": "steps",
+                "source": "fix-a-miss"
+              },
+              {
+                "type": "cards",
+                "source": "ways-to-use"
+              },
+              {
+                "type": "table",
+                "source": "honest-limits",
+                "mobilePresentation": "cards"
+              },
+              {
+                "type": "cards",
+                "source": "next-step"
+              },
+              {
+                "type": "faq"
+              },
+              {
+                "type": "actions",
+                "source": "convert-again"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
   },
-  {
-    "id": "hum-to-piano",
-    "title": "Hum to Piano",
-    "jtbd": "Turn a hummed line into piano notes on a staff the visitor can read, play, and download as MIDI.",
-    "inputs": [
-      {
-        "id": "take",
-        "kind": "file",
-        "label": "Hum",
-        "required": true,
-        "typical": {
-          "kind": "speech",
-          "profile": "one hummed melody, 10 to 30 seconds, wav or mp3"
-        }
-      },
-      {
-        "id": "sensitivity",
-        "kind": "number",
-        "label": "Sensitivity"
-      }
-    ],
-    "output": {
-      "label": "Piano staff",
-      "description": "Piano notes on a staff the visitor can read, play and download as MIDI."
-    },
-    "acceptance": [
-      {
-        "id": "basic",
-        "given": {
-          "sensitivity": "3"
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "hum-to-instrument",
+      "title": "Voice to Instrument",
+      "jtbd": "Record or upload one hummed line and play it back as piano, guitar, or synth pad notes in the browser, with uncertain notes marked.",
+      "inputs": [
+        {
+          "id": "take",
+          "kind": "file",
+          "label": "Hum",
+          "required": true,
+          "typical": {
+            "kind": "speech",
+            "profile": "one hummed melody, 10 to 30 seconds, wav or mp3"
+          }
         },
-        "expect": [
-          {
-            "kind": "non-empty"
+        {
+          "id": "instrument",
+          "kind": "select",
+          "label": "Instrument",
+          "required": true,
+          "options": [
+            {
+              "value": "piano",
+              "label": "Piano"
+            },
+            {
+              "value": "guitar",
+              "label": "Guitar"
+            },
+            {
+              "value": "synth-pad",
+              "label": "Synth pad"
+            }
+          ]
+        },
+        {
+          "id": "sensitivity",
+          "kind": "number",
+          "label": "Sensitivity"
+        }
+      ],
+      "output": {
+        "label": "Instrument notes",
+        "description": "A piano roll of the hummed line, uncertain notes marked, playable in the browser and downloadable as MIDI."
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "instrument": "piano",
+            "sensitivity": "3"
           },
-          {
-            "kind": "contains",
-            "value": "staff"
-          },
-          {
-            "kind": "contains",
-            "value": "MIDI"
-          }
-        ],
-        "files": {
-          "take": {
-            "name": "hum.txt",
-            "mimeType": "text/plain",
-            "base64": "aHVt"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "notes"
+            },
+            {
+              "kind": "contains",
+              "value": "uncertain"
+            }
+          ],
+          "files": {
+            "take": {
+              "name": "hum.txt",
+              "mimeType": "text/plain",
+              "base64": "aHVt"
+            }
           }
         }
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The free result is made on the visitor's device and that file is never uploaded."
+    },
+    {
+      "id": "hum-to-piano",
+      "title": "Hum to Piano",
+      "jtbd": "Turn a hummed line into piano notes on a staff the visitor can read, play, and download as MIDI.",
+      "inputs": [
+        {
+          "id": "take",
+          "kind": "file",
+          "label": "Hum",
+          "required": true,
+          "typical": {
+            "kind": "speech",
+            "profile": "one hummed melody, 10 to 30 seconds, wav or mp3"
+          }
+        },
+        {
+          "id": "sensitivity",
+          "kind": "number",
+          "label": "Sensitivity"
+        }
+      ],
+      "output": {
+        "label": "Piano staff",
+        "description": "Piano notes on a staff the visitor can read, play and download as MIDI."
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "sensitivity": "3"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "staff"
+            },
+            {
+              "kind": "contains",
+              "value": "MIDI"
+            }
+          ],
+          "files": {
+            "take": {
+              "name": "hum.txt",
+              "mimeType": "text/plain",
+              "base64": "aHVt"
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The free result is made on the visitor's device and that file is never uploaded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The free result is made on the visitor's device and that file is never uploaded."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Record or upload one hummed line and play it back as piano, guitar, or synth pad notes in the browser, with uncertain notes marked.","Turn a hummed line into piano notes on a staff the visitor can read, play, and download as MIDI."],"requiresAuth":true,"requiresBilling":false},
+    "toolPromises": [
+      "Record or upload one hummed line and play it back as piano, guitar, or synth pad notes in the browser, with uncertain notes marked.",
+      "Turn a hummed line into piano notes on a staff the visitor can read, play, and download as MIDI."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "c8d2069fabbf7074b58e9ca8dd9d2102ed8a85731c91c9f5df6793972881e53f",
   "assetPlan": [
-  {
-    "path": "/images/humming-into-phone-mic.png",
-    "subject": "A person singing into a microphone at home",
-    "purpose": "",
-    "alt": "A man in headphones sings into a microphone in a bright room.",
-    "source": "https://images.pexels.com/photos/3914682/pexels-photo-3914682.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/man-in-brown-button-up-shirt-playing-acoustic-guitar-3914682/",
-    "license": "pexels-license",
-    "attribution": "Andrea Piacquadio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/about/",
-    "sectionId": "how-a-result-is-made",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set full to the column width with a short caption under it, corners matching the tool card.",
-    "caption": "A clear take is one voice, close to the microphone."
-  },
-  {
-    "path": "/images/entities/free-playback.svg",
-    "subject": "Playback",
-    "purpose": "",
-    "alt": "Playback",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "free-playback",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free-notes.svg",
-    "subject": "Notes",
-    "purpose": "",
-    "alt": "Notes",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "free-notes",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free-midi.svg",
-    "subject": "MIDI file",
-    "purpose": "",
-    "alt": "MIDI file",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "free-midi",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/own-free.svg",
-    "subject": "Voice to Instrument",
-    "purpose": "",
-    "alt": "Voice to Instrument",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "own-free",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/imitone-trial.svg",
-    "subject": "imitone",
-    "purpose": "",
-    "alt": "imitone",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "imitone-trial",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vti-ai-signup.svg",
-    "subject": "VoiceToInstrument.ai",
-    "purpose": "",
-    "alt": "VoiceToInstrument.ai",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vti-ai-signup",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/where-it-runs.svg",
-    "subject": "Where it runs",
-    "purpose": "",
-    "alt": "Where it runs",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "where-it-runs",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/what-is-sent.svg",
-    "subject": "What is sent",
-    "purpose": "",
-    "alt": "What is sent",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "what-is-sent",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/account.svg",
-    "subject": "Account",
-    "purpose": "",
-    "alt": "Account",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "account",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cloud-trial.svg",
-    "subject": "Free cloud trial",
-    "purpose": "",
-    "alt": "Free cloud trial",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cloud-trial",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/humming-into-phone-mic.png",
+      "subject": "A person singing into a microphone at home",
+      "purpose": "",
+      "alt": "A man in headphones sings into a microphone in a bright room.",
+      "source": "https://images.pexels.com/photos/3914682/pexels-photo-3914682.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-in-brown-button-up-shirt-playing-acoustic-guitar-3914682/",
+      "license": "pexels-license",
+      "attribution": "Andrea Piacquadio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/about/",
+      "sectionId": "how-a-result-is-made",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set full to the column width with a short caption under it, corners matching the tool card.",
+      "caption": "A clear take is one voice, close to the microphone."
+    },
+    {
+      "path": "/images/entities/free-playback.svg",
+      "subject": "Playback",
+      "purpose": "",
+      "alt": "Playback",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-playback",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free-notes.svg",
+      "subject": "Notes",
+      "purpose": "",
+      "alt": "Notes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-notes",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free-midi.svg",
+      "subject": "MIDI file",
+      "purpose": "",
+      "alt": "MIDI file",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-midi",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/own-free.svg",
+      "subject": "Voice to Instrument",
+      "purpose": "",
+      "alt": "Voice to Instrument",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "own-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/imitone-trial.svg",
+      "subject": "imitone",
+      "purpose": "",
+      "alt": "imitone",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "imitone-trial",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vti-ai-signup.svg",
+      "subject": "VoiceToInstrument.ai",
+      "purpose": "",
+      "alt": "VoiceToInstrument.ai",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vti-ai-signup",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-it-runs.svg",
+      "subject": "Where it runs",
+      "purpose": "",
+      "alt": "Where it runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "where-it-runs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/what-is-sent.svg",
+      "subject": "What is sent",
+      "purpose": "",
+      "alt": "What is sent",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "what-is-sent",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/account.svg",
+      "subject": "Account",
+      "purpose": "",
+      "alt": "Account",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "account",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-trial.svg",
+      "subject": "Free cloud trial",
+      "purpose": "",
+      "alt": "Free cloud trial",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cloud-trial",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#1c2740;--surface:#f4f1ea;--text:#1a2030;--accent:#e23b2f;--secondary:#2f6b4f;--on-accent:#fff8f4}body{background:var(--background);color:#f4f1ea}a:focus-visible,button:focus-visible{outline:3px solid #e23b2f;outline-offset:2px}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "hum-to-instrument",
-    "hum-to-piano"
+    "executableCapabilityIds": [
+      "hum-to-instrument",
+      "hum-to-piano"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Literata:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Literata:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
   "ogImage": "/images/humming-into-phone-mic.png",
-  "nav": [
-    { "label": "Hum to Piano", "href": "/hum-to-piano/" },
-    { "label": "Pricing", "href": "/pricing/" },
-    { "label": "About", "href": "/about/" },
-    { "label": "Contact", "href": "/contact/" }
-  ],
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Voice to Instrument",
-        "href": "/"
-      },
-      {
-        "label": "Hum to Piano",
-        "href": "/hum-to-piano/"
-      }
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Voice to Instrument",
+          "href": "/"
+        },
+        {
+          "label": "Hum to Piano",
+          "href": "/hum-to-piano/"
+        }
+      ]
+    },
+    {
+      "title": "Plans",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Checkout",
+          "href": "/checkout/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Voice to Instrument is an independent site. It is not affiliated with imitone, VoiceToInstrument.ai or VoiceToInstrument.com. Free conversions stay on your device. Estimates of pitch can be wrong; uncertain notes are marked. hello@voicetoinstrument.com",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   },
-  {
-    "title": "Plans",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Checkout",
-        "href": "/checkout/"
-      }
-    ]
-  },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
-    ]
+  "analyticsTags": {
+    "ga4": "G-BMFLHBWBQC"
   }
-],
-  "footerNote": "Voice to Instrument is an independent site. It is not affiliated with imitone, VoiceToInstrument.ai or VoiceToInstrument.com. Free conversions stay on your device. Estimates of pitch can be wrong; uncertain notes are marked. hello@voicetoinstrument.com"
 }

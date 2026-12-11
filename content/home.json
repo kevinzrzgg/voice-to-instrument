@@ -2,7 +2,7 @@
   "title": "Voice to Instrument: free hum to MIDI",
   "description": "Voice to Instrument turns a hummed melody into piano, guitar or bass you can hear, plus notes and a MIDI file. Free on your device, no sign-up.",
   "h1": "Voice to Instrument",
-  "heroText": "A voice to instrument conversion starts with a hum. Hear that melody as piano, guitar or bass, then read the notes and take a MIDI file. The free result is made on your device, with no sign-in and no count.",
+  "heroText": "A voice to instrument conversion starts with a hum. Hear that melody as piano, guitar or bass, then read the notes and take a MIDI file. The free result is made on your device, with no sign-in and no count. For piano only, use [hum to piano](/hum-to-piano/).",
   "ctas": [
     {
       "label": "Convert my hum",

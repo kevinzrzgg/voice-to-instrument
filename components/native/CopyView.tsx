@@ -63,10 +63,10 @@ export function CopySections({ sections }: { sections: PageSection[] }) {
   );
 }
 
-export function CopyFaq({ faq }: { faq: NonNullable<PageContent["faq"]> }) {
+export function CopyFaq({ faq, title = "FAQ" }: { faq: NonNullable<PageContent["faq"]>; title?: string }) {
   if (!faq.length) return null;
   return (
-    <Section id="faq" title="Questions">
+    <Section id="faq" title={title}>
       <div className="vt-faq">
         {faq.map((item) => (
           <article key={item.question}>
