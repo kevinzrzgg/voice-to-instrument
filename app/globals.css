@@ -69,6 +69,9 @@ body { background: #1e3a6e; color: #f4f7fc; }
 .vt-play { display: flex; flex-wrap: wrap; gap: 8px; }
 .vt-play button, .vt-result a, .vti-drop button, .vti-record { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .vt-back { font-weight: 700; }
+/* A light band sits on a night page: the band sets its own dark ink. */
+.ss-band,
+.ss-band :where(h1, h2, h3, h4, p, a, li, span) { color: #14233f; }
 .vt-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .vt-plan { background: var(--surface); color: var(--ink); padding: 20px; border-radius: 12px; }
 .vt-plan h3 { margin: 0 0 8px; }
