@@ -114,26 +114,10 @@ export function HumTool({
     <div
       data-capability={capability}
       data-operation="tool-spec"
-      data-state={frameState}
     >
     <ToolFrame
       id={id}
       state={frameState}
-      optionsLabel={strings.moreOptions}
-      options={
-        <Field label={strings.sensitivityLabel} htmlFor={`${id}-sensitivity`}>
-          <input
-            id={`${id}-sensitivity`}
-            className="vti-sensitivity"
-            type="number"
-            min={1}
-            max={5}
-            data-tool-input="sensitivity"
-            value={sensitivity}
-            onChange={(event) => setSensitivity(event.target.value)}
-          />
-        </Field>
-      }
     >
       <Fields>
         <Field label={strings.takeLabel}>
@@ -155,6 +139,7 @@ export function HumTool({
             <select
               className="vti-instrument"
               data-tool-input="instrument"
+              aria-label={strings.instrumentLabel}
               value={instrument}
               onChange={(event) => setInstrument(voiceOf(event.target.value))}
             >
@@ -165,6 +150,21 @@ export function HumTool({
           </Field>
         )}
       </Fields>
+      <details className="vti-options">
+        <summary>{strings.moreOptions}</summary>
+        <Field label={strings.sensitivityLabel} htmlFor={`${id}-sensitivity`}>
+          <input
+            id={`${id}-sensitivity`}
+            className="vti-sensitivity"
+            type="number"
+            min={1}
+            max={5}
+            data-tool-input="sensitivity"
+            value={sensitivity}
+            onChange={(event) => setSensitivity(event.target.value)}
+          />
+        </Field>
+      </details>
       <PrimaryAction
         data-jtbd-action="convert"
         aria-disabled={phase === "empty" ? "true" : undefined}

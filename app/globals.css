@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
+/* Page field is night indigo; tokens stay ink-on-cream so the tool card
+   and the index that portals onto the body stay readable. */
+body { background: #1e3a6e; color: #f4f7fc; }
+.ss-index, .ss-index a, .ss-index-label, .ss-footer-small { color: #f4f7fc; }
+
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    look here (the :root colour, font, radius and motion values, the base
    styles, anything else). The geometry is the platform's: app/frame.css
@@ -45,7 +50,7 @@
   --radius-control: var(--radius-control);
 }
 
-.skip { position: absolute; left: 12px; top: 12px; background: #e2b15a; color: #1a2030; padding: 10px 14px; z-index: 20; }
+.skip { position: absolute; left: 12px; top: 12px; background: #e8a317; color: #14233f; padding: 10px 14px; z-index: 20; }
 .skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 .brand { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; font-weight: 700; }
 .brand-logo { display: block; width: 28px; height: 28px; }
@@ -53,35 +58,40 @@
 .vt-tool { display: grid; gap: 12px; }
 .vt-file { display: grid; gap: 6px; font-weight: 700; }
 .vt-file input { min-height: 44px; }
-.vt-progress { height: 8px; background: #d7d0c4; border-radius: 999px; overflow: hidden; }
-.vt-progress span { display: block; height: 100%; background: #e2b15a; }
+.vt-progress { height: 8px; background: #d5deec; border-radius: 999px; overflow: hidden; }
+.vt-progress span { display: block; height: 100%; background: #e8a317; }
 .vt-stage { margin: 6px 0 0; }
 .vt-error { margin: 0; color: #7a1d16; font-weight: 700; }
 .vt-result { display: grid; gap: 12px; }
 .vt-roll { display: block; width: 100%; height: auto; background: #fff8f4; border-radius: 8px; }
 .vt-meta { margin: 0; }
 .vt-play { display: flex; flex-wrap: wrap; gap: 8px; }
-.vt-play button, .vt-result a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: #e2b15a; color: #1a2030; border: 0; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.vt-play button, .vt-result a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; border: 0; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .vt-back { font-weight: 700; }
 .vt-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .vt-plan { background: var(--surface); color: var(--ink); padding: 20px; border-radius: 12px; }
 .vt-plan h3 { margin: 0 0 8px; }
 .vt-plan p { margin: 0 0 8px; }
 .vt-plan ul { margin: 0 0 16px; padding-left: 1.1em; }
-.vt-plan a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: #e2b15a; color: #1a2030; text-decoration: none; border-radius: 8px; font-weight: 700; }
+.vt-plan a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; text-decoration: none; border-radius: 8px; font-weight: 700; }
 .vt-faq { display: grid; gap: 16px; }
 .vt-faq h3 { margin: 0 0 6px; }
 .vt-faq p { margin: 0; max-width: 68ch; }
 .vt-form { display: grid; gap: 12px; max-width: 40rem; }
 .vt-form label { display: grid; gap: 6px; font-weight: 700; }
-.vt-form input, .vt-form textarea { min-height: 44px; border: 2px solid #1c2740; border-radius: 8px; padding: 8px 12px; font: inherit; background: #fff; color: #1a2030; }
+.vt-form input, .vt-form textarea { min-height: 44px; border: 2px solid #14233f; border-radius: 8px; padding: 8px 12px; font: inherit; background: #fff; color: #14233f; }
 .vt-form textarea { min-height: 140px; }
-.vt-form button { min-height: 44px; padding: 8px 16px; background: #e2b15a; color: #1a2030; border: 0; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+.vt-form button { min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; border: 0; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
 .vt-points { margin: 0; padding-left: 1.1em; }
 .vt-points li { margin: 0 0 8px; max-width: 68ch; }
-.vti-drop, .vti-instrument, .vti-sensitivity { display: grid; gap: 6px; margin: 0 0 12px; font-weight: 700; }
-.vti-drop input, .vti-instrument select, .vti-sensitivity input { min-height: 44px; border: 2px solid #1a2030; border-radius: 8px; padding: 8px 12px; background: #fff; color: #1a2030; font: inherit; }
+.ss-field, .ss-field-control { min-width: 0; }
+.ss-index, .ss-index a, .ss-index-label { color: #f4f7fc; }
+.ss-footer-small { color: #f4f7fc; }
+.ss-fields { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); }
+.vti-drop, .vti-instrument, .vti-sensitivity { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0 0 12px; font-weight: 700; min-width: 0; max-width: 100%; }
+.vti-drop span { overflow-wrap: anywhere; }
+.vti-drop input, .vti-instrument select, .vti-sensitivity input { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 2px solid #14233f; border-radius: 8px; padding: 8px 12px; background: #fff; color: #14233f; font: inherit; }
 .vti-roll, .vti-staff { display: block; width: 100%; height: auto; background: #fff8f4; border-radius: 8px; margin: 0 0 12px; }
 .vti-notes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
-.vti-notes li { min-height: 32px; padding: 4px 8px; background: #fff; color: #1a2030; border-radius: 6px; }
-[data-tool-output] button, [data-tool-output] a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 8px 8px 0; padding: 8px 16px; background: #e2b15a; color: #1a2030; border: 0; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.vti-notes li { min-height: 32px; padding: 4px 8px; background: #fff; color: #14233f; border-radius: 6px; }
+[data-tool-output] button, [data-tool-output] a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 8px 8px 0; padding: 8px 16px; background: #e8a317; color: #14233f; border: 0; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }

@@ -1,24 +1,29 @@
-// The site's own visual recipe, written by the design stage and owned by the
-// site's engineer from then on. PageRenderer links it in every page's <head>.
-// Night-blue field, pale tool card, gold record button. The geometry is the
-// platform's layout kit (app/frame.css); the look is this recipe and globals.css.
+// The site's own visual recipe. Night indigo field, pale tool card, gold
+// record button. Geometry stays in app/frame.css; the look is this file
+// plus app/globals.css.
 export const recipeStyles: string = `:root{
-  --background:#f6f1e7;
-  --surface:#f6f1e7;
-  --text:#1a2030;
-  --ink:#1a2030;
-  --text-muted:#4a453c;
-  --accent:#e2b15a;
-  --on-accent:#1a2030;
-  --secondary:#7eb8a2;
-  --line:#2a3d62;
+  --background:#f4f7fc;
+  --surface:#f4f7fc;
+  --surface-alt:#e7eef8;
+  --text:#14233f;
+  --ink:#14233f;
+  --text-muted:#3d5278;
+  --accent:#e8a317;
+  --on-accent:#14233f;
+  --accent-ink:#14233f;
+  --secondary:#2f5eae;
+  --secondary-ink:#1e3a6e;
+  --line:#2a4a86;
   --radius:12px;
   --radius-control:10px;
   --font-display:"Bricolage Grotesque", "Segoe UI", sans-serif;
   --font-body:"Literata", Georgia, serif;
 }
-body{background:#0e1a33;color:#f6f1e7;font-family:var(--font-body)}
+body{background:#1e3a6e;color:#f4f7fc;font-family:var(--font-body)}
 h1,h2,h3,.brand-wordmark{font-family:var(--font-display);text-wrap:balance}
-.ss-tool,.ss-header-drop,.ss-header-drawer{color:var(--ink);background:var(--surface)}
-a:focus-visible,button:focus-visible{outline:3px solid #e2b15a;outline-offset:2px}
+.ss-hero-head,.ss-hero-lead{color:#f4f7fc}
+.ss-tool,.ss-header-drop,.ss-header-drawer{color:#14233f;background:#f4f7fc}
+.ss-primary{background:#e8a317;color:#14233f;border-radius:10px;min-height:52px}
+.ss-primary[aria-disabled="true"]{opacity:0.55}
+a:focus-visible,button:focus-visible{outline:3px solid #2f5eae;outline-offset:2px}
 `;

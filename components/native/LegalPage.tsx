@@ -5,9 +5,10 @@ import { CopySections } from "./CopyView";
 import type { NativeRouteProps } from "./registry";
 
 export function LegalPage({ content, route }: NativeRouteProps) {
+  const first = content.sections?.[0]?.id ?? "policy";
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href={`#${first}`}>Skip to content</a>
       <SiteHeader currentPath={route.path} />
       <main id="main">
         <Section id="policy" title={content.h1}>
