@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Footer, Header } from "@/components/Layout";
+import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
 import { siteConfig as defaultConfig } from "@/lib/site-config";
 
@@ -34,16 +35,19 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
   const items = config.nav.length ? config.nav : NAV;
   const links = items.map((item) => <ChromeLink key={item.href} {...item} path={pathname} />);
   return (
-    <Header
-      brand={
-        <a href="/" className="brand" aria-current={current(pathname, "/") ? "page" : undefined}>
-          {logo}
-          <span className="brand-wordmark">{config.brandName}</span>
-        </a>
-      }
-      links={links}
-      menuLabel="Menu"
-    />
+    <>
+      <Header
+        brand={
+          <a href="/" className="brand" aria-current={current(pathname, "/") ? "page" : undefined}>
+            {logo}
+            <span className="brand-wordmark">{config.brandName}</span>
+          </a>
+        }
+        links={links}
+        menuLabel="Menu"
+      />
+      <SiteEvents />
+    </>
   );
 }
 

@@ -11,7 +11,7 @@ export function HomePage({ content, route }: NativeRouteProps) {
       <a className="skip" href="#convert">Skip to the converter</a>
       <SiteHeader currentPath={route.path} />
       <main id="main">
-        <HeroTool id="convert" title={content.h1} lead={content.heroText}>
+        <HeroTool id="convert" title={content.h1} lead={renderCopy(content.heroText)}>
           <HumTool id="convert-tool" capability="hum-to-instrument" />
         </HeroTool>
         <CopySections sections={content.sections ?? []} />

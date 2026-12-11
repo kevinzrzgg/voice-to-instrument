@@ -58,7 +58,7 @@ export function HumToPianoPage({ content, route }: NativeRouteProps) {
       <a className="skip" href="#piano">Skip to the piano converter</a>
       <SiteHeader currentPath={route.path} />
       <main id="main">
-        <HeroTool id="piano" title={content.h1} lead={content.heroText}>
+        <HeroTool id="piano" title={content.h1} lead={renderCopy(content.heroText)}>
           <HumTool id="piano-tool" capability="hum-to-piano" pianoOnly />
         </HeroTool>
         {updated ? (

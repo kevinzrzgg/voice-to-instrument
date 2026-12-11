@@ -22,8 +22,10 @@ export function ContactPage({ content, route }: NativeRouteProps) {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
+          name: String(data.get("name") ?? "Visitor"),
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
+          path: "/contact/",
         }),
       });
       setStatus(response.ok ? "Message stored. We will reply to that address." : "Could not store the message. Try again.");
