@@ -114,6 +114,7 @@ export function HumTool({
     <div
       data-capability={capability}
       data-operation="tool-spec"
+      data-state={frameState}
     >
     <ToolFrame
       id={id}
