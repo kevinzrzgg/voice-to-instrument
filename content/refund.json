@@ -2,7 +2,7 @@
   "title": "Voice to Instrument refunds",
   "description": "How cancellation works at Voice to Instrument, what a paid period still covers, and what to include if a charge looks wrong.",
   "h1": "Refunds and cancellation",
-  "heroText": "Paid-period and charge questions for Voice to Instrument belong on this page. Begin from [your account](/account/).",
+  "heroText": "Paid-period and charge questions for Voice to Instrument belong on this page. Begin from [the contact form](/contact/).",
   "ctas": [
     {
       "label": "Use the free converter",
@@ -14,11 +14,11 @@
     {
       "id": "how-to-cancel",
       "title": "How to cancel",
-      "body": "Finish cancellation before the renewal date shown on the account. Three steps are enough.",
+      "body": "Finish cancellation before the renewal date on your receipt. Three steps are enough.",
       "steps": [
         {
-          "title": "Open the account",
-          "body": "Use the header to sign in, then open the account page."
+          "title": "Open the receipt",
+          "body": "Find the renewal date on the receipt from the payment you already made."
         },
         {
           "title": "Confirm cancel",
