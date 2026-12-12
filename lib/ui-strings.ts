@@ -88,6 +88,7 @@ const primary = {
   figureDuration: "Length",
   figureInstrument: "Instrument",
   playOriginal: "Play recording",
+  nothingToPlay: "Nothing to play yet. Record or add a take first.",
   pauseOriginal: "Pause recording",
   playResult: "Play result",
   pauseResult: "Pause result",

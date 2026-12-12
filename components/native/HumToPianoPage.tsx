@@ -74,7 +74,7 @@ export function HumToPianoPage({ content, route }: NativeRouteProps) {
         </nav>
         <CopySections sections={after} />
         {upgrade ? (
-          <Section id={upgrade.id} title={upgrade.title}>
+          <Section id={upgrade.id} title={upgrade.title} aside={<figure className="vt-aside-figure"><figcaption>Plans</figcaption><p>Prices and length are decided on the pricing page.</p></figure>}>
             {upgrade.body ? <p className="vt-prose">{renderCopy(upgrade.body)}</p> : null}
             <UpgradePanel />
             <p><a className="vt-back" href="/pricing/">Open the plans</a></p>
@@ -82,13 +82,11 @@ export function HumToPianoPage({ content, route }: NativeRouteProps) {
           </Section>
         ) : null}
         <CopyFaq faq={content.faq ?? []} />
-        <Section id="start-again">
-          <p>
-            <a className="vt-back" href="#piano">
-              {content.ctas?.[0]?.label ?? "Convert to piano"}
-            </a>
-          </p>
-        </Section>
+        <p>
+          <a className="vt-back" href="#piano">
+            {content.ctas?.[0]?.label ?? "Convert to piano"}
+          </a>
+        </p>
       </main>
       <SiteFooter />
     </>

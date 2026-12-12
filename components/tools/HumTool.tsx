@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { encodeMidi, downloadBytes } from "@/lib/midi";
 import { analyze, noteName, type Analysis, type Note } from "@/lib/pitch";
@@ -36,6 +36,12 @@ export function HumTool({
   const fileRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const sourceRef = useRef<HTMLAudioElement>(null);
+  const heardRef = useRef<AudioContext | null>(null);
+  const heardSourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const heardFileRef = useRef<File | null>(null);
+  const resultSamplesRef = useRef<Float32Array | null>(null);
+  const sourceSamplesRef = useRef<Float32Array | null>(null);
+  const playNodesRef = useRef<{ ctx: AudioContext; source: AudioBufferSourceNode; kind: "result" | "recording" } | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const [phase, setPhase] = useState<Phase>("empty");
@@ -62,6 +68,7 @@ export function HumTool({
     setFile(next);
     setError("");
     setPhase(next ? "ready" : "empty");
+    sourceSamplesRef.current = null;
     if (sourceUrl) URL.revokeObjectURL(sourceUrl);
     setSourceUrl(next ? URL.createObjectURL(next) : "");
   }
@@ -129,6 +136,7 @@ export function HumTool({
       const capped = capTake(shifted, 60);
       setTrimmed(capped.trimmed);
       const samples = renderInstrument(capped.notes, engine, Math.max(capped.duration, 1));
+      resultSamplesRef.current = samples;
       const wav = encodeWav(samples);
       const nextUrl = URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
       if (url) URL.revokeObjectURL(url);
@@ -195,30 +203,97 @@ export function HumTool({
     if (fileRef.current) fileRef.current.value = "";
   }
 
-  async function togglePlay() {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.paused) {
-      sourceRef.current?.pause();
-      await audio.play();
-      setPlaying(true);
-    } else {
-      audio.pause();
-      setPlaying(false);
+  function stopHeard() {
+    const running = playNodesRef.current;
+    playNodesRef.current = null;
+    if (running) {
+      try { running.source.stop(); } catch { /* already stopped */ }
+      running.source.disconnect();
+      void running.ctx.close();
     }
+    sourceRef.current?.pause();
+    if (sourceRef.current) sourceRef.current.currentTime = 0;
+    audioRef.current?.pause();
+    if (audioRef.current) audioRef.current.currentTime = 0;
+    setPlaying(false);
+    setPlayingSource(false);
   }
 
   async function toggleSource() {
     const audio = sourceRef.current;
-    if (!audio) return;
-    if (audio.paused) {
-      audioRef.current?.pause();
-      await audio.play();
-      setPlayingSource(true);
-    } else {
+    if (!audio || !file || !sourceUrl) return;
+    if (!audio.paused && !audio.ended) {
       audio.pause();
       setPlayingSource(false);
+      return;
     }
+    stopHeard();
+    audio.currentTime = 0;
+    try {
+      await audio.play();
+      setPlayingSource(true);
+    } catch {
+      setPlayingSource(false);
+    }
+  }
+
+  useEffect(() => () => stopHeard(), []);
+
+  async function startHeard(samples: Float32Array, kind: "result" | "recording") {
+    stopHeard();
+    audioRef.current?.pause();
+    sourceRef.current?.pause();
+    const Ctx = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    const ctx = new Ctx();
+    if (ctx.state === "suspended") await ctx.resume();
+    const buffer = ctx.createBuffer(1, samples.length, 44100);
+    buffer.copyToChannel(new Float32Array(samples), 0);
+    const node = ctx.createBufferSource();
+    node.buffer = buffer;
+    node.connect(ctx.destination);
+    node.onended = () => {
+      if (playNodesRef.current?.source === node) {
+        playNodesRef.current = null;
+        if (kind === "result") setPlaying(false);
+        else setPlayingSource(false);
+      }
+    };
+    playNodesRef.current = { ctx, source: node, kind };
+    node.start();
+    if (kind === "result") setPlaying(true);
+    else setPlayingSource(true);
+  }
+
+  async function togglePlay() {
+    if (playing) {
+      stopHeard();
+      setPlaying(false);
+      return;
+    }
+    const samples = resultSamplesRef.current;
+    if (!samples || samples.length === 0) return;
+    setPlayingSource(false);
+    await startHeard(samples, "result");
+  }
+
+  async function playRecording() {
+    if (playingSource) {
+      stopHeard();
+      setPlayingSource(false);
+      return;
+    }
+    if (!file) return;
+    let samples = sourceSamplesRef.current;
+    if (!samples || samples.length === 0) {
+      const Ctx = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      const decodeCtx = new Ctx();
+      const decoded = await decodeCtx.decodeAudioData(await file.arrayBuffer());
+      await decodeCtx.close();
+      samples = decoded.getChannelData(0).slice();
+      sourceSamplesRef.current = samples;
+    }
+    if (!samples.length) return;
+    await startHeard(samples, "recording");
   }
 
   return (
@@ -286,6 +361,15 @@ export function HumTool({
           />
         </Field>
       </details>
+      <div className="vti-pair">
+        <div>
+          <audio ref={sourceRef} src={sourceUrl || undefined} controls preload="auto" onEnded={() => setPlayingSource(false)} onPause={() => setPlayingSource(false)} onPlay={() => setPlayingSource(true)} />
+          <button type="button" onClick={() => { void playRecording(); }} disabled={!file || !sourceUrl} aria-disabled={!file || !sourceUrl} title={!file || !sourceUrl ? strings.nothingToPlay : strings.playOriginal} aria-pressed={playingSource}>
+            {playingSource ? strings.pauseOriginal : strings.playOriginal}
+          </button>
+          {!file || !sourceUrl ? <p role="status">{strings.nothingToPlay}</p> : null}
+        </div>
+      </div>
       <PrimaryAction
         data-jtbd-action="convert"
         aria-disabled={phase === "empty" ? "true" : undefined}
@@ -311,16 +395,11 @@ export function HumTool({
           {trimmed ? <p>{strings.trimmed}</p> : null}
           <div className="vti-pair">
             <div>
-              <audio ref={sourceRef} src={sourceUrl} onEnded={() => setPlayingSource(false)} onPause={() => setPlayingSource(false)} onPlay={() => setPlayingSource(true)} />
-              <button type="button" onClick={() => { void toggleSource(); }} disabled={!sourceUrl}>
-                {playingSource ? strings.pauseOriginal : strings.playOriginal}
-              </button>
-            </div>
-            <div>
-              <audio ref={audioRef} src={url} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
-              <button type="button" onClick={() => { void togglePlay(); }} aria-label={playing ? strings.pauseResult : strings.playResult}>
+              <audio ref={audioRef} src={url || undefined} controls preload="auto" onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
+              <button type="button" onClick={() => { void togglePlay(); }} disabled={!url} aria-disabled={!url} title={!url ? strings.nothingToPlay : undefined} aria-label={playing ? strings.pauseResult : strings.playResult}>
                 {playing ? strings.pauseResult : strings.playResult}
               </button>
+              {!url ? <p>{strings.nothingToPlay}</p> : null}
             </div>
           </div>
           <button type="button" data-shipsite-export="midi" onClick={downloadMidi}>{strings.downloadMidi}</button>

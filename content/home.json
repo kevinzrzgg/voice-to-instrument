@@ -77,86 +77,6 @@
       }
     },
     {
-      "id": "about",
-      "title": "How a hum becomes notes",
-      "body": "Pitch detection follows the pitch of your melody and writes each held sound as a MIDI note with a start and a length.",
-      "steps": [
-        {
-          "title": "Hum one line",
-          "body": "Hold each sound long enough to hear it. A breath between phrases is fine. A chord, harmony, or beatboxed drums is not one melody, so leave those out."
-        },
-        {
-          "title": "Count the beat",
-          "body": "Tap a steady beat with your foot while you hum. The note lengths follow that beat, so a rushed phrase comes back rushed."
-        },
-        {
-          "title": "Read, then fix",
-          "body": "Play the line back. If a note sits a step off, hum that phrase again more slowly. The list of notes is what you edit by ear, not a scored arrangement."
-        }
-      ]
-    },
-    {
-      "id": "quiet-room",
-      "title": "A quiet room helps",
-      "body": "The microphone has to hear your melody more clearly than the room. Headphones keep the playback from feeding back into the take.",
-      "items": [
-        {
-          "title": "One voice in the take",
-          "body": "Talking, a television or a second singer in the same take will show up as extra notes."
-        },
-        {
-          "title": "A steady start",
-          "body": "Begin on a clear pitch and hold it. A slide or a spoken ending can land on a neighbour note."
-        },
-        {
-          "title": "Short phrases",
-          "body": "Hum one breath at a time. A gap you leave between phrases comes back as a rest."
-        }
-      ]
-    },
-    {
-      "id": "fix-a-miss",
-      "title": "Fix a missed note",
-      "body": "A wrong note is easier to repair on a short phrase than by humming the whole take again.",
-      "steps": [
-        {
-          "title": "Find the odd pitch",
-          "body": "Play the line and stop on the note that sounds sharp, flat or late."
-        },
-        {
-          "title": "Hum that bar again",
-          "body": "Record only the shaky bar, closer to the microphone and at a steadier volume."
-        },
-        {
-          "title": "Keep the clearer list",
-          "body": "Compare the two lists of notes and keep the one you can play."
-        }
-      ]
-    },
-    {
-      "id": "ways-to-use",
-      "title": "Ways a short melody helps",
-      "body": "A hummed line is useful before it is polished. These jobs stay inside one melody.",
-      "items": [
-        {
-          "title": "Catch a hook",
-          "body": "Hum the phrase before it fades, then play it back so you can judge the shape."
-        },
-        {
-          "title": "Hand a sketch on",
-          "body": "Open the MIDI file in another music app instead of sending a voice memo."
-        },
-        {
-          "title": "Practice the interval",
-          "body": "Read the notes slowly and repeat the hard jump until your ear trusts it."
-        },
-        {
-          "title": "Change the colour later",
-          "body": "The file keeps the pitches. You pick the instrument sound in the app you open it in."
-        }
-      ]
-    },
-    {
       "id": "honest-limits",
       "title": "What this page does not do",
       "body": "This is a one-line converter, not an arranger. A limit below is a product choice, not a temporary gap.",
@@ -231,21 +151,7 @@
     {
       "id": "next-step",
       "title": "Where to go next",
-      "body": "Hearing the line is this page's job. Reading it as piano, and the paid plans, live on their own pages.",
-      "items": [
-        {
-          "title": "Piano notes you can play",
-          "body": "When you want the line written as piano you can read and play, use [hum to piano](/hum-to-piano/)."
-        },
-        {
-          "title": "Plans and allowances",
-          "body": "Prices, monthly counts and the first-month offer are only on [pricing](/pricing/)."
-        },
-        {
-          "title": "Who runs this",
-          "body": "The short account of the site is on [about](/about/). A wrong result goes to [contact](/contact/)."
-        }
-      ]
+      "body": "Hearing the line is this page's job. Piano notes are on [hum to piano](/hum-to-piano/). Prices are on [pricing](/pricing/). The site account is on [about](/about/). A wrong result goes to [contact](/contact/)."
     },
     {
       "id": "convert-again",

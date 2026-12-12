@@ -78,6 +78,25 @@ body { background: #1e3a6e; color: #f4f7fc; }
 .vt-plan { background: var(--surface); color: var(--ink); padding: 20px; border-radius: 12px; }
 .vt-plan h3 { margin: 0 0 8px; }
 .vt-plan p { margin: 0 0 8px; }
+table caption {
+  background: var(--paper, #f4f7fc);
+  color: var(--ink, #14233f);
+  padding: 8px 12px;
+  text-align: left;
+}
+.ss-band table caption,
+.ss-band caption {
+  background: #f4f7fc;
+  color: #14233f;
+}
+.vt-aside-figure {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.vt-aside-figure figcaption { font-weight: 700; }
+.vt-aside-figure p { margin: 8px 0 0; }
 .vt-plan ul { margin: 0 0 16px; padding-left: 1.1em; }
 .vt-plan a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; text-decoration: none; border-radius: 8px; font-weight: 700; }
 .vt-faq { display: grid; gap: 16px; }
@@ -102,6 +121,8 @@ body { background: #1e3a6e; color: #f4f7fc; }
 .vti-instrument select, .vti-sensitivity input, select.vti-instrument { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 2px solid #14233f; border-radius: 8px; padding: 8px 12px; background: #fff; color: #14233f; font: inherit; }
 .vti-drop .vti-record { justify-self: start; background: #e8a317; color: #14233f; border: 2px solid #14233f; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; color: #14233f; background: #fff; }
+caption { color: #f4f7fb; background: transparent; }
+table caption { color: #f4f7fc; background: #1e3a6e; }
 /* The caption paints on the night page, not the table's white cells.
 	   At a phone width the table is display:block, so its white background
 	   covers the caption unless the caption box paints the page ground itself. */
