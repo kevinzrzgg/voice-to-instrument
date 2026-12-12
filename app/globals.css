@@ -120,6 +120,8 @@ table caption {
 .vti-drop span { overflow-wrap: anywhere; }
 .vti-instrument select, .vti-sensitivity input, select.vti-instrument { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 2px solid #14233f; border-radius: 8px; padding: 8px 12px; background: #fff; color: #14233f; font: inherit; }
 .vti-drop .vti-record { justify-self: start; background: #e8a317; color: #14233f; border: 2px solid #14233f; }
+	.vti-pair button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; min-width: 8rem; padding: 8px 16px; background: #fff; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+	.vti-pair button:disabled, .vti-pair button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; color: #14233f; background: #fff; }
 caption { color: #f4f7fb; background: transparent; }
 table caption { color: #f4f7fc; background: #1e3a6e; }
