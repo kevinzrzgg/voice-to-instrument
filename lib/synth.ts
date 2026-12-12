@@ -4,7 +4,7 @@
 import type { Note } from "./pitch";
 import { midiToFreq } from "./pitch";
 
-export type Instrument = "piano" | "guitar" | "strings" | "flute" | "synth" | "drums";
+export type Instrument = "piano" | "guitar" | "bass" | "strings" | "flute" | "synth" | "drums";
 export const INSTRUMENTS: Instrument[] = ["piano", "guitar", "strings", "flute", "synth", "drums"];
 
 export const SAMPLE_RATE = 44100;
@@ -36,6 +36,7 @@ function voiceFor(instrument: Instrument, midi: number, length: number, rate: nu
   switch (instrument) {
     case "piano": return additive(out, n, rate, f, [[1, 1, 1.6], [2, 0.5, 2.4], [3, 0.25, 3.2], [4, 0.12, 4.5]], 0.004, 0.55);
     case "guitar": return pluck(out, n, rate, f, 0.996, 2);
+    case "bass": return pluck(out, n, rate, f, 0.998, 1);
     case "strings": return additive(out, n, rate, f, [[1, 1, 0.3], [2, 0.45, 0.3], [3, 0.3, 0.3], [4, 0.18, 0.3], [5, 0.1, 0.3], [6, 0.06, 0.3]], 0.06, 0.2, 0.12);
     case "flute": return additive(out, n, rate, f, [[1, 1, 0.5], [2, 0.08, 0.6], [3, 0.03, 0.8]], 0.03, 0.25, 0.03);
     case "synth": return additive(out, n, rate, f, [[1, 0.8, 0.2], [3, 0.3, 0.2], [5, 0.18, 0.2], [7, 0.1, 0.2], [2, 0.2, 0.2]], 0.01, 0.15, 0.08);

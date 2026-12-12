@@ -8,6 +8,7 @@ import { siteConfig as defaultConfig } from "@/lib/site-config";
 
 const NAV = [
   { label: "Hum to Piano", href: "/hum-to-piano/" },
+  { label: "Voice to MIDI", href: "/voice-to-midi/" },
   { label: "Pricing", href: "/pricing/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
