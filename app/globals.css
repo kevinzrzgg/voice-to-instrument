@@ -102,15 +102,21 @@ body { background: #1e3a6e; color: #f4f7fc; }
 .vti-instrument select, .vti-sensitivity input, select.vti-instrument { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 2px solid #14233f; border-radius: 8px; padding: 8px 12px; background: #fff; color: #14233f; font: inherit; }
 .vti-drop .vti-record { justify-self: start; background: #e8a317; color: #14233f; border: 2px solid #14233f; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; color: #14233f; background: #fff; }
-/* The caption paints on the page, not the table's white cells. On a night
-   page the inherited ink (#14233f) fails contrast; set it on this surface. */
-table caption { color: #f4f7fc; background: transparent; }
+/* The caption paints on the night page, not the table's white cells.
+	   At a phone width the table is display:block, so its white background
+	   covers the caption unless the caption box paints the page ground itself. */
+	table caption,
+	.vt-table-wrap caption {
+		display: block;
+		color: #f4f7fc;
+		background: #1e3a6e;
+	}
 table th, table td { border: 1px solid #14233f; padding: 8px 12px; vertical-align: top; color: #14233f; }
 table th, table td { min-width: 0; }
 table tbody tr:nth-child(even) { background: #eef2f8; color: #14233f; }
 table tbody tr:nth-child(even) td { color: #14233f; background: #eef2f8; }
 @media (max-width: 640px) {
-  table th, table td { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+	  table th, table td { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   .vt-table-wrap table, .vt-table-wrap thead, .vt-table-wrap tbody, .vt-table-wrap tr, .vt-table-wrap th, .vt-table-wrap td { display: block; width: 100%; min-width: 0; }
   .vt-table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .vt-table-wrap tr { margin: 0 0 12px; }
