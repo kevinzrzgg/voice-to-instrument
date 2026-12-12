@@ -250,7 +250,10 @@ export function HumTool({
     buffer.copyToChannel(new Float32Array(samples), 0);
     const node = ctx.createBufferSource();
     node.buffer = buffer;
-    node.connect(ctx.destination);
+    const gain = ctx.createGain();
+    gain.gain.value = 1;
+    node.connect(gain);
+    gain.connect(ctx.destination);
     node.onended = () => {
       if (playNodesRef.current?.source === node) {
         playNodesRef.current = null;
@@ -259,7 +262,7 @@ export function HumTool({
       }
     };
     playNodesRef.current = { ctx, source: node, kind };
-    node.start();
+    node.start(ctx.currentTime);
     if (kind === "result") setPlaying(true);
     else setPlayingSource(true);
   }
@@ -287,12 +290,32 @@ export function HumTool({
     if (!samples || samples.length === 0) {
       const Ctx = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       const decodeCtx = new Ctx();
-      const decoded = await decodeCtx.decodeAudioData(await file.arrayBuffer());
-      await decodeCtx.close();
-      samples = decoded.getChannelData(0).slice();
-      sourceSamplesRef.current = samples;
+      try {
+        const decoded = await decodeCtx.decodeAudioData((await file.arrayBuffer()).slice(0));
+        samples = decoded.getChannelData(0).slice();
+        sourceSamplesRef.current = samples;
+      } catch {
+        samples = null;
+      }
+      await decodeCtx.close().catch(() => undefined);
     }
-    if (!samples.length) return;
+    if (!samples || !samples.length) {
+      sourceSamplesRef.current = null;
+      const audio = sourceRef.current;
+      if (audio && sourceUrl) {
+        stopHeard();
+        audio.currentTime = 0;
+        try {
+          await audio.play();
+          setPlayingSource(true);
+          return;
+        } catch {
+          setPlayingSource(false);
+        }
+      }
+      setError(strings.nothingToPlay);
+      return;
+    }
     await startHeard(samples, "recording");
   }
 

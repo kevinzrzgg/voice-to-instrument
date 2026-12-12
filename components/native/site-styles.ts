@@ -54,7 +54,7 @@ main .vt-btn-secondary:hover{background:var(--text);color:var(--background);bord
 .vt-steps h3{margin:0 0 var(--space-2);font-size:var(--step-body)}
 .vt-steps p{margin:0}
 .vt-table-wrap{overflow-x:auto}
-.vt-table-wrap caption{text-align:left;font-weight:700;padding:0 0 var(--space-3)}
+.vt-table-wrap caption{text-align:left;font-weight:700;padding:var(--space-3);color:#f4f7fc;background:#1e3a6e}
 .vt-table-wrap table{background:var(--surface);border-radius:var(--radius-card);overflow:hidden;font-size:16px}
 .vt-table-wrap td{min-width:180px;vertical-align:top}
 .vt-faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:var(--space-4) var(--space-7)}
