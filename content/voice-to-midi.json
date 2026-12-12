@@ -1,0 +1,136 @@
+{
+  "title": "Voice to MIDI: Hum a Melody and Download",
+  "description": "Hum or whistle in the browser, hear piano, guitar or bass, and download one single-melody MIDI file for a music app. Recording stays on your device.",
+  "h1": "Turn a hum into one MIDI file",
+  "heroText": "A melody you can hum is enough to start. The tool is on this page, already set for this download.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "midi-tool",
+      "title": "Record with the microphone",
+      "body": "The tool is embedded on this page, set for this download.",
+      "items": [
+        {
+          "title": "Record and download",
+          "body": "Record with the microphone in the browser, then download one MIDI file."
+        },
+        {
+          "title": "On the device",
+          "body": "Conversion stays on the device. Audio is not uploaded."
+        },
+        {
+          "title": "No sign-in",
+          "body": "You do not sign in."
+        },
+        {
+          "title": "Free result",
+          "body": "The free result does not promise speed."
+        }
+      ]
+    },
+    {
+      "id": "one-melody",
+      "title": "One melody, one file",
+      "body": "A single line of MIDI notes, not chords, several voices, or a full song.",
+      "items": [
+        {
+          "title": "The file you open",
+          "body": "The file is what you open in the music app you already use."
+        }
+      ]
+    },
+    {
+      "id": "hear-first",
+      "title": "Hear it first",
+      "body": "Hear the hum as piano, guitar or bass first, then keep the file.",
+      "items": [
+        {
+          "title": "Example result",
+          "body": "The example loaded in the tool is that playback, then the note file beside it."
+        },
+        {
+          "title": "Record a melody",
+          "body": "[Record a melody](#midi-tool), hear those instruments, and download the single-melody note file."
+        }
+      ]
+    },
+    {
+      "id": "one-pitch",
+      "title": "One pitch at a time",
+      "body": "Hum or whistle one pitch at a time so pitch detection keeps the notes true.",
+      "items": [
+        {
+          "title": "A steady melody",
+          "body": "A steady melody, not speech and not a processed vocal."
+        }
+      ]
+    },
+    {
+      "id": "if-a-note-is-wrong",
+      "title": "If a note is wrong",
+      "body": "Hum that part again and download the file that matches.",
+      "items": [
+        {
+          "title": "The matching file",
+          "body": "Keep the download from the take that matches, and leave the earlier one."
+        }
+      ]
+    },
+    {
+      "id": "not-a-voice-effect",
+      "title": "Notes, not a voice effect",
+      "body": "The result is instrument notes and a MIDI file, not a buzzy vocoder or voice effect.",
+      "items": [
+        {
+          "title": "What it is not",
+          "body": "Not a buzzy vocoder, and not a voice effect."
+        }
+      ]
+    },
+    {
+      "id": "piano-notes",
+      "title": "Piano notes to play",
+      "body": "If you only want piano notes to play, go to [Hum to piano](/hum-to-piano/).",
+      "items": [
+        {
+          "title": "That page",
+          "body": "Open [Hum to piano](/hum-to-piano/) when piano notes to play are the only job."
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "title": "Record",
+      "body": "[Record](#midi-tool).",
+      "items": [
+        {
+          "title": "Record",
+          "body": "[Record](#midi-tool)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. Nothing to install."
+    },
+    {
+      "question": "Where does this site start?",
+      "answer": "At [Voice to Instrument](/)."
+    },
+    {
+      "question": "Where are the plans?",
+      "answer": "On the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Where are piano notes to play?",
+      "answer": "On [Hum to piano](/hum-to-piano/)."
+    }
+  ]
+}

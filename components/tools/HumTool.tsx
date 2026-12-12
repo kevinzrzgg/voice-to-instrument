@@ -12,11 +12,12 @@ import { uiStringsFor } from "@/lib/ui-strings";
 const strings = uiStringsFor("en");
 
 type Phase = "empty" | "ready" | "working" | "result" | "error";
-type Voice = "piano" | "guitar" | "synth-pad";
+type Voice = "piano" | "guitar" | "bass" | "synth-pad";
 
 const VOICES: { value: Voice; label: string; instrument: Instrument }[] = [
   { value: "piano", label: "Piano", instrument: "piano" },
   { value: "guitar", label: "Guitar", instrument: "guitar" },
+  { value: "bass", label: "Bass", instrument: "bass" },
   { value: "synth-pad", label: "Synth pad", instrument: "synth" },
 ];
 
@@ -24,14 +25,25 @@ function voiceOf(value: string): Voice {
   return VOICES.some((voice) => voice.value === value) ? (value as Voice) : "piano";
 }
 
+function voiceChoices(instruments?: { value: string; label: string }[]) {
+  if (!instruments?.length) return VOICES;
+  const chosen = instruments.flatMap((item) => {
+    const voice = VOICES.find((entry) => entry.value === item.value);
+    return voice ? [{ ...voice, label: item.label }] : [];
+  });
+  return chosen.length ? chosen : VOICES;
+}
+
 export function HumTool({
   id,
   capability,
   pianoOnly = false,
+  instruments,
 }: {
   id: string;
   capability: string;
   pianoOnly?: boolean;
+  instruments?: { value: string; label: string }[];
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -48,6 +60,7 @@ export function HumTool({
   const [file, setFile] = useState<File | null>(null);
   const [sourceUrl, setSourceUrl] = useState("");
   const [recording, setRecording] = useState(false);
+  const voices = voiceChoices(instruments);
   const [instrument, setInstrument] = useState<Voice>("piano");
   const [sensitivity, setSensitivity] = useState("3");
   const [shift, setShift] = useState(0);
@@ -60,8 +73,8 @@ export function HumTool({
   const [playingSource, setPlayingSource] = useState(false);
   const [trimmed, setTrimmed] = useState(false);
   const chosen = voiceOf(instrument);
-  const label = VOICES.find((voice) => voice.value === chosen)?.label ?? "Piano";
-  const engine = VOICES.find((voice) => voice.value === chosen)?.instrument ?? "piano";
+  const label = voices.find((voice) => voice.value === chosen)?.label ?? "Piano";
+  const engine = voices.find((voice) => voice.value === chosen)?.instrument ?? "piano";
   const frameState = phase === "working" ? "working" : phase === "result" ? "success" : phase === "error" ? "error" : "idle";
 
   function pick(next: File | null) {
@@ -351,7 +364,7 @@ export function HumTool({
               value={instrument}
               onChange={(event) => setInstrument(voiceOf(event.target.value))}
             >
-              {VOICES.map((voice) => (
+              {voices.map((voice) => (
                 <option key={voice.value} value={voice.value}>{voice.label}</option>
               ))}
             </select>
