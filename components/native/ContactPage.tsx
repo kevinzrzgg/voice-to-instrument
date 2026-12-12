@@ -42,7 +42,16 @@ export function ContactPage({ content, route }: NativeRouteProps) {
       <a className="skip" href="#write">Skip to the form</a>
       <SiteHeader currentPath={route.path} />
       <main id="main">
-        <Section id="write" title={content.h1}>
+        <Section
+          id="write"
+          title={content.h1}
+          aside={
+            <figure className="vt-aside-figure">
+              <figcaption>A reply needs an email</figcaption>
+              <p>The message stays with this site. A wrong result includes the take, the instrument and the sensitivity.</p>
+            </figure>
+          }
+        >
           <p className="vt-prose">{renderCopy(content.heroText)}</p>
           <form className="vt-form" data-shipsite-contact onSubmit={onSubmit}>
             <label>

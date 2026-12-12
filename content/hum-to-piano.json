@@ -43,7 +43,7 @@
       "items": [
         {
           "title": "Record",
-          "body": "Record starts the microphone. Stop recording ends the take. A free take is up to 60 seconds; only the first 60 seconds of a longer take are converted."
+          "body": "Record starts the microphone. Stop recording ends the take. The free length limit is the number beside Record; only that opening span of a longer take is converted."
         },
         {
           "title": "Upload",
@@ -153,7 +153,7 @@
     },
     {
       "id": "not-this-page",
-      "title": "What happens after the free 60 seconds",
+      "title": "What happens after the free length",
       "body": "The free converter runs on your device and keeps piano only. A longer take, a cleaner cloud line, and the other instrument sounds are paid plans. Prices are the plan prices, shown here from the same catalog as the pricing page. Nothing is for sale until checkout is connected; the plans stay marked coming soon, and the free tool does not ask you to sign in.",
       "items": [
         {
@@ -182,7 +182,7 @@
     },
     {
       "question": "How do I get hum to piano notes I can play?",
-      "answer": "Record or upload, then read the note list beside the piano roll. A leap stays a leap: the list does not fill the notes between two pitches. A free take stops at 60 seconds; the rest of a longer hum is not in the list."
+      "answer": "Record or upload, then read the note list beside the piano roll. A leap stays a leap: the list does not fill the notes between two pitches. The length of a free take is set beside Record."
     },
     {
       "question": "Is there a phone app?",
@@ -245,7 +245,7 @@
             "name": "How do I get hum to piano notes I can play?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Record or upload, then read the note list beside the piano roll. A leap stays a leap: the list does not fill the notes between two pitches. A free take stops at 60 seconds; the rest of a longer hum is not in the list."
+              "text": "Record or upload, then read the note list beside the piano roll. A leap stays a leap: the list does not fill the notes between two pitches. The length of a free take is set beside Record."
             }
           },
           {

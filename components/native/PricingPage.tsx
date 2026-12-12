@@ -96,7 +96,7 @@ export function PricingPage({ content, route }: NativeRouteProps) {
       <a className="skip" href="#plans">Skip to plans</a>
       <SiteHeader currentPath={route.path} />
       <main id="main">
-        <Section id="plans" title={content.h1}>
+        <Section id="plans" title={content.h1} aside={<figure className="vt-aside-figure"><figcaption>What you decide here</figcaption><p>The price, the length of the plan, and whether checkout is open are on the card you choose.</p></figure>}>
           <p className="vt-prose">{renderCopy(content.heroText)}</p>
           <div className="vt-billing" role="group" aria-label="Billing period">
             <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>Monthly</button>
@@ -120,7 +120,7 @@ export function PricingPage({ content, route }: NativeRouteProps) {
           </ul>
         </Section>
         {compare ? (
-          <Section id={compare.id} title={compare.title}>
+          <Section id={compare.id} title={compare.title} aside={<figure className="vt-aside-figure"><figcaption>Free, Plus, Studio</figcaption><p>The table beside this is the difference you pay for.</p></figure>}>
             <p className="vt-prose">{renderCopy(compare.body)}</p>
             {compare.table ? (
               <div className="vt-table-wrap">

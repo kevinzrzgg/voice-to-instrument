@@ -1,10 +1,54 @@
+import type { ReactNode } from "react";
 import { Section } from "@/components/Layout";
 import { renderCopy } from "@/lib/copy";
 import type { PageContent, PageSection } from "@/lib/content";
 
-export function CopySection({ section }: { section: PageSection }) {
+function sectionTable(section: PageSection): ReactNode {
+  if (!section.table) return null;
   return (
-    <Section id={section.id} title={section.title}>
+    <div className="vt-table-wrap">
+      <table>
+        {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {section.table.columns.map((column) => (
+              <th key={column} scope="col">{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {section.table.rows.map((row) => (
+            <tr key={row.cells.join("|")}>
+              {row.cells.map((cell, index) => (
+                <td key={`${section.table?.columns[index] ?? index}-${cell}`}>{renderCopy(cell)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function sectionFigure(section: PageSection): ReactNode {
+  const bars = section.items?.length || section.steps?.length || 3;
+  return (
+    <figure className="vt-aside-figure">
+      <svg viewBox="0 0 240 88" width="240" height="88" role="img" aria-label={section.title}>
+        {Array.from({ length: Math.min(bars, 6) }, (_, index) => (
+          <rect key={index} x={12 + index * 38} y={72 - ((index * 13 + 22) % 52)} width="22" height={(index * 13 + 22) % 52} fill="#1e3a6e" />
+        ))}
+      </svg>
+      <figcaption>{section.title}</figcaption>
+      <p>{bars} points in this section</p>
+    </figure>
+  );
+}
+
+export function CopySection({ section }: { section: PageSection }) {
+  const aside = sectionTable(section) ?? sectionFigure(section);
+  return (
+    <Section id={section.id} title={section.title} aside={aside ?? undefined}>
       {section.body ? <p className="vt-prose">{renderCopy(section.body)}</p> : null}
       {section.steps?.length ? (
         <ol className="vt-steps">
@@ -26,29 +70,6 @@ export function CopySection({ section }: { section: PageSection }) {
           ))}
         </ul>
       ) : null}
-      {section.table ? (
-        <div className="vt-table-wrap">
-          <table>
-            {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-            <thead>
-              <tr>
-                {section.table.columns.map((column) => (
-                  <th key={column} scope="col">{column}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {section.table.rows.map((row) => (
-                <tr key={row.cells.join("|")}>
-                  {row.cells.map((cell, index) => (
-                    <td key={`${section.table?.columns[index] ?? index}-${cell}`}>{renderCopy(cell)}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : null}
     </Section>
   );
 }
@@ -65,8 +86,18 @@ export function CopySections({ sections }: { sections: PageSection[] }) {
 
 export function CopyFaq({ faq, title = "FAQ" }: { faq: NonNullable<PageContent["faq"]>; title?: string }) {
   if (!faq.length) return null;
+  const lead = faq[0];
   return (
-    <Section id="faq" title={title}>
+    <Section
+      id="faq"
+      title={title}
+      aside={
+        <figure className="vt-aside-figure">
+          <figcaption>{lead.question}</figcaption>
+          <p>{renderCopy(lead.answer)}</p>
+        </figure>
+      }
+    >
       <div className="vt-faq">
         {faq.map((item) => (
           <article key={item.question}>
