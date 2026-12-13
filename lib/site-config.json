@@ -1161,6 +1161,7 @@
     }
   ],
   "footerNote": "Voice to Instrument is an independent site. It is not affiliated with imitone, VoiceToInstrument.ai or VoiceToInstrument.com. Free conversions stay on your device. Estimates of pitch can be wrong; uncertain notes are marked. hello@voicetoinstrument.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1168,7 +1169,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-BMFLHBWBQC"
   },
