@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Section } from "@/components/Layout";
 import { renderCopy } from "@/lib/copy";
 import type { PageContent, PageSection } from "@/lib/content";
+import { imageDerivatives } from "@/lib/images";
 
 function sectionTable(section: PageSection): ReactNode {
   if (!section.table) return null;
@@ -31,6 +32,31 @@ function sectionTable(section: PageSection): ReactNode {
 }
 
 function sectionFigure(section: PageSection): ReactNode {
+  if (section.image) {
+    const derived = imageDerivatives(section.image.src);
+    return (
+      <figure className="vt-aside-figure vt-aside-figure-photo">
+        <picture>
+          {derived?.sources.map((source) => (
+            <source key={source.type} type={source.type} srcSet={source.srcSet} />
+          ))}
+          <img
+            src={section.image.src}
+            alt={section.image.alt}
+            width={derived?.width}
+            height={derived?.height}
+            loading="lazy"
+          />
+        </picture>
+        {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
+        {section.image.sourceUrl ? (
+          <p>
+            Photo: <a href={section.image.sourceUrl} rel="noopener">{section.image.credit ?? "source"}</a>
+          </p>
+        ) : null}
+      </figure>
+    );
+  }
   const bars = section.items?.length || section.steps?.length || 3;
   return (
     <figure className="vt-aside-figure">

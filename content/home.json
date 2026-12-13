@@ -1,232 +1,102 @@
 {
-  "title": "Voice to Instrument: free hum to MIDI",
-  "description": "Voice to Instrument turns a hummed melody into piano, guitar or bass you can hear, plus notes and a MIDI file. Free on your device, no sign-up.",
+  "title": "Voice to Instrument: free hum to MIDI converter",
+  "description": "Voice to Instrument is a free voice-to-instrument converter in your browser: hum to MIDI in one take. The line plays back as piano, guitar, bass or Synth pad, with notes you can read and a one-line MIDI file. No account, nothing leaves your device.",
   "h1": "Voice to Instrument",
-  "heroText": "A voice to instrument conversion starts with a hum. Hear that melody as piano, guitar or bass, then read the notes and take a MIDI file. The free result is made on your device, with no sign-in and no count. For piano only, use [hum to piano](/hum-to-piano/).",
+  "heroText": "Hum to MIDI in your browser: record one line of humming or whistling and hear it back as piano, guitar, bass or Synth pad, with the notes on screen and a one-line MIDI file to download.",
   "ctas": [
+    { "label": "Back to the tool", "href": "#convert", "primary": true }
+  ],
+  "updated": "13 December 2026",
+  "sections": [
     {
-      "label": "Convert my hum",
-      "href": "/",
-      "primary": true
+      "id": "instruments",
+      "title": "Four instruments, the same recorded line",
+      "body": "The voice-to-instrument converter plays your melody on one of four sounds — the same four buttons the tool shows above. Choose the button before you record, and the line you hum comes back on that instrument.",
+      "items": [
+        { "title": "Piano", "body": "The default, and the clearest read of a hummed line, note for note." },
+        { "title": "Guitar", "body": "A plucked tone for riffs and single-string melodies." },
+        { "title": "Bass", "body": "The same line an octave down, for low lines you hum." },
+        { "title": "Synth pad", "body": "A held, soft sound for slow lines and long notes." }
+      ]
     },
     {
-      "label": "Get piano notes",
-      "href": "/hum-to-piano/",
-      "primary": false
-    }
-  ],
-  "sections": [
+      "id": "free-length",
+      "title": "How long a free take runs",
+      "body": "The free length is the number shown beside the Record button in the tool above — a take stops there on its own, and you can always stop sooner. Free use needs no account, and the recording is made and converted on your device."
+    },
     {
       "id": "what-you-get",
       "title": "What you get back",
-      "body": "A free take returns one instrument line you can hear, the notes, and a MIDI file. Piano, guitar and bass are the three free sounds.",
+      "body": "Each free take returns three things, all from the same recording:",
       "items": [
-        {
-          "title": "One line you can hear",
-          "body": "Playback is a single melody on piano, guitar or bass. It is not a full arrangement."
-        },
-        {
-          "title": "Notes you can read",
-          "body": "The same line comes back as a list of notes, so you can play it or hand it on."
-        },
-        {
-          "title": "A MIDI file",
-          "body": "You leave with a single-line MIDI file you can open in another music app."
-        },
-        {
-          "title": "Twenty seconds",
-          "body": "Each free take is up to 20 seconds. A longer recording is a paid plan, on [pricing](/pricing/)."
-        }
-      ],
-      "table": {
-        "caption": "What a free conversion returns",
-        "columns": [
-          "Result",
-          "What you leave with"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Playback",
-              "One instrument line: piano, guitar or bass"
-            ],
-            "status": "working",
-            "recordKey": "free-playback",
-            "observedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "Notes",
-              "A list of notes you can read and play"
-            ],
-            "status": "working",
-            "recordKey": "free-notes",
-            "observedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "MIDI file",
-              "A single-line MIDI file for another music app"
-            ],
-            "status": "working",
-            "recordKey": "free-midi",
-            "observedAt": "2026-12-10"
-          }
-        ],
-        "lastCheckedAt": "2026-12-10"
-      }
+        { "title": "Playback you can hear", "body": "The recorded line played back on the instrument you picked." },
+        { "title": "Notes you can read", "body": "The melody written out in order, so you can play the same line by hand." },
+        { "title": "A MIDI file", "body": "A one-line MIDI download of the melody, ready for any DAW or editor." }
+      ]
     },
     {
-      "id": "honest-limits",
-      "title": "What this page does not do",
-      "body": "This is a one-line converter, not an arranger. A limit below is a product choice, not a temporary gap.",
-      "items": [
-        {
-          "title": "One melody only",
-          "body": "Chords, a second voice and drums stay out. Beatboxing does not become a drum part."
-        },
-        {
-          "title": "No install",
-          "body": "imitone is desktop software, with no free trial listed on its site as of 10 Dec 2026 ([imitone](https://imitone.com/))."
-        },
-        {
-          "title": "Sign-in elsewhere",
-          "body": "VoiceToInstrument.ai asks you to sign up before credits, as of 10 Dec 2026 ([pricing](https://voicetoinstrument.ai/pricing))."
-        },
-        {
-          "title": "A longer, cleaner take",
-          "body": "A free take stays on your device and is not saved. [Plus](/pricing/) is the paid plan for a result without the wait, with cleaner notes."
-        }
-      ],
+      "id": "not-arranger",
+      "title": "This is not an arranger",
+      "body": "The tool follows the melody you give it: one line, one instrument, in the order you hummed. It does not write chords, drums or a second part, and it will not turn one line into a full arrangement — the other parts stay yours to play."
+    },
+    {
+      "id": "compare",
+      "title": "How the free start compares",
+      "body": "Checked against the tools' own pages on 13 December 2026:",
       "table": {
-        "caption": "How the free start compares, as read on 10 Dec 2026",
-        "columns": [
-          "Site",
-          "Free start",
-          "Sign-in before a result"
-        ],
+        "caption": "How the free start compares, as read on 13 December 2026",
+        "lastCheckedAt": "2026-12-13",
+        "columns": ["Tool", "What the free start includes"],
         "rows": [
           {
-            "cells": [
-              "Voice to Instrument",
-              "On your device, no count",
-              "No"
-            ],
-            "status": "working",
-            "recordKey": "own-free",
-            "observedAt": "2026-12-10"
+            "cells": ["imitone", "Real-time pitch-to-MIDI for Windows and macOS. No free trial yet — the download page says a trial ships with a later release."],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://www.imitone.com/"
           },
           {
-            "cells": [
-              "imitone",
-              "No free trial listed",
-              "Desktop purchase"
-            ],
-            "status": "working",
-            "recordKey": "imitone-trial",
-            "evidenceRefs": [
-              "ev_048"
-            ],
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://imitone.com/"
-          },
-          {
-            "cells": [
-              "VoiceToInstrument.ai",
-              "Credits after sign-up",
-              "Yes"
-            ],
-            "status": "working",
-            "recordKey": "vti-ai-signup",
-            "evidenceRefs": [
-              "ev_049"
-            ],
-            "observedAt": "2026-12-10",
+            "cells": ["VoiceToInstrument.ai", "Five free credits when you sign up; one generation costs 5 credits and a download costs 1."],
+            "observedAt": "2026-12-13",
             "sourceUrl": "https://voicetoinstrument.ai/pricing"
+          },
+          {
+            "cells": ["Voice to Instrument (this site)", "Unlimited free takes with no account: playback, notes and a one-line MIDI download, all on your device."]
           }
-        ],
-        "lastCheckedAt": "2026-12-10"
+        ]
       }
-    },
-    {
-      "id": "next-step",
-      "title": "Where to go next",
-      "body": "Hearing the line is this page's job. Piano notes are on [hum to piano](/hum-to-piano/). Prices are on [pricing](/pricing/). The site account is on [about](/about/). A wrong result goes to [contact](/contact/)."
-    },
-    {
-      "id": "convert-again",
-      "title": "Convert another hum",
-      "body": "The converter is on this page. Convert my hum when the next line is ready."
     }
   ],
   "faq": [
     {
-      "question": "Can I use this on my phone?",
-      "answer": "Yes. The free conversion runs in the browser on a phone or a computer. Allow the microphone when the page asks."
+      "question": "What is a voice to instrument converter?",
+      "answer": "A tool that takes your voice as the input and returns the same melody played by an instrument. Here you hum one line, pick piano, guitar, bass or Synth pad, and get the sound, the notes and a MIDI file back."
     },
     {
-      "question": "What if this month's paid conversions are used up?",
-      "answer": "The page says the month's allowance is used. You can keep converting on your device for free, or look at a larger plan on the pricing page."
+      "question": "Do I need an account?",
+      "answer": "No. Every take is free, needs no sign-in, and is made entirely on your device."
     },
     {
-      "question": "Is Voice to Instrument affiliated with the other tools named here?",
-      "answer": "No. Voice to Instrument is an independent site. It is not affiliated with imitone, VoiceToInstrument.ai or VoiceToInstrument.com. Competitor pages were read on 10 Dec 2026."
+      "question": "Can I download the melody?",
+      "answer": "Yes. Each take gives a one-line MIDI file of the melody, plus the notes on screen."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "FAQPage",
+    "mainEntity": [
       {
-        "@type": "WebPage",
-        "name": "Voice to Instrument",
-        "url": "https://site.example/",
-        "description": "Voice to Instrument turns a hummed melody into piano, guitar or bass you can hear, plus notes and a MIDI file.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "Voice to Instrument",
-          "url": "https://site.example/"
-        }
+        "@type": "Question",
+        "name": "What is a voice to instrument converter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A tool that takes your voice as the input and returns the same melody played by an instrument. Here you hum one line, pick piano, guitar, bass or Synth pad, and get the sound, the notes and a MIDI file back." }
       },
       {
-        "@type": "SoftwareApplication",
-        "name": "Voice to Instrument",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "description": "Turns a hummed melody into piano, guitar or bass playback, a list of notes, and a MIDI file on the visitor's device."
+        "@type": "Question",
+        "name": "Do I need an account?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every take is free, needs no sign-in, and is made entirely on your device." }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I use this on my phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The free conversion runs in the browser on a phone or a computer. Allow the microphone when the page asks."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if this month's paid conversions are used up?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The page says the month's allowance is used. You can keep converting on your device for free, or look at a larger plan on the pricing page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is Voice to Instrument affiliated with the other tools named here?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Voice to Instrument is an independent site. It is not affiliated with imitone, VoiceToInstrument.ai or VoiceToInstrument.com. Competitor pages were read on 10 Dec 2026."
-            }
-          }
-        ]
+        "@type": "Question",
+        "name": "Can I download the melody?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each take gives a one-line MIDI file of the melody, plus the notes on screen." }
       }
     ]
   }

@@ -1,278 +1,95 @@
 {
-  "title": "Hum to Piano: Hear Your Melody on Piano",
-  "description": "Hum or whistle a melody and hear it on piano in your browser. Check the notes, then download MIDI or WAV. Free, nothing uploaded.",
+  "title": "Hum to Piano: hear your melody on piano in your browser",
+  "description": "Hum or whistle a melody and hear it on piano straight away, with a note list you can play from. Hum to piano notes free in your browser — no account, nothing to install, nothing leaves your device.",
   "h1": "Hum to piano",
-  "heroText": "Hum a melody to piano and hear the line at once. Check the notes, then download MIDI or WAV. The free take stays on your device.",
+  "heroText": "Hum a melody to piano: press Record, sing one steady phrase, and the piano plays it back at once with a note list you can play from. Everything runs on your device.",
   "ctas": [
-    {
-      "label": "Record a melody",
-      "href": "#piano-tool",
-      "primary": true
-    },
-    {
-      "label": "See the plans",
-      "href": "/pricing/",
-      "primary": false
-    }
+    { "label": "Back to the piano converter", "href": "#piano", "primary": true }
   ],
-  "updated": "11 Dec 2026",
+  "updated": "13 December 2026",
   "sections": [
     {
-      "id": "about",
-      "title": "Hum first, hear the piano at once",
-      "body": "Hum a melody to piano notes without an account. The converter sits at the top of this page, so the first thing you do is hum, not read a guide.",
+      "id": "hum-and-hear",
+      "title": "Hum a melody to piano, hear it at once",
+      "body": "Press Record, hum or whistle one phrase, and the piano plays it back straight away — while you sing, note for note. The recording, the pitch tracking and the piano voice all run in your browser on your own device; nothing is uploaded.",
+      "image": {
+        "src": "/images/humming-into-phone-mic.png",
+        "alt": "A person humming a melody into a phone held close to their mouth",
+        "caption": "One steady phrase is all the piano converter needs.",
+        "fit": "contain"
+      },
       "steps": [
-        {
-          "title": "One phrase",
-          "body": "Hum or whistle one note at a time, a phrase you could sing back. Hold each pitch long enough to hear it yourself."
-        },
-        {
-          "title": "Piano at once",
-          "body": "The browser writes one piano line from the pitches it hears and plays that line back. Two pitches hummed together are not written as a chord."
-        },
-        {
-          "title": "On your device",
-          "body": "The free take never leaves this browser. Nothing is uploaded, and you do not sign in to hear it."
-        }
+        { "title": "Record", "body": "Press Record and let the microphone hear one phrase." },
+        { "title": "Listen", "body": "The piano plays the line back as you go; press Stop when the phrase ends." },
+        { "title": "Read", "body": "The notes of the phrase appear in a list under the piano, ready to play from." }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "Record or upload",
-      "body": "Use the microphone, or drop a file you already have. Both paths feed the same piano line.",
+      "id": "note-list",
+      "title": "A note list you can play from",
+      "body": "Under the piano, each take writes out its hum to piano notes in order, with where each one sits, so you can play the same line on a real piano straight from the screen. The list copies exactly what you hummed — no tidy-up, no invented notes between what you sang.",
       "items": [
-        {
-          "title": "Record",
-          "body": "Record starts the microphone. Stop recording ends the take. The free length limit is the number beside Record; only that opening span of a longer take is converted."
-        },
-        {
-          "title": "Upload",
-          "body": "Choose a recording, or drop a WAV, MP3, M4A or WEBM file. The file stays in the browser."
-        },
-        {
-          "title": "One voice",
-          "body": "A radio, a second voice, or a piano already playing can be written into the line. Hum alone when you want only your melody."
-        },
-        {
-          "title": "A take the mic cannot hear",
-          "body": "A take the microphone cannot hear cannot become notes. If the microphone is blocked, allow it, or upload a file instead."
-        }
+        { "title": "In order", "body": "The notes appear in the order you sang them, each with its place in the bar." },
+        { "title": "True to the take", "body": "The list matches the playback, including the slips — record the phrase again rather than edit it." }
       ]
     },
     {
-      "id": "reading-notes",
-      "title": "Voice and piano side by side",
-      "body": "After the conversion you hear the recording and the piano on the same result, so you can judge the line before you keep it.",
-      "items": [
-        {
-          "title": "Play the recording",
-          "body": "Play recording starts your hum. Pause recording stops it from the same control."
-        },
-        {
-          "title": "Play the piano",
-          "body": "Play result starts the piano line. Pause result stops it. The notes sit beside the roll, one by one."
-        },
-        {
-          "title": "Four slow notes",
-          "body": "Hum four pitches, each held about a beat, with a small gap. You should see four piano notes in that order, each lasting about as long as the hold."
-        },
-        {
-          "title": "A leap, not a fill",
-          "body": "A jump from a low pitch to a high one stays a jump. The page does not fill in the notes between them, and a slide is written as separate notes."
-        }
-      ]
+      "id": "steady-melody",
+      "title": "Single notes, steady and unhurried",
+      "body": "The hum to piano read is only as clean as the line you give it: hum one note at a time, hold each note level, and leave a short gap between phrases. Chords, fast ornaments and a noisy room make the pitch harder to pin, and the piano follows whatever it hears. The same lesson shows up in music-retrieval research on [query by humming](https://en.wikipedia.org/wiki/Query_by_humming): steady single notes give the tracker its cleanest read, there as here."
     },
     {
-      "id": "before-you-play",
-      "title": "Sensitivity and transpose",
-      "body": "More options, beside the recording, holds the two settings that change the line. They stay collapsed until you open them.",
-      "items": [
-        {
-          "title": "Note sensitivity",
-          "body": "Loose, normal or strict. Higher keeps only the clear notes; lower keeps the quiet, short ones. Raise it when room noise shows up as extra notes."
-        },
-        {
-          "title": "Transpose",
-          "body": "Shift the piano line up or down by semitones after the notes are written, so the line sits under your hands. The recording itself is not retuned."
-        },
-        {
-          "title": "A low hum stays low",
-          "body": "Until you transpose, a low hum is a low key. The list has no finger numbers, and there is no second part under the line."
-        }
-      ]
+      "id": "re-record",
+      "title": "Wrong notes? Record that part again",
+      "body": "A take is meant to be short: if one phrase comes out wrong, stop and record just that part again on its own. The new take replaces the old one — notes and playback together — so a single stumble never follows you into the note list."
     },
     {
-      "id": "get-piano-notes",
-      "title": "Download WAV or MIDI",
-      "body": "When the line sounds right, take it with you. Both files are that same piano line, not an arrangement and not a recording of your voice.",
-      "items": [
-        {
-          "title": "WAV",
-          "body": "Download WAV is the piano playback as audio, so you can listen without opening another music app."
-        },
-        {
-          "title": "MIDI",
-          "body": "A MIDI file keeps pitch, start and length for each note, and nothing of the room or the voice. Open it where you want a different instrument sound."
-        },
-        {
-          "title": "Start another",
-          "body": "Start another recording clears this result. Compare two lists and keep the one you can play."
-        }
-      ],
-      "table": {
-        "caption": "What a free conversion returns",
-        "columns": ["Result", "What you leave with"],
-        "rows": [
-          {
-            "cells": ["Playback", "One piano line you can hear beside the recording"],
-            "status": "working",
-            "recordKey": "piano-playback",
-            "observedAt": "2026-12-11"
-          },
-          {
-            "cells": ["Notes", "A list of piano notes you can read and play"],
-            "status": "working",
-            "recordKey": "piano-notes",
-            "observedAt": "2026-12-11"
-          },
-          {
-            "cells": ["WAV", "Piano playback as an audio file"],
-            "status": "working",
-            "recordKey": "piano-wav",
-            "observedAt": "2026-12-11"
-          },
-          {
-            "cells": ["MIDI file", "Pitch, start and length for each note, with no room sound"],
-            "status": "working",
-            "recordKey": "piano-midi",
-            "observedAt": "2026-12-11"
-          }
-        ],
-        "lastCheckedAt": "2026-12-11"
-      }
-    },
-    {
-      "id": "not-this-page",
-      "title": "What happens after the free length",
-      "body": "The free converter runs on your device and keeps piano only. A longer take, a cleaner cloud line, and the other instrument sounds are paid plans. Prices are the plan prices, shown here from the same catalog as the pricing page. Nothing is for sale until checkout is connected; the plans stay marked coming soon, and the free tool does not ask you to sign in.",
-      "items": [
-        {
-          "title": "Where the free tier stops",
-          "body": "When a free take reaches its length limit, the paid plans are offered next to the download. The free result itself stays on your device."
-        },
-        {
-          "title": "Open the plans",
-          "body": "See the plans on the [pricing page](/pricing/) for what each plan includes, how to cancel, and the refund line beside each price."
-        },
-        {
-          "title": "Words and tune names",
-          "body": "Words you sing are not written down. The pitches still become piano notes. You are not told the name of a tune you hummed."
-        },
-        {
-          "title": "Other instruments",
-          "body": "Guitar, bass and the other free sounds live on [Voice to Instrument](/). This page does not rewrite that job. When you want one melody file for a music app, [Voice to MIDI](/voice-to-midi/) is that file."
-        }
-      ]
+      "id": "midi-page",
+      "title": "This page and the MIDI page",
+      "body": "This page is for hearing and playing: hum to piano on your device and read the notes as they come. When the melody is right and you want the file, the [Voice to MIDI](/voice-to-midi/) page records the same kind of take and turns it into a single-line [MIDI](https://en.wikipedia.org/wiki/MIDI) download — a file any editor or DAW can open."
     }
   ],
   "faq": [
     {
-      "question": "Can I hum a melody to piano without uploading it?",
-      "answer": "Yes. The free conversion runs in this browser. The recording is not uploaded, and you do not need an account."
+      "question": "Do I need to install anything?",
+      "answer": "No. The tool runs in your browser; recording, pitch tracking and the piano voice all happen on your device, and nothing is uploaded."
     },
     {
-      "question": "How do I get hum to piano notes I can play?",
-      "answer": "Record or upload, then read the note list beside the piano roll. A leap stays a leap: the list does not fill the notes between two pitches. The length of a free take is set beside Record."
+      "question": "Can I hum a melody to piano if I sing badly?",
+      "answer": "Yes. The tracker follows the pitch you hold, not your tone — steady single notes read well even from an untrained voice. One line at a time, and the hum to piano conversion stays true to what you sang."
     },
     {
-      "question": "Is there a phone app?",
-      "answer": "No separate app is offered, on a phone or a computer. Install nothing."
+      "question": "Why did a note come out wrong?",
+      "answer": "Usually two notes at once, a slide between pitches, or background noise. Re-record that phrase on its own, steadier and with a short pause before it."
     },
     {
-      "question": "Should I wear headphones?",
-      "answer": "Headphones are not required. Wear them if piano playback would leak into the microphone and show up in the next take."
-    },
-    {
-      "question": "What if the notes look wrong?",
-      "answer": "Raise note sensitivity, hum that fragment again more slowly, or write through the [contact form](/contact/). Include the hum you gave, the notes you got, and the notes you expected."
+      "question": "Where do I get a MIDI file?",
+      "answer": "On the [Voice to MIDI](/voice-to-midi/) page: it turns the same kind of recording into a single-line MIDI file you can open in any editor."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "FAQPage",
+    "mainEntity": [
       {
-        "@type": "SoftwareApplication",
-        "name": "Hum to Piano",
-        "applicationCategory": "MusicApplication",
-        "operatingSystem": "Web browser",
-        "url": "https://site.example/hum-to-piano/",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Voice to Instrument",
-          "url": "https://site.example/"
-        }
+        "@type": "Question",
+        "name": "Do I need to install anything?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The tool runs in your browser; recording, pitch tracking and the piano voice all happen on your device, and nothing is uploaded." }
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Voice to Instrument",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Hum to piano",
-            "item": "https://site.example/hum-to-piano/"
-          }
-        ]
+        "@type": "Question",
+        "name": "Can I hum a melody to piano if I sing badly?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The tracker follows the pitch you hold, not your tone — steady single notes read well even from an untrained voice. One line at a time, and the hum to piano conversion stays true to what you sang." }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I hum a melody to piano without uploading it?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The free conversion runs in this browser. The recording is not uploaded, and you do not need an account."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I get hum to piano notes I can play?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Record or upload, then read the note list beside the piano roll. A leap stays a leap: the list does not fill the notes between two pitches. The length of a free take is set beside Record."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is there a phone app?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No separate app is offered, on a phone or a computer. Install nothing."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Should I wear headphones?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Headphones are not required. Wear them if piano playback would leak into the microphone and show up in the next take."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if the notes look wrong?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Raise note sensitivity, hum that fragment again more slowly, or write through the contact form. Include the hum you gave, the notes you got, and the notes you expected."
-            }
-          }
-        ]
+        "@type": "Question",
+        "name": "Why did a note come out wrong?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually two notes at once, a slide between pitches, or background noise. Re-record that phrase on its own, steadier and with a short pause before it." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do I get a MIDI file?",
+        "acceptedAnswer": { "@type": "Answer", "text": "On the Voice to MIDI page: it turns the same kind of recording into a single-line MIDI file you can open in any editor." }
       }
     ]
   }
