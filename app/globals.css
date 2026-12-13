@@ -56,6 +56,12 @@ body { background: #1e3a6e; color: #f4f7fc; }
 .brand { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; font-weight: 700; }
 .brand-logo { display: block; width: 28px; height: 28px; }
 .vt-prose { max-width: 68ch; }
+/* Direct children of main already sit on main's lines grid (frame.css: every
+   child of main takes the feature column). Give a bare container there the
+   same treatment as .ss-lines > .ss-container, so it fills that column and
+   lines up with the page's sections instead of centring 1128px inside the
+   1200px feature column ("On this page" nav sat 36px inside the shared edge). */
+main > .ss-container { inline-size: auto; margin-inline: 0; }
 .vt-tool { display: grid; gap: 12px; }
 .vt-file { display: grid; gap: 6px; font-weight: 700; }
 .vt-file input { min-height: 44px; }
@@ -68,7 +74,7 @@ body { background: #1e3a6e; color: #f4f7fc; }
 .vt-meta { margin: 0; }
 .vt-play { display: flex; flex-wrap: wrap; gap: 8px; }
 .vt-play button, .vt-result a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; background: transparent; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.vti-record, .vti-drop .vti-record { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; background: #e8a317; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+.vti-record, .vti-drop .vti-record { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; background: transparent; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
 .vti-drop .ss-file, .vti-drop .ss-primary:not(.vti-record), .vti-drop button:not(.vti-record) { background: transparent; color: #14233f; border: 2px solid #14233f; box-shadow: none; }
 .vt-back { font-weight: 700; }
 /* A light band sits on a night page: the band sets its own dark ink. */
@@ -119,7 +125,12 @@ table caption {
 .ss-drop input[type="file"], .ss-file input[type="file"], input[data-tool-input="take"] { position: absolute; left: 0; top: 0; width: 1px; height: 1px; max-width: 1px; min-width: 0; margin: 0; padding: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); opacity: 0.01; cursor: pointer; font-size: 0; box-sizing: border-box; }
 .vti-drop span { overflow-wrap: anywhere; }
 .vti-instrument select, .vti-sensitivity input, select.vti-instrument { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 2px solid #14233f; border-radius: 8px; padding: 8px 12px; background: #fff; color: #14233f; font: inherit; }
-.vti-drop .vti-record { justify-self: start; background: #e8a317; color: #14233f; border: 2px solid #14233f; }
+.vti-drop .vti-record { justify-self: start; }
+.vti-pair > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vti-pair audio { flex: 1 1 16rem; min-width: 0; width: auto; max-width: 100%; }
+.vti-pair button { flex: 0 0 auto; }
+.vti-pair p { flex-basis: 100%; margin: 0; }
+.ss-hero-tool .ss-drop.vti-drop { min-block-size: 9rem; }
 	.vti-pair button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; min-width: 8rem; padding: 8px 16px; background: #fff; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
 	.vti-pair button:disabled, .vti-pair button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; color: #14233f; background: #fff; }
@@ -150,7 +161,9 @@ table tbody tr:nth-child(even) td { color: #14233f; background: #eef2f8; }
   .vt-table-wrap td:nth-child(2)::before { content: "What you leave with"; }
   .vt-table-wrap { overflow-x: visible; max-width: 100%; }
 }
-.vti-roll, .vti-staff { display: block; width: 100%; height: auto; background: #fff8f4; border-radius: 8px; margin: 0 0 12px; }
+.vti-roll, .vti-staff { display: block; width: 100%; background: #fff8f4; border-radius: 8px; margin: 0 0 12px; }
+.vti-roll { height: 4rem; }
+.vti-staff { height: auto; }
 .vti-notes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
 .vti-notes li { min-height: 32px; padding: 4px 8px; background: #fff; color: #14233f; border-radius: 6px; }
 [data-tool-output] button:not(.ss-primary), [data-tool-output] a:not(.ss-primary) { display: inline-flex; align-items: center; min-height: 44px; margin: 0 8px 8px 0; padding: 8px 16px; background: transparent; color: #14233f; border: 2px solid #14233f; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }

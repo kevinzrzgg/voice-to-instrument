@@ -453,7 +453,7 @@ function Roll({ notes, duration }: { notes: Note[]; duration: number }) {
   const height = 120;
   const span = Math.max(duration, 0.1);
   return (
-    <svg className="vti-roll" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Piano roll">
+    <svg className="vti-roll" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label="Piano roll">
       {notes.map((note, index) => {
         const x = (note.start / span) * width;
         const w = Math.max(3, ((note.end - note.start) / span) * width);
